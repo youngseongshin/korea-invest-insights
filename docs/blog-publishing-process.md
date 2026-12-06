@@ -286,7 +286,10 @@ raw GitHub and the SVGs from the live site, which are public and CORS-open.
    `![alt](/path.svg|png)` images into PNG, markdown tables into PNG (Substack has
    no table node), `[^key]` into native footnotes, handles a missing cover, links
    only the languages that exist (now English and Korean) and aborts on leftover
-   markdown. Site-relative links such as `/post/<slug>/` become
+   markdown. A block between `<!-- blog-only -->` and
+   `<!-- /blog-only -->` (for example an interactive `<iframe>`) is skipped,
+   because Substack cannot run it; put a normal absolute link to the
+   interactive page outside the block. Site-relative links such as `/post/<slug>/` become
    `https://koreainvestinsights.com/post/<slug>/`; a relative link on Substack
    resolves against the publication domain and breaks. Any other link that is not
    `http(s)://` or `mailto:` (for example `#section`) fails the lint.

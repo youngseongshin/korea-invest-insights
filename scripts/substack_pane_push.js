@@ -210,6 +210,13 @@ window.__kiiRun = (over = {}) => {
     for (let i = 0; i < lines.length;) {
       const s = lines[i].trim();
       if (!s) { flush(); i++; continue; }
+      // Blog-only block (for example an interactive iframe): Substack cannot run it, so skip to the end marker.
+      if (s.startsWith('<!-- blog-only')) {
+        flush();
+        while (i < lines.length && !lines[i].includes('<!-- /blog-only -->')) i++;
+        if (i >= lines.length) throw new Error('blog-only block without end marker');
+        i++; continue;
+      }
       if (s.startsWith('<div') && s.includes('fig-scroll')) {
         flush();
         const im = s.match(/<img src="([^"]+)" alt="([^"]*)"/);

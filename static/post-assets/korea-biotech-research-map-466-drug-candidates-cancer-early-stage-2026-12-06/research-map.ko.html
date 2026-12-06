@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이오 신약 연구지도</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 배치: 흰 지면에 세로 한 단. 괘선과 여백으로 위계를 만들고, 수치는 표·막대·열지도로 먼저 보인다. */
+:root{
+  --paper:#FFFFFF; --ink:#14181F; --ink2:#4A5360; --ink3:#636C78;
+  --rule:#DDE1E6; --rule2:#EDEFF2; --structure:#051C2C;
+  --emph:#163A8A; --emph-bg:#EEF1F8; --risk:#8F0026; --claim:#975D00; --pos:#197A56;
+  --muted:#B4BAC1; --note:#EEF1F4;
+  --s1:#B2C5E9; --s2:#7898D6; --s3:#4168B9; --s4:#163A8A; --s5:#07205B;
+  --s1i:#14181F; --s2i:#14181F; --s3i:#FFFFFF; --s4i:#FFFFFF; --s5i:#FFFFFF;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",-apple-system,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1319; --ink:#E8ECF1; --ink2:#B3BCC7; --ink3:#8C96A3;
+    --rule:#2A323C; --rule2:#1D242D; --structure:#D2D8DE;
+    --emph:#8FB0F0; --emph-bg:#18233A; --risk:#F08A9B; --claim:#E0B25A; --pos:#6CC7A0;
+    --muted:#5A6470; --note:#161C24;
+    --s1:#1F3158; --s2:#2C4A8C; --s3:#4470C4; --s4:#7EA2E6; --s5:#BCD0F6;
+    --s1i:#E8ECF1; --s2i:#E8ECF1; --s3i:#FFFFFF; --s4i:#0E1319; --s5i:#0E1319;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1319; --ink:#E8ECF1; --ink2:#B3BCC7; --ink3:#8C96A3;
+  --rule:#2A323C; --rule2:#1D242D; --structure:#D2D8DE;
+  --emph:#8FB0F0; --emph-bg:#18233A; --risk:#F08A9B; --claim:#E0B25A; --pos:#6CC7A0;
+  --muted:#5A6470; --note:#161C24;
+  --s1:#1F3158; --s2:#2C4A8C; --s3:#4470C4; --s4:#7EA2E6; --s5:#BCD0F6;
+  --s1i:#E8ECF1; --s2i:#E8ECF1; --s3i:#FFFFFF; --s4i:#0E1319; --s5i:#0E1319;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-0.02em;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+header.top{padding:56px 0 28px;border-bottom:2px solid var(--structure)}
+h1{font-size:39px;line-height:1.22;font-weight:700;margin:0 0 14px;text-wrap:balance}
+.dek{font-size:20px;line-height:1.6;color:var(--ink2);max-width:42em;margin:0;letter-spacing:-0.01em}
+.asof{font-size:14px;color:var(--ink3);margin:18px 0 0}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+nav.toc a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--rule)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--emph);border-color:var(--emph)}
+section{padding:56px 0 0}
+h2{font-size:31px;line-height:1.24;font-weight:700;margin:0 0 12px;letter-spacing:-0.01em;text-wrap:balance}
+h3{font-size:20px;line-height:1.35;font-weight:600;margin:32px 0 8px}
+p{margin:0 0 14px;max-width:44em}
+.lead{font-size:18px;color:var(--ink);max-width:40em}
+.cap{font-size:14px;color:var(--ink3);max-width:60em;margin:10px 0 0;line-height:1.5}
+.src{font-size:12.8px;color:var(--ink3);letter-spacing:0}
+strong{font-weight:600}
+a{color:var(--emph)}
+:focus-visible{outline:2px solid var(--emph);outline-offset:2px}
+
+/* 결론 */
+.find{display:grid;grid-template-columns:220px 1fr;gap:8px 32px;padding:22px 0;border-top:1px solid var(--rule)}
+.find:last-of-type{border-bottom:1px solid var(--rule)}
+.find .num{font-size:64px;line-height:1;font-weight:300;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--structure)}
+.find .num small{font-size:18px;font-weight:400;color:var(--ink3);letter-spacing:-0.01em;margin-left:4px}
+.find h3{margin:0 0 6px}
+.find p{margin:0 0 10px;color:var(--ink2)}
+.prop{display:flex;height:8px;max-width:520px;background:var(--rule2)}
+.prop i{display:block;height:100%;background:var(--emph)}
+.prop i.b{background:var(--muted)}
+.proplab{font-size:12.8px;color:var(--ink3);margin-top:4px;letter-spacing:0}
+
+/* 단계 사다리 */
+.ladder{border-top:1px solid var(--rule);margin-top:20px}
+.rung{display:grid;grid-template-columns:150px minmax(120px,1fr) 64px minmax(200px,1.2fr);gap:0 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule2)}
+.rung .nm{font-weight:600}
+.rung .bar{height:18px;background:var(--rule2)}
+.rung .bar i{display:block;height:100%}
+.rung .ct{font-size:20px;font-weight:300;font-variant-numeric:tabular-nums;text-align:right}
+.rung .ex{font-size:14px;color:var(--ink2);line-height:1.5}
+.pass{display:grid;grid-template-columns:150px 1fr;gap:0 20px;padding:4px 0;font-size:14px;color:var(--ink3)}
+.pass b{color:var(--claim);font-weight:600;font-variant-numeric:tabular-nums}
+.ruler{position:relative;height:74px;margin:26px 0 30px;max-width:760px;min-width:520px;border-bottom:1px solid var(--ink3)}
+.ruler .tk{position:absolute;bottom:0;width:1px;height:10px;background:var(--ink3)}
+.ruler .tl{position:absolute;bottom:-22px;font-size:12.8px;color:var(--ink3);transform:translateX(-50%);letter-spacing:0;white-space:nowrap}
+.ruler .pt{position:absolute;bottom:0;width:2px;height:26px;background:var(--emph)}
+.ruler .pl{position:absolute;font-size:14px;transform:translateX(-50%);white-space:nowrap;line-height:1.2;text-align:center}
+.ruler .pl b{font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 열지도 */
+.modes{display:flex;flex-wrap:wrap;gap:4px 22px;margin:18px 0 12px;font-size:14px}
+.modes button{font:inherit;color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:4px 0;cursor:pointer;letter-spacing:inherit}
+.modes button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-color:var(--structure)}
+.modes button:hover{color:var(--emph)}
+.scroll{overflow-x:auto}
+table.heat{border-collapse:collapse;width:100%;min-width:940px;font-variant-numeric:tabular-nums}
+table.heat th{font-size:12.8px;font-weight:500;color:var(--ink2);letter-spacing:0;padding:6px 4px;vertical-align:bottom;line-height:1.3}
+table.heat thead th{border-bottom:1px solid var(--ink3);width:6.2%}
+table.heat thead th:first-child{width:auto;text-align:left}
+table.heat tbody th{text-align:left;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;padding-right:12px;border-bottom:1px solid var(--rule2)}
+table.heat td{padding:2px;border-bottom:1px solid var(--rule2);text-align:center}
+table.heat td.tot,table.heat th.tot{font-size:14px;color:var(--ink2);text-align:right;padding-right:8px;width:48px}
+table.heat tfoot th,table.heat tfoot td{border-top:1px solid var(--ink3);border-bottom:0;font-size:12.8px;color:var(--ink3);padding-top:6px}
+.cell{display:block;width:100%;min-height:32px;line-height:32px;font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink3);cursor:pointer;padding:0}
+.cell[data-b="0"]{cursor:default;color:var(--rule)}
+.cell[data-b="1"]{background:var(--s1);color:var(--s1i)}
+.cell[data-b="2"]{background:var(--s2);color:var(--s2i)}
+.cell[data-b="3"]{background:var(--s3);color:var(--s3i)}
+.cell[data-b="4"]{background:var(--s4);color:var(--s4i)}
+.cell[data-b="5"]{background:var(--s5);color:var(--s5i)}
+.cell[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.rowbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;letter-spacing:inherit}
+.rowbtn:hover{color:var(--emph)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.8px;color:var(--ink3);margin-top:10px;letter-spacing:0}
+.legend span.sw{display:inline-block;width:22px;height:12px;vertical-align:-1px;margin-right:4px}
+.detail{margin-top:28px;border-top:2px solid var(--structure);padding-top:14px}
+.detail h3{margin:0 0 2px}
+.detail .sub{font-size:14px;color:var(--ink3);margin:0 0 10px}
+table.list{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+table.list th{font-size:12.8px;font-weight:500;color:var(--ink3);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--ink3);letter-spacing:0}
+table.list td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule2);vertical-align:top}
+table.list td.st{white-space:nowrap;font-weight:500}
+table.list td.co{white-space:nowrap}
+table.list .off{color:var(--risk)}
+.more{font:inherit;font-size:14px;color:var(--emph);background:none;border:0;border-bottom:1px solid var(--emph);padding:0;margin-top:10px;cursor:pointer}
+
+/* 기술 방식 */
+.mods{border-top:1px solid var(--rule);margin-top:18px}
+.mod{display:grid;grid-template-columns:190px minmax(260px,1.5fr) minmax(220px,1fr);gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--rule2)}
+.mod .nm{font-weight:600;font-size:18px;line-height:1.35}
+.mod .nm small{display:block;font-size:14px;font-weight:400;color:var(--ink3);margin-top:2px}
+.mod .how{color:var(--ink);margin:0}
+.mod .eg{font-size:14px;color:var(--ink2);margin:6px 0 0}
+.stack{display:flex;height:14px;width:100%;background:var(--rule2);margin-top:6px}
+.stack i{display:block;height:100%}
+.stack i.z0{background:var(--s1)}.stack i.z1{background:var(--s2)}.stack i.z2{background:var(--s3)}.stack i.z3{background:var(--s4)}.stack i.z4{background:var(--s5)}
+.stk-lab{font-size:12.8px;color:var(--ink3);margin-top:5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+/* 한국·미국 비교 */
+.cmp{border-top:1px solid var(--ink3);margin-top:18px}
+.cmp .hd,.cmp .rw{display:grid;grid-template-columns:150px 1fr 1fr;gap:0 24px;align-items:center}
+.cmp .hd{font-size:12.8px;color:var(--ink3);padding:8px 0;border-bottom:1px solid var(--rule);letter-spacing:0}
+.cmp .rw{padding:7px 0;border-bottom:1px solid var(--rule2)}
+.cmp .rw .a{font-size:14px;font-weight:500}
+.hb{display:flex;align-items:center;gap:8px}
+.hb .tr{display:flex;height:14px;flex:1;max-width:340px}
+.hb .tr i{display:block;height:100%}
+.hb .tr i.g{background:var(--emph)}.hb .tr i.k{background:var(--muted)}.hb .tr i.u{background:var(--structure)}
+.hb .v{font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink2);min-width:64px}
+
+/* 추세 */
+.trend{display:grid;grid-template-columns:150px minmax(240px,1fr) minmax(280px,1.25fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--rule2)}
+.trends{border-top:1px solid var(--rule);margin-top:18px}
+.trend .tp{font-weight:600;font-size:18px;line-height:1.35}
+.shift{display:grid;grid-template-columns:1fr;gap:4px}
+.shift .fr{color:var(--ink3);font-size:14px}
+.shift .to{font-weight:600;font-size:18px;line-height:1.4}
+.shift .ar{font-size:14px;color:var(--ink3)}
+.ev{font-size:14px;color:var(--ink2);margin:0 0 6px;max-width:none}
+.ev b{color:var(--ink);font-weight:600}
+.tag{font-size:12.8px;color:var(--claim);letter-spacing:0}
+.kr{font-size:14px;margin:8px 0 0;color:var(--ink);max-width:none}
+.lvl{display:flex;gap:3px;margin-top:10px;max-width:210px}
+.lvl i{flex:1;height:5px;background:var(--rule)}
+.lvl i.on{background:var(--emph)}
+.lvl-lab{display:flex;gap:3px;max-width:210px;font-size:11.5px;color:var(--ink3);letter-spacing:0;margin-top:3px}
+.lvl-lab span{flex:1}
+
+/* 달력 */
+.cal{border-top:1px solid var(--ink3);margin-top:18px}
+.cal .hd,.cal .mo{display:grid;grid-template-columns:92px 1fr 1fr;gap:0 28px}
+.cal .hd{font-size:12.8px;color:var(--ink3);padding:8px 0;border-bottom:1px solid var(--rule);letter-spacing:0}
+.cal .mo{padding:12px 0;border-bottom:1px solid var(--rule2)}
+.cal .m{font-size:20px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.3}
+.cal .m small{display:block;font-size:12.8px;color:var(--ink3);font-weight:400}
+.evt{display:grid;grid-template-columns:54px 1fr;gap:0 10px;font-size:14px;line-height:1.45;padding:3px 0}
+.evt .k{font-size:12.8px;font-weight:600;letter-spacing:0;color:var(--ink2)}
+.evt .k.ok{color:var(--emph)}
+.evt .k.pol{color:var(--claim)}
+.evt b{font-weight:600}
+.evt span{color:var(--ink2)}
+
+/* 멈춘 약 */
+.stops{border-top:1px solid var(--rule);margin-top:18px}
+.stop{display:grid;grid-template-columns:210px 1fr;gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--rule2)}
+.stop .why{font-weight:600;font-size:18px;line-height:1.35}
+.stop ul{margin:0;padding:0;list-style:none}
+.stop li{font-size:14px;color:var(--ink2);padding:2px 0;line-height:1.5}
+.stop li b{color:var(--ink);font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;max-width:560px;margin-top:14px;font-variant-numeric:tabular-nums}
+.pair div{border-top:1px solid var(--rule);padding:8px 0}
+.pair .ph{font-size:12.8px;color:var(--ink3);letter-spacing:0}
+.pair .up{color:var(--pos);font-size:20px;font-weight:300}
+.pair .dn{color:var(--risk);font-size:20px;font-weight:300}
+
+/* 표 */
+table.plain{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;margin-top:14px;font-variant-numeric:tabular-nums}
+table.plain th{font-size:12.8px;font-weight:500;color:var(--ink3);text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--ink3);letter-spacing:0;vertical-align:bottom}
+table.plain td{padding:8px 14px 8px 0;border-bottom:1px solid var(--rule2);vertical-align:top}
+table.plain td.r,table.plain th.r{text-align:right}
+
+/* 용어 */
+dl.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:18px 0 0;border-top:1px solid var(--rule)}
+dl.gl div{display:grid;grid-template-columns:128px 1fr;gap:0 14px;padding:9px 0;border-bottom:1px solid var(--rule2);font-size:14px;line-height:1.5}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--ink2)}
+ul.notes{margin:14px 0 0;padding:0 0 0 18px;max-width:52em;font-size:14px;color:var(--ink2)}
+ul.notes li{padding:3px 0}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.8px;color:var(--ink3);letter-spacing:0}
+
+@media (max-width:860px){
+  h1{font-size:31px}.dek{font-size:18px}h2{font-size:25px}
+  .find{grid-template-columns:1fr}.find .num{font-size:48px}
+  .rung{grid-template-columns:96px 1fr 48px}.rung .ex{grid-column:1/-1;padding-top:4px}
+  .pass{grid-template-columns:96px 1fr}
+  .mod,.trend,.stop{grid-template-columns:1fr}
+  .cmp .hd,.cmp .rw{grid-template-columns:104px 1fr 1fr;gap:0 12px}
+  .cal .hd,.cal .mo{grid-template-columns:64px 1fr}
+  .cal .hd span:nth-child(3){display:none}
+  .cal .mo .us{grid-column:2}
+  dl.gl{grid-template-columns:1fr}
+  .ruler .pl{font-size:12.8px}
+}
+@media (prefers-reduced-motion:no-preference){.cell,.modes button{transition:background-color .12s,color .12s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>바이오 신약 연구지도</h1>
+  <p class="dek">한국 상장사 132곳이 개발하는 신약 후보 466건과, 미국 중소형 바이오텍 65곳이 앞으로 12개월 안에 받는 임상·허가 판정을 질환과 기술 방식으로 다시 나눴습니다. 어떤 병에 어떤 방식의 약이 몰려 있고 어디까지 와 있는지를 한 장에서 봅니다.</p>
+  <p class="asof">기준일: 한국 2026-12-04, 미국 2026-12-03. 작성 2026-12-06. Korea Invest Insights. 공개 자료를 분류한 조사 자료이며 투자 권유가 아닙니다. <a href="https://koreainvestinsights.com/ko/post/korea-biotech-research-map-466-drug-candidates-cancer-early-stage-2026-12-06/" target="_top">해설 글 읽기</a></p>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <a href="#key">먼저 읽을 결론</a>
+  <a href="#ladder">약이 나오는 단계</a>
+  <a href="#map">연구지도</a>
+  <a href="#mods">기술 방식</a>
+  <a href="#krus">한국과 미국</a>
+  <a href="#trends">트렌드 지도</a>
+  <a href="#cal">12개월 달력</a>
+  <a href="#stops">멈춘 약</a>
+  <a href="#gloss">용어 풀이</a>
+  <a href="#notes">자료와 한계</a>
+</nav>
+
+<section id="key">
+  <h2>먼저 읽을 결론</h2>
+  <p class="lead">한국 신약 개발은 암에 가장 많이 몰려 있고, 그 대부분은 아직 사람에게 효과를 확인하기 전 단계입니다. 미국·유럽 허가를 향해 마지막 시험까지 간 약은 많지 않습니다.</p>
+
+  <div class="find">
+    <div class="num">36<small>%</small></div>
+    <div>
+      <h3>후보 466건 가운데 166건이 항암제입니다</h3>
+      <p>항암 후보의 71%(118건)는 동물 실험 단계이거나 사람 대상 첫 시험(1상) 단계입니다. 항체에 항암제를 매단 ADC는 28건인데 26건이 이 초기 단계에 있습니다. 숫자가 많은 곳과 증명이 끝난 곳은 다릅니다.</p>
+      <div class="prop" role="img" aria-label="전체 466건 중 항암 166건"><i style="width:35.6%"></i></div>
+      <div class="proplab">전체 466건 중 항암 166건</div>
+    </div>
+  </div>
+  <div class="find">
+    <div class="num">24<small>/ 92건</small></div>
+    <div>
+      <h3>마지막 시험 이상(3상·허가 심사·판매) 92건 중 미국·유럽 허가 경로는 24건입니다</h3>
+      <p>나머지 68건은 국내 허가용 시험입니다. 위장약, 백신, 당뇨 복합제, 보툴리눔 톡신처럼 이미 검증된 방식의 약이 많습니다. 세계 시장에서 값이 매겨지는 약은 24건 쪽에 있습니다.</p>
+      <div class="prop" role="img" aria-label="92건 중 미국·유럽 허가 경로 24건"><i style="width:26.1%"></i><i class="b" style="width:73.9%"></i></div>
+      <div class="proplab">진한 색 24건: 미국·유럽 허가 경로. 옅은 색 68건: 국내·중국 지역 허가 경로</div>
+    </div>
+  </div>
+  <div class="find">
+    <div class="num">16<small>/ 65건</small></div>
+    <div>
+      <h3>미국 중소형 바이오텍의 12개월 판정은 희귀·유전질환에 가장 많습니다</h3>
+      <p>65건 중 희귀·유전질환 16건, 암 10건, 면역·염증 9건입니다. 유전자·RNA 방식이 10건입니다. 한국의 3상 이상 92건에는 희귀·유전질환이 2건, 유전자·RNA 방식이 1건입니다. 두 나라의 후기 개발은 서로 다른 곳에 있습니다.</p>
+      <div class="prop" role="img" aria-label="미국 65건 중 희귀·유전질환 16건"><i style="width:24.6%"></i></div>
+      <div class="proplab">미국 65건 중 희귀·유전질환 16건. 분모가 다릅니다. 한국은 132개 사의 전체 후보, 미국은 회사당 대표 판정 1건입니다</div>
+    </div>
+  </div>
+</section>
+
+<section id="ladder">
+  <h2>약 하나가 나오기까지 거치는 단계</h2>
+  <p class="lead">신약 후보는 다섯 단계를 차례로 통과해야 팔 수 있습니다. 단계가 올라갈수록 시험 대상이 커지고 비용이 늘며, 대부분의 후보는 중간에 탈락합니다.</p>
+  <div class="ladder" id="ladderRows"></div>
+  <p class="cap">막대는 한국 상장사 후보 466건의 단계별 건수입니다(2026-12-04). 통과 확률은 2011~2020년 세계 임상 9,704건을 집계한 미국 바이오협회(BIO) 보고서의 전체 질환 평균입니다. 1상에서 2상으로 가는 확률은 최종 승인 확률 7.9%에서 나머지 세 구간을 나눠 구한 값입니다.</p>
+
+  <h3>2상에 있는 약이 최종 허가까지 갈 확률은 질환마다 다릅니다</h3>
+  <p>같은 2상이라도 심혈관과 항암은 열에 하나꼴이고, 대사 질환은 넷에 하나꼴입니다. 항암 1상 후보는 5.3%입니다. 이 차이 때문에 단계만 보고 약의 가치를 비교하면 틀립니다.</p>
+  <div class="scroll" style="padding:0 22px"><div class="ruler" id="ruler" role="img" aria-label="2상 후보의 최종 허가 확률. 심혈관 9.6%, 항암 10.8%, 전체 평균 15.1%, 자가면역 19.3%, 대사 25.0%"></div></div>
+  <p class="cap">BIO 2011~2020 보고서의 질환별 값입니다. 원문 표의 수치입니다.</p>
+</section>
+
+<section id="map">
+  <h2>연구지도: 어떤 병에, 어떤 방식으로</h2>
+  <p class="lead">세로는 겨냥하는 병, 가로는 약을 만드는 기술 방식입니다. 칸의 숫자는 한국 상장사의 후보 건수이고, 색이 진할수록 많습니다. 칸이나 병 이름을 누르면 아래에 약 목록이 나옵니다.</p>
+  <div class="modes" role="group" aria-label="지도에 보일 범위">
+    <button type="button" data-mode="all" aria-pressed="true">전체 후보 466건</button>
+    <button type="button" data-mode="late" aria-pressed="false">3상 이상만 92건</button>
+    <button type="button" data-mode="global" aria-pressed="false">미국·유럽 허가 경로만 160건</button>
+    <button type="button" data-mode="early" aria-pressed="false">전임상·1상만 274건</button>
+  </div>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+  <div class="legend" id="heatLegend"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+  <p class="cap">분류는 공시와 임상 등록부의 약물명·기전·적응증 표기를 보고 작성자가 정했습니다. 목록은 자동 수집한 원자료라서 표기가 거칠거나 틀린 곳이 있을 수 있습니다. 공시에 방식이 적히지 않은 57건과 적응증이 적히지 않은 18건은 따로 두었습니다. 같은 약을 두 회사가 나눠 가진 경우 회사별로 한 건씩 잡혀 있습니다. 목록의 적응증은 자료의 원문 표기입니다.</p>
+</section>
+
+<section id="mods">
+  <h2>기술 방식을 쉬운 말로</h2>
+  <p class="lead">약은 크기와 만드는 방법에 따라 몸 안에서 하는 일이 다릅니다. 오른쪽 띠는 한국 후보가 그 방식에서 어느 단계까지 와 있는지를 보여 줍니다. 색이 진할수록 뒤 단계입니다.</p>
+  <div class="mods" id="modRows"></div>
+  <div class="legend" id="stageLegend"></div>
+</section>
+
+<section id="krus">
+  <h2>한국과 미국은 서로 다른 곳에서 판정을 기다립니다</h2>
+  <p class="lead">왼쪽은 한국 상장사의 3상 이상 92건, 오른쪽은 미국 중소형 바이오텍이 12개월 안에 받는 판정 65건입니다. 한국은 소화기·백신·피부미용처럼 국내 허가용이 두텁고, 미국은 희귀·유전질환과 면역·염증이 두텁습니다.</p>
+  <div class="cmp" id="cmp"></div>
+  <div class="legend" id="cmpLegend"></div>
+  <p class="cap">미국 65건은 시가총액 3억~150억달러 바이오텍 173곳 가운데 2026-12부터 12개월 안에 2상·3상 결과나 FDA 허가 결정이 있는 회사를 고른 것입니다(3상 결과 39건, 허가 결정 14건, 2상 결과 12건). 대형 제약사와 한국의 초기 단계 후보는 이 비교에 없습니다. 분모가 다르므로 건수의 크기보다 영역별 구성을 보십시오.</p>
+</section>
+
+<section id="trends">
+  <h2>트렌드 지도: 무엇에서 무엇으로 옮겨 가는가</h2>
+  <p class="lead">조사 자료 전체에서 되풀이해 나온 흐름입니다. 왼쪽은 변화의 방향, 가운데는 근거 수치, 눈금은 그 흐름을 받치는 증거가 어디까지 쌓였는지입니다. 연구 단계 근거만 있는 흐름과 매출로 확인된 흐름을 구분해 읽어야 합니다.</p>
+  <div class="trends" id="trendRows"></div>
+  <p class="cap">증거 눈금은 작성자 판단입니다. 연구: 시험관·동물 또는 계약 체결 수준. 임상: 사람 대상 시험 결과. 매출: 팔리는 제품의 실적. 근거 문장 끝의 표시는 수치의 성격입니다. 2차는 다른 기관 집계를 옮긴 값, 견해는 증권사나 분석 작성자의 해석입니다.</p>
+</section>
+
+<section id="cal">
+  <h2>앞으로 12개월의 판정 달력</h2>
+  <p class="lead">결과가 나오면 지도의 칸이 바뀌는 일정입니다. 한국은 국내 상장사 후보의 일정이고, 미국은 중소형 바이오텍의 일정입니다. 한국 칸의 날짜 대부분은 임상 등록부에 적힌 자료 수집 완료 예정일이어서, 결과 발표는 그보다 몇 달 늦습니다.</p>
+  <div class="cal" id="calRows"></div>
+  <p class="cap">한국 일정은 임상 등록부와 공시에 적힌 일정 가운데 미국·유럽 허가 경로이거나 대형 파트너가 붙은 건을 골랐습니다. 미국 일정은 65건 가운데 허가 결정일이 확정된 건을 중심으로 골랐습니다. 회사 안내나 추정 일정은 바뀔 수 있습니다.</p>
+</section>
+
+<section id="stops">
+  <h2>멈춘 약이 알려 주는 것</h2>
+  <p class="lead">조사 기간에 멈추거나 늦어진 약을 원인별로 묶었습니다. 약효가 모자란 경우만 있는 것이 아닙니다. 규제 당국의 추가 요구, 파트너의 철수, 경쟁약의 선착, 자금 부족이 각각 다른 방식으로 개발을 멈춥니다.</p>
+  <div class="stops" id="stopRows"></div>
+  <h3>나쁜 결과에 주가가 더 크게 움직입니다</h3>
+  <p>IQVIA가 2017~2023년 임상 결과 발표 2,600여 건을 집계한 자료에서 좋은 결과 뒤 주가 상승보다 나쁜 결과 뒤 하락이 단계마다 더 컸습니다. 뒤 단계로 갈수록 차이가 벌어집니다.</p>
+  <div class="pair" role="img" aria-label="임상 결과 뒤 주가 반응. 1상 긍정 +3% 부정 -7%, 2상 긍정 +12% 부정 -16%, 3상 긍정 +11% 부정 -22%">
+    <div><div class="ph">1상</div><div class="up">+3%</div><div class="dn">−7%</div></div>
+    <div><div class="ph">2상</div><div class="up">+12%</div><div class="dn">−16%</div></div>
+    <div><div class="ph">3상</div><div class="up">+11%</div><div class="dn">−22%</div></div>
+  </div>
+  <p class="cap">IQVIA 백서 "How clinical trial results impact biopharma valuations"의 단계별 값입니다.</p>
+</section>
+
+<section id="gloss">
+  <h2>용어 풀이</h2>
+  <dl class="gl" id="gloss-list"></dl>
+</section>
+
+<section id="notes">
+  <h2>자료와 한계</h2>
+  <ul class="notes">
+    <li><strong>자료.</strong> 한국은 한국거래소 상장법인 목록, 금융감독원 전자공시(DART)의 정기보고서와 수시공시, 미국 임상 등록부(ClinicalTrials.gov)를 모아 만든 자체 목록입니다. 미국은 SEC 공시와 회사 발표, 임상 등록부를 썼습니다. 추세 수치는 회사 실적 발표, 학회 발표, 집계 기관 자료, 증권사 리포트에서 가져왔고 근거 문장 끝에 성격을 적었습니다.</li>
+    <li><strong>분모.</strong> 한국은 상장사 2,771곳 중 신약 후보를 가진 132곳의 466건입니다(진행 중 459건, 중단·권리 반환 7건). 순수 위탁생산, 복제약, 의료기기, 진단, 미용 회사는 대상에서 뺐습니다. 미국은 시가총액 3억~150억달러 바이오텍 173곳 중 65곳이고 회사마다 대표 판정 1건만 셉니다.</li>
+    <li><strong>분류.</strong> 질환 영역 13개와 기술 방식 12개는 이 지도를 위해 만든 묶음입니다. 공시에 방식이 적히지 않은 후보는 약물명과 기전 문구로 정했고, 알 수 없는 57건은 따로 두었습니다. 희귀병이면서 뇌 질환인 약처럼 경계에 있는 건은 한쪽에만 넣었습니다.</li>
+    <li><strong>중복.</strong> 레이저티닙(유한양행·오스코텍)처럼 권리를 나눠 가진 약은 두 회사에 각각 잡혀 있습니다. 건수는 회사와 약의 쌍 기준입니다.</li>
+    <li><strong>한계.</strong> 국내 단독 임상은 공시에 기전·적응증이 없는 경우가 많습니다. 2차 집계와 증권사 견해로 표시한 값은 원 집계를 다시 확인하지 않았습니다. 2026-12-04 이후의 임상 결과와 허가 결정은 반영하지 않았습니다. 통과 확률은 과거 평균이고 개별 약의 성공 확률이 아닙니다.</li>
+    <li><strong>이해관계.</strong> 글쓴이가 속한 회사나 그 회사가 운용하는 펀드가 표에 실린 회사 일부에 투자하고 있을 수 있습니다. 표와 본문은 공개 자료를 분류한 것이고 개별 회사에 대한 투자 의견이 아닙니다.</li>
+  </ul>
+  <p class="cap">외부 원천: KRX KIND 상장법인 목록, OpenDART 공시, ClinicalTrials.gov, SEC EDGAR, BIO·Informa·QLS <a href="https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020">Clinical Development Success Rates 2011–2020</a>. 조사 목적의 자료이며 투자 조언이 아닙니다.</p>
+</section>
+
+<footer>바이오 신약 연구지도 · <a href="https://koreainvestinsights.com/" target="_top">Korea Invest Insights</a> · 2026-12-06 작성 · 기준일 한국 2026-12-04, 미국 2026-12-03</footer>
+</div>
+
+<script>
+const KR = [{"c":"유한양행","n":"Lazertinib (Leclaza / Lazcluze)","a":0,"m":0,"s":4,"g":1,"p":"Janssen (J&J)","x":1,"i":"EGFR-mutated NSCLC (1L w/ amivantamab)"},{"c":"알테오젠","n":"Keytruda Qlex (MK-3475A / pembrolizumab berahyaluronidase)","a":0,"m":9,"s":4,"g":1,"p":"Merck (MSD)","x":1,"i":"Keytruda pan-tumor subcutaneous formulation"},{"c":"오스코텍","n":"Lazertinib Co-Royalty Economic Right (w/ Genosco)","a":0,"m":0,"s":4,"g":1,"p":"Janssen (via Yuhan)","x":1,"i":"EGFRm NSCLC"},{"c":"SK바이오사이언스","n":"GBP410 (21-valent PCV)","a":4,"m":7,"s":3,"g":1,"p":"Sanofi","x":1,"i":"Pediatric pneumococcal disease"},{"c":"HK이노엔","n":"Tegoprazan (K-CAB)","a":6,"m":0,"s":4,"g":1,"p":"Sebela (Braintree)","x":1,"i":"EE / NERD (US NDA via Sebela)"},{"c":"셀트리온","n":"Zymfentra (Infliximab SC novel US BLA)","a":2,"m":9,"s":4,"g":1,"p":"Celltrion USA (Direct)","x":1,"i":"Ulcerative colitis & Crohn disease"},{"c":"에스케이바이오팜","n":"Cenobamate (Xcopri)","a":3,"m":0,"s":4,"g":1,"p":"SK Life Science (US Direct) / Angelini / Ono","x":1,"i":"Adult & generalized epilepsy (US direct sales)"},{"c":"한올바이오파마","n":"IMVT-1402 (Next-gen FcRn)","a":2,"m":1,"s":3,"g":1,"p":"Immunovant (Roivant)","x":1,"i":"Graves disease, RA, MG, CIDP, CLE"},{"c":"녹십자","n":"Alyglo (IVIG-SN 10%)","a":2,"m":10,"s":4,"g":1,"p":"GC Biopharma USA (Direct)","x":1,"i":"Primary humoral immunodeficiency (US commercial)"},{"c":"인제니아테라퓨틱스","n":"MK-8748 (Restoret / IGT-427 / IGT-472)","a":5,"m":1,"s":3,"g":1,"p":"Merck (MSD / EyeBio)","x":1,"i":"Wet AMD & DME (5 global Phase 3 trials, 5,172 pts)"},{"c":"HLB","n":"Lirafugratinib (FGFR2 inhibitor)","a":0,"m":0,"s":4,"g":1,"p":"Elevar (in-licensed from Relay)","x":1,"i":"FGFR2-fusion cholangiocarcinoma"},{"c":"한미약품","n":"Efinopegdutide (MK-6024)","a":1,"m":4,"s":2,"g":1,"p":"Merck (MSD)","x":1,"i":"MASH (Metabolic dysfunction-associated steatohepatitis)"},{"c":"아이엠바이오로직스","n":"NAV-240 (IMB-101, OX40L x TNFa)","a":2,"m":2,"s":2,"g":1,"p":"Navigator Medicines","x":1,"i":"Hidradenitis suppurativa (HS) / autoimmune"},{"c":"에이프릴바이오","n":"EVO301 (APB-R3, IL-18BP)","a":2,"m":2,"s":2,"g":1,"p":"Evommune","x":1,"i":"Atopic dermatitis & inflammatory disease"},{"c":"제넥신","n":"Efepoetin alfa (GX-E4)","a":8,"m":2,"s":3,"g":1,"p":"KG Bio (Indonesia/ASEAN)","x":1,"i":"CKD anemia (Indonesia approved; Asia Phase 3)"},{"c":"리가켐바이오","n":"LCB84 (TROP2 ADC)","a":0,"m":3,"s":1,"g":1,"p":"Janssen (J&J)","x":1,"i":"Advanced solid tumors (TNBC, NSCLC)"},{"c":"한미약품","n":"HM17321 (RG7985, UCN2 analog)","a":1,"m":4,"s":1,"g":1,"p":"Genentech / Roche","x":1,"i":"Obesity with lean mass preservation"},{"c":"네이처셀","n":"JointStem (Autologous Adipose-Derived MSC)","a":7,"m":5,"s":3,"g":1,"p":"","x":1,"i":"Severe knee osteoarthritis (US FDA Phase 2b/3a active, RMAT/BTD)"},{"c":"종근당","n":"PKN605 (CKD-510 HDAC6)","a":8,"m":0,"s":2,"g":1,"p":"Novartis","x":1,"i":"Atrial Fibrillation"},{"c":"한미약품","n":"HM15275 (LA-TRIPLE)","a":1,"m":4,"s":2,"g":1,"p":"","x":1,"i":"Obesity"},{"c":"디앤디파마텍","n":"DD01 (PEG-GLP1/GCG)","a":1,"m":4,"s":2,"g":1,"p":"","x":1,"i":"MASH (48-week biopsy Phase 2)"},{"c":"지씨셀","n":"AlloNK (AB-101 / GCC4001)","a":2,"m":5,"s":1,"g":1,"p":"Artiva Biotherapeutics (US)","x":1,"i":"Autoimmune (lupus nephritis / RA) & B-cell lymphoma"},{"c":"온코닉테라퓨틱스","n":"Zastaprazan (Jaqbo)","a":6,"m":0,"s":4,"g":0,"p":"Livzon Pharmaceutical (China)","x":1,"i":"GERD / gastric ulcer (Korea + China NMPA approved 2026-11)"},{"c":"앱클론","n":"HLX22 (AC101, HER2 mAb)","a":0,"m":1,"s":3,"g":1,"p":"Henlius (Alligator 35% revenue share)","x":1,"i":"1L HER2+ Gastric cancer & HER2-low breast cancer"},{"c":"동아에스티","n":"DA-1241 (GPR119 agonist)","a":1,"m":0,"s":2,"g":1,"p":"MetaVia (subsidiary)","x":1,"i":"MASH / T2D (US Phase 2a via MetaVia)"},{"c":"큐로셀","n":"Rimqarto (Anbal-cel CD19 CAR-T)","a":0,"m":5,"s":4,"g":0,"p":"","x":1,"i":"r/r DLBCL (MFDS approved 2026-04-29, 국산신약 제42호 림카토주)"},{"c":"디앤디파마텍","n":"Oralink Oral GLP-1 (MET-097o / MET-224o)","a":1,"m":9,"s":1,"g":1,"p":"Metsera (Pfizer)","x":1,"i":"Obesity / T2D"},{"c":"메지온","n":"Jurvigo (Udenafil)","a":10,"m":0,"s":3,"g":1,"p":"","x":1,"i":"Fontan adolescent exercise capacity (FUEL-2 Phase 3)"},{"c":"와이바이오로직스","n":"NAV-240 / IMB-101 (YBL-034 항-OX40L×TNFα 이중항체)","a":2,"m":2,"s":2,"g":1,"p":"Navigator Medicines (via IMBiologics/HK inno.N)","x":1,"i":"Autoimmune disease / Hidradenitis Suppurativa"},{"c":"리가켐바이오","n":"IKS014 (HER2 ADC)","a":0,"m":3,"s":1,"g":1,"p":"Iksuda Therapeutics / Fosun","x":1,"i":"HER2+ / HER2-low breast cancer (post-Enhertu)"},{"c":"한미약품","n":"Efpeglenatide","a":1,"m":4,"s":4,"g":0,"p":"","x":1,"i":"Obesity (Korea commercial / Phase 3)"},{"c":"바이오솔루션","n":"카티라이프 (CartiLife Autologous Chondrocyte Therapy)","a":7,"m":5,"s":4,"g":0,"p":"","x":1,"i":"Articular cartilage defect / knee osteoarthritis (KR MFDS full approval 2025-04 after Phas"},{"c":"보로노이","n":"ORIC-114 (EGFR/HER2 exon20)","a":0,"m":0,"s":1,"g":1,"p":"ORIC Pharmaceuticals","x":1,"i":"EGFR/HER2 exon20 NSCLC w/ CNS metastases"},{"c":"한미약품","n":"Sonefpeglutide (GLP-2 analog)","a":10,"m":4,"s":2,"g":1,"p":"Eli Lilly","x":1,"i":"Short Bowel Syndrome (SBS)"},{"c":"에스티팜","n":"Pirmitegravir (STP0404)","a":4,"m":0,"s":2,"g":1,"p":"","x":1,"i":"HIV-1 infection (Global Phase 2a)"},{"c":"큐리언트","n":"Telacebec (Q203)","a":4,"m":0,"s":2,"g":1,"p":"TB Alliance","x":1,"i":"Buruli ulcer / MDR-TB (FDA PRV candidate)"},{"c":"에이비엘바이오","n":"ABL301 (SAR446159, alpha-Synuclein x IGF1R Bispecific)","a":3,"m":2,"s":1,"g":1,"p":"Sanofi","x":1,"i":"Parkinson's disease (US Phase 1 completed)"},{"c":"동아에스티","n":"DA-7218 (시벡스트로 / Tedizolid)","a":4,"m":0,"s":4,"g":1,"p":"MSD","x":1,"i":"Acute Bacterial Skin and Skin Structure Infections (Global FDA/EMA/JP Approved)"},{"c":"HK이노엔","n":"Ecnoglutide (KR rights)","a":1,"m":4,"s":3,"g":0,"p":"","x":1,"i":"Obesity / T2D (Korea Phase 3)"},{"c":"에이비엘바이오","n":"Givastomig (TJ033721)","a":0,"m":2,"s":2,"g":1,"p":"NovaBridge (I-Mab)","x":1,"i":"1L Gastric / GEJ cancer"},{"c":"에스케이바이오팜","n":"Carisbamate","a":3,"m":0,"s":3,"g":1,"p":"","x":1,"i":"Seizures, Lennox Gastaut Syndrome"},{"c":"유한양행","n":"Lesigercept (GI-301)","a":2,"m":2,"s":2,"g":1,"p":"","x":1,"i":"Chronic spontaneous urticaria / allergy"},{"c":"영진약품","n":"KL1333","a":10,"m":0,"s":3,"g":1,"p":"Pharming Technologies B.V.","x":1,"i":"미토콘드리아 이상 등 희귀질환"},{"c":"알테오젠","n":"ALT-B4 Multi-Target License (Novartis / AstraZeneca / GSK)","a":0,"m":9,"s":0,"g":1,"p":"Novartis / AstraZeneca / GSK","x":1,"i":"Multiple oncology & immunology biologics"},{"c":"넥스아이","n":"NXI-101 (ONCOKINE-1 / Ono deal)","a":0,"m":1,"s":1,"g":1,"p":"Ono Pharmaceutical","x":1,"i":"IO-refractory solid tumors"},{"c":"티움바이오","n":"Merigolix (TU2670)","a":11,"m":0,"s":2,"g":1,"p":"Hansoh (China) / Daewon (KR)","x":1,"i":"Endometriosis & uterine fibroids"},{"c":"알테오젠","n":"Enhertu SC (ALT-B4 Daiichi Sankyo)","a":0,"m":9,"s":1,"g":1,"p":"Daiichi Sankyo","x":1,"i":"HER2+ / HER2-low breast & solid tumors"},{"c":"올릭스","n":"OLX702A (MARC1 siRNA)","a":1,"m":6,"s":1,"g":1,"p":"Eli Lilly","x":1,"i":"MASH & cardiovascular / obesity"},{"c":"퓨쳐켐","n":"FC705 ([177Lu]Ludotadipep PSMA RLT)","a":0,"m":8,"s":3,"g":0,"p":"HTDK (China)","x":1,"i":"mCRPC prostate cancer (KR Phase 3 active; US Phase 2a topline 2026-10)"},{"c":"신풍제약","n":"Otaplimastat (SP-8203)","a":3,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Acute ischemic stroke"},{"c":"티움바이오","n":"Tosposertib (TU2218, TGF-b R1 / VEGFR2)","a":0,"m":0,"s":2,"g":1,"p":"","x":1,"i":"BTC & head/neck cancer (Keytruda combo Phase 2a)"},{"c":"샤페론","n":"Nugel (HY209 GPCR19 agonist)","a":2,"m":0,"s":2,"g":1,"p":"","x":1,"i":"Atopic dermatitis (US Phase 2b)"},{"c":"리가켐바이오","n":"ONO-7429 (L1CAM ADC)","a":0,"m":3,"s":1,"g":1,"p":"Ono Pharmaceutical","x":1,"i":"Solid tumors"},{"c":"에임드바이오","n":"BHV-1530 (AMB302, FGFR3 ADC)","a":0,"m":3,"s":1,"g":1,"p":"Biohaven","x":1,"i":"Urothelial carcinoma & FGFR3+ solid tumors"},{"c":"유바이오로직스","n":"EuTYPH-C (유티프씨주 장티푸스 접합백신, 수출용 허가·WHO-PQ)","a":4,"m":7,"s":4,"g":0,"p":"","x":1,"i":"Typhoid fever prevention"},{"c":"대화제약","n":"PDHP-0004","a":0,"m":0,"s":4,"g":0,"p":"","x":1,"i":"유방암, 위암, 고형암"},{"c":"녹십자","n":"LA-GLA (Fabry enzyme w/ Hanmi)","a":10,"m":10,"s":1,"g":1,"p":"BioMarin / Hanmi","x":1,"i":"Fabry disease"},{"c":"삼성제약","n":"GV1001 (KR Pancreatic Cancer / Alzheimer Rights)","a":0,"m":4,"s":3,"g":0,"p":"","x":1,"i":"Pancreatic cancer / Alzheimer disease"},{"c":"에이비엘바이오","n":"ABL103 (B7-H4 x 4-1BB Bispecific)","a":0,"m":2,"s":1,"g":1,"p":"","x":1,"i":"Advanced solid tumors"},{"c":"동아에스티","n":"DA-1726 (Oxyntomodulin GLP-1/GCG)","a":1,"m":4,"s":1,"g":1,"p":"MetaVia (subsidiary)","x":1,"i":"Obesity (US Phase 1 via MetaVia)"},{"c":"알지노믹스","n":"RZ-001 (hTERT RNA trans-splicing)","a":0,"m":6,"s":2,"g":0,"p":"","x":1,"i":"HCC & Glioblastoma (FDA RMAT / EMA ODD)"},{"c":"올릭스","n":"OLX104C (AR-targeting siRNA)","a":11,"m":6,"s":1,"g":1,"p":"","x":1,"i":"안드로겐성 탈모증(AGA)"},{"c":"올릭스","n":"OLX301A (Dry/Wet AMD)","a":5,"m":6,"s":1,"g":1,"p":"","x":1,"i":"Geographic atrophy / AMD"},{"c":"에이비엘바이오","n":"Grabody-B BBB Shuttle Platform (Eli Lilly Multi-Target Collaboration)","a":3,"m":9,"s":0,"g":1,"p":"Eli Lilly","x":1,"i":""},{"c":"지아이이노베이션","n":"GI-102 (CD80-IL2v)","a":0,"m":2,"s":2,"g":1,"p":"","x":1,"i":"IO-refractory solid tumors (SC / Keytruda combo)"},{"c":"인투셀","n":"OHPAS ADC Linker Platform (Samsung Bioepis License)","a":0,"m":3,"s":1,"g":1,"p":"Samsung Bioepis","x":1,"i":"Solid tumor ADC targets"},{"c":"에이비엘바이오","n":"Grabody-B BBB Shuttle Platform (GSK Multi-Target Collaboration)","a":3,"m":9,"s":0,"g":1,"p":"GSK","x":1,"i":"Neurodegenerative diseases"},{"c":"한올바이오파마","n":"Batoclimab (China Harbour BioMed)","a":2,"m":1,"s":4,"g":0,"p":"Harbour BioMed (China)","x":1,"i":"Generalized Myasthenia Gravis (gMG)"},{"c":"보로노이","n":"VRN11 / VRN110755 (EGFR C797S)","a":0,"m":0,"s":1,"g":1,"p":"","x":1,"i":"EGFR-mutated NSCLC (post-osimertinib)"},{"c":"셀비온","n":"Lu-177-DGUL (PSMA RPT)","a":0,"m":8,"s":2,"g":0,"p":"","x":1,"i":"mCRPC prostate cancer"},{"c":"SK바이오사이언스","n":"NBP608 (Mid Potency)","a":4,"m":7,"s":3,"g":0,"p":"","x":1,"i":"Varicella (Chickenpox)"},{"c":"현대바이오","n":"CP-COV03","a":4,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Dengue"},{"c":"보령","n":"BRC-201","a":4,"m":7,"s":3,"g":0,"p":"","x":1,"i":"Influenza"},{"c":"대웅제약","n":"Bersiporocin","a":9,"m":0,"s":2,"g":1,"p":"","x":1,"i":"Idiopathic Pulmonary Fibrosis (IPF)"},{"c":"한미약품","n":"HIP2602","a":11,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Erectile Dysfunction"},{"c":"유한양행","n":"ABL105 (HER2x4-1BB)","a":0,"m":2,"s":1,"g":1,"p":"","x":1,"i":"HER2-positive solid tumors"},{"c":"에스티큐브","n":"Nelmastobart (hSTC810 Anti-BTN1A1)","a":0,"m":1,"s":2,"g":0,"p":"","x":1,"i":"NSCLC & Metastatic Colorectal Cancer"},{"c":"이뮨온시아","n":"Danburuglimab (IMC-001 PD-L1)","a":0,"m":1,"s":2,"g":0,"p":"3D Medicines (China IMC-002)","x":1,"i":"NK/T-cell lymphoma & solid tumors"},{"c":"비보존 제약","n":"Unapra (Opiranserin)","a":3,"m":0,"s":4,"g":0,"p":"","x":1,"i":"Post-operative pain (Korea MFDS approved)"},{"c":"알테오젠","n":"ALT-BB4 (테르가제 / Tergase)","a":11,"m":10,"s":4,"g":0,"p":"","x":1,"i":"Edema/pain relief & tissue permeability (KR MFDS Approved 2024)"},{"c":"휴온스","n":"HU-045","a":11,"m":10,"s":3,"g":0,"p":"","x":1,"i":"Glabellar Lines"},{"c":"대웅제약","n":"Fexuprazan (Fexuclue)","a":6,"m":0,"s":4,"g":0,"p":"Regional partners (LatAm / Asia)","x":1,"i":"GERD / erosive esophagitis"},{"c":"메드팩토","n":"Vactosertib (TEW-7197, TGF-beta R1 Inhibitor)","a":0,"m":0,"s":2,"g":1,"p":"","x":1,"i":"Osteosarcoma, colorectal cancer, NSCLC, pancreatic cancer (multi-trial consolidated)"},{"c":"대웅제약","n":"HL036 (Tanfanercept 공동개발)","a":5,"m":10,"s":3,"g":1,"p":"HanAll Biopharma","x":1,"i":"Dry Eye Disease"},{"c":"테고사이언스","n":"TPX-115 (Rotator Cuff Tear Allogeneic Fibroblast)","a":7,"m":5,"s":3,"g":0,"p":"","x":1,"i":"Partial-thickness rotator cuff tear (KR Ph3 / US Ph2)"},{"c":"동아에스티","n":"DA-9801 (당뇨병성신경병증 천연물신약)","a":3,"m":10,"s":3,"g":1,"p":"MetaVia","x":1,"i":"Diabetic Neuropathy"},{"c":"에임드바이오","n":"ODS025 (BI 4060107, Solid-Tumor ADC)","a":0,"m":3,"s":1,"g":1,"p":"Boehringer Ingelheim","x":1,"i":"Solid tumors"},{"c":"압타바이오","n":"Isuzinaxib (APX-115 NOX inhibitor)","a":8,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Diabetic kidney disease & acute kidney injury"},{"c":"일동제약","n":"ID110521156 (Oral small-molecule GLP-1)","a":1,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Obesity / T2D"},{"c":"휴온스","n":"HUC3-637","a":5,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Primary Open Angle Glaucoma (POAG), Ocular Hypertension"},{"c":"국제약품","n":"TFC-003","a":5,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Glaucoma Open-Angle Primary, Ocular Hypertension"},{"c":"코오롱생명과학","n":"KLS-2031 (AAV Neuropathic Pain Gene Therapy)","a":3,"m":6,"s":1,"g":1,"p":"","x":1,"i":"Neuropathic pain (US Phase 1/2a completed; CSR received 2024-06)"},{"c":"유바이오로직스","n":"유코백-19 (EuCorVac-19 COVID-19 예방백신)","a":4,"m":7,"s":4,"g":0,"p":"","x":1,"i":"COVID-19 prevention"},{"c":"유바이오로직스","n":"EuNmCV-5 (5가 수막구균 접합백신)","a":4,"m":7,"s":3,"g":0,"p":"","x":1,"i":"Meningococcal disease prevention (5 serogroups)"},{"c":"코오롱생명과학","n":"TG-C (TissueGene-C Regional Sublicense & Royalty Right)","a":7,"m":5,"s":2,"g":0,"p":"Pine Pharmaceuticals Pte., Ltd. (구 Juniper Biologics, 40개국)","x":1,"i":"Knee osteoarthritis"},{"c":"지씨셀","n":"Immuncell-LC","a":0,"m":5,"s":3,"g":0,"p":"","x":1,"i":"Pancreatic Ductal Adenocarcinoma"},{"c":"녹십자","n":"GC3114B","a":4,"m":7,"s":3,"g":0,"p":"","x":1,"i":"Influenza A, Influenza B, Influenza Vaccination"},{"c":"지엘팜텍","n":"W2505","a":11,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Erectile Dysfunctions"},{"c":"휴온스","n":"HUC1-394 (NCP112 Dry Eye Novel Drug)","a":5,"m":4,"s":2,"g":0,"p":"","x":1,"i":"Dry eye disease"},{"c":"큐리언트","n":"Mocaciclib (Q901, CDK7 inhibitor)","a":0,"m":0,"s":1,"g":1,"p":"","x":1,"i":"Solid tumors (Keytruda combo / Phase 1/2)"},{"c":"앱클론","n":"Nespe-cel (AT101 CD19 CAR-T)","a":0,"m":5,"s":2,"g":0,"p":"","x":1,"i":"r/r DLBCL (Korea Phase 2)"},{"c":"엔지켐생명과학","n":"EC-18","a":2,"m":0,"s":2,"g":1,"p":"","x":1,"i":"Atopic Dermatitis"},{"c":"일양약품","n":"IYRD-1002","a":0,"m":0,"s":4,"g":0,"p":"","x":1,"i":"(1)만성골수성백혈병1차치료제(2)만성골수성백혈병 2차치료제"},{"c":"대웅제약","n":"DWP16001","a":8,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Type 2 Diabetic Nephropathy"},{"c":"대웅제약","n":"DWP450 20 U","a":11,"m":10,"s":3,"g":0,"p":"","x":1,"i":"Glabellar Lines"},{"c":"JW중외제약","n":"KLH-2109","a":11,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Menorrhagia, Uterine Fibroids"},{"c":"한미약품","n":"BH3120 (PD-L1 x 4-1BB Bispecific)","a":0,"m":2,"s":1,"g":1,"p":"","x":1,"i":"Advanced solid tumors"},{"c":"부광약품","n":"Lurasidone","a":3,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Major Depressive Disorder (MDD), Major Depressive Disorder With Psychotic Features"},{"c":"네오이뮨텍","n":"Efineptakin alfa (NT-I7)","a":0,"m":2,"s":2,"g":1,"p":"","x":1,"i":"Acute radiation syndrome (ARS) & CAR-T combo"},{"c":"바이오솔루션","n":"카티로이드 (CartilOiD Allogeneic Chondrocyte Therapy)","a":7,"m":5,"s":1,"g":1,"p":"","x":1,"i":"Articular cartilage defect / osteoarthritis (Australia Phase 1/2 ongoing)"},{"c":"대원제약","n":"Experimental","a":9,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Perennial Allergic Rhinitis Accompanied by Asthma"},{"c":"지씨셀","n":"Allogeneic NK Cells","a":2,"m":5,"s":2,"g":1,"p":"","x":1,"i":"Refractory Rheumatoid Arthritis (RA), Idiopathic Inflammatory Myopathies (IIMs)"},{"c":"대원제약","n":"DW5121","a":9,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Acute Bronchitis"},{"c":"유한양행","n":"YHP2401","a":9,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Acute Bronchitis"},{"c":"안트로젠","n":"Fibringlue","a":2,"m":5,"s":3,"g":0,"p":"","x":1,"i":"Crohn's Fistula"},{"c":"유나이티드","n":"UI064 (KU-001 Respiratory IMD)","a":9,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Respiratory disease (KR Phase 3)"},{"c":"아이진","n":"EG-MCV4","a":4,"m":7,"s":3,"g":0,"p":"(주)한국비엠아이","x":1,"i":"수막구균(Neisseria meningitidis)에 의한 침습성 수막구균 질환"},{"c":"녹십자","n":"I.V.-Hepabig (GC5103)","a":4,"m":10,"s":3,"g":0,"p":"","x":1,"i":"Hepatitis B"},{"c":"젬백스","n":"Tertomotide (GV1001)","a":3,"m":4,"s":2,"g":1,"p":"삼성제약 (KR license)","x":1,"i":"Progressive Supranuclear Palsy (PSP) / Alzheimer's"},{"c":"한미약품","n":"HM15211","a":1,"m":4,"s":2,"g":1,"p":"","x":1,"i":"NASH - Nonalcoholic Steatohepatitis"},{"c":"한미약품","n":"HM15136","a":10,"m":4,"s":2,"g":1,"p":"","x":1,"i":"Congenital Hyperinsulinism"},{"c":"온코닉테라퓨틱스","n":"Nesuparib (PARP/TNKS)","a":0,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Pancreatic & endometrial cancer"},{"c":"지놈앤컴퍼니","n":"GENA-111 (GN-002 / Debio 0633 ADC Antibody)","a":0,"m":3,"s":0,"g":1,"p":"Debiopharm","x":1,"i":"고형암"},{"c":"강스템바이오텍","n":"OSCA (Stem Cell Knee Osteoarthritis Therapy)","a":7,"m":5,"s":2,"g":0,"p":"YooYoung Pharmaceutical (KR)","x":1,"i":"Knee osteoarthritis (KR Phase 2a dosing ongoing)"},{"c":"유한양행","n":"YH25724","a":1,"m":2,"s":1,"g":0,"p":"베링거인겔하임(Boehringer Ingelheim International GmbH)","x":1,"i":"Healthy Participants"},{"c":"종근당","n":"D745","a":1,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Type 2 Diabetes"},{"c":"동아에스티","n":"DA5221-B1","a":1,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Type 2 Diabetes"},{"c":"JW중외제약","n":"JW0201","a":1,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Type 2 Diabetes Mellitus"},{"c":"유한양행","n":"NTCB02-1","a":6,"m":10,"s":3,"g":0,"p":"","x":1,"i":"Parenteral Nutrition"},{"c":"유한양행","n":"NTCB01-1","a":6,"m":10,"s":3,"g":0,"p":"","x":1,"i":"Parenteral Nutrition"},{"c":"삼천당제약","n":"S-PASS Oral Semaglutide / GLP-1","a":1,"m":9,"s":1,"g":0,"p":"","x":1,"i":"Obesity / T2D"},{"c":"인트론바이오","n":"SAL200","a":4,"m":10,"s":2,"g":1,"p":"바질리아","x":1,"i":"메티실린 감수성 및 내성 황색포도상구균 (Staphylococcus aureus)에 의한 감염성 심내막염 (infective endocarditis) 및 균혈증"},{"c":"지아이이노베이션","n":"GI-301 (YH35324 IgE trap)","a":2,"m":2,"s":1,"g":0,"p":"Yuhan / Maruho (Japan)","x":1,"i":"Allergic disease / CSU"},{"c":"인벤티지랩","n":"IVL3003 (Long-Acting Dementia Injectable)","a":3,"m":9,"s":1,"g":1,"p":"종근당","x":1,"i":"치매(알츠하이머병)"},{"c":"대웅제약","n":"DWP712 .","a":11,"m":10,"s":3,"g":0,"p":"","x":1,"i":"Glabellar Lines"},{"c":"안트로젠","n":"ALLO-ASC-DFU","a":11,"m":5,"s":3,"g":0,"p":"","x":1,"i":"Diabetic Foot Ulcer"},{"c":"JW중외제약","n":"Epaminurad","a":7,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Gout"},{"c":"헬릭스미스","n":"VM202","a":12,"m":6,"s":3,"g":0,"p":"Beijing Northland Biotech","x":1,"i":""},{"c":"안트로젠","n":"ALLO-ASC","a":12,"m":5,"s":3,"g":0,"p":"Ishin 제약","x":1,"i":""},{"c":"녹십자","n":"GC1130A","a":10,"m":10,"s":1,"g":1,"p":"","x":1,"i":"Sanfilippo Syndrome Type A"},{"c":"동아에스티","n":"DA-5212","a":6,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Functional Dyspepsia"},{"c":"동아에스티","n":"DA-5219","a":6,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Gastritis Acute, Gastritis Chronic"},{"c":"한미약품","n":"HIP0612","a":6,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Gastric Ulcer"},{"c":"대웅제약","n":"DWJ1609","a":6,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Colonoscopy"},{"c":"대원제약","n":"DW4421","a":6,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Erosive Reflux Disease, GERD (Gastroesophageal Reflux Disease)"},{"c":"셀트리온","n":"CT-P70 (c-Met ADC)","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"NSCLC and solid tumors"},{"c":"삼성에피스홀딩스","n":"SBE303 / E303 (Nectin-4 ADC, IntoCell OHPAS)","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"Solid tumors (Samsung Bioepis first novel ADC in Phase 1)"},{"c":"인벤티지랩","n":"IVL3001","a":11,"m":9,"s":2,"g":1,"p":"대웅제약","x":1,"i":"남성형 탈모"},{"c":"알지노믹스","n":"Lilly RNA Editing Collaboration","a":10,"m":6,"s":0,"g":1,"p":"Eli Lilly","x":1,"i":"Hereditary hearing loss / genetic diseases"},{"c":"지씨셀","n":"GCC2005 (AB-205 CD5 CAR-NK)","a":0,"m":5,"s":1,"g":0,"p":"Artiva Biotherapeutics (ex-Asia/Oceania)","x":1,"i":"NK 및 T세포 악성종양"},{"c":"에이비온","n":"Vabametkib (ABN401 c-MET)","a":0,"m":0,"s":2,"g":1,"p":"","x":1,"i":"MET exon14 NSCLC (Phase 2)"},{"c":"테고사이언스","n":"TPX-114 (자가 회전근개전층파열 세포치료제)","a":7,"m":5,"s":3,"g":0,"p":"","x":1,"i":"Full-thickness Rotator Cuff Tear (KR Phase 3)"},{"c":"지놈앤컴퍼니","n":"GENA-104 (GN-001 / EP0089 CNTN4 antibody)","a":0,"m":1,"s":0,"g":1,"p":"Ellipses Pharma Limited","x":1,"i":"고형암(CNTN4 과발현)"},{"c":"휴온스","n":"Hyalein Mini Eye Drops","a":5,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Dry Eye Syndromes"},{"c":"휴온스","n":"HU007","a":5,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Dry Eye Disease"},{"c":"강스템바이오텍","n":"Furestem-RA (퓨어스템-알에이주)","a":2,"m":5,"s":2,"g":0,"p":"","x":1,"i":"류마티스관절염(RA)"},{"c":"코아스템켐온","n":"Lenzumestrocel","a":3,"m":5,"s":3,"g":0,"p":"","x":1,"i":"Amyotrophic Lateral Sclerosis"},{"c":"한미약품","n":"HCP1004","a":3,"m":0,"s":3,"g":0,"p":"","x":1,"i":"Chronic Low-back Pain"},{"c":"파라택시스코리아","n":"BBT-401","a":2,"m":0,"s":2,"g":1,"p":"대웅제약","x":1,"i":"궤양성대장염"},{"c":"오름테라퓨틱","n":"ORM-1153 (CD123 GSPT1 DAC)","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"Hematologic malignancies"},{"c":"와이바이오로직스","n":"YBL-015 (항-B7-H3 ADC, 인투셀 공동개발·후속개발)","a":0,"m":3,"s":1,"g":1,"p":"인투셀","x":1,"i":"Solid tumors"},{"c":"올릭스","n":"OLX101A (OLIX-001 비대흉터 siRNA)","a":11,"m":6,"s":2,"g":1,"p":"","x":1,"i":"Hypertrophic Scar (US Phase 2 completed)"},{"c":"부광약품","n":"MLR-1023 (Tolimidone / Lyn Kinase Activator)","a":1,"m":0,"s":2,"g":1,"p":"Biodexa / Melior","x":1,"i":"Type 1/2 Diabetes (Biodexa Canada Phase 2a ongoing; US/KR Phase 2a completed)"},{"c":"이뮨온시아","n":"IMC-002 (CD47 antibody)","a":0,"m":1,"s":1,"g":0,"p":"3D Medicines (Greater China)","x":1,"i":"Solid tumors & lymphoma"},{"c":"압타바이오","n":"ABF-101","a":5,"m":0,"s":1,"g":1,"p":"","x":1,"i":"Age Related Macular Degeneration (ARMD), AMD - Age-Related Macular Degeneration"},{"c":"보로노이","n":"VRN10 / VRN101099 (HER2 selective TKI)","a":0,"m":0,"s":1,"g":1,"p":"","x":1,"i":"HER2+ solid tumors & breast cancer"},{"c":"오스코텍","n":"ADEL-Y01 (acK280 Tau)","a":3,"m":1,"s":1,"g":1,"p":"Sanofi","x":1,"i":"Alzheimer disease"},{"c":"티움바이오","n":"NBP604","a":10,"m":10,"s":1,"g":1,"p":"","x":1,"i":"혈우병(중화항체 보유 환자군), 중화항체 보유 혈우병"},{"c":"지투지바이오","n":"InnoLAMP Monthly GLP-1 / BI & UBT Eval","a":1,"m":9,"s":1,"g":0,"p":"Boehringer Ingelheim / UBT (Eval only)","x":1,"i":"Obesity / Dementia (MTA evaluation stage)"},{"c":"코오롱티슈진","n":"TG-C (Invossa-K / Cell-mediated gene therapy)","a":7,"m":5,"s":3,"g":1,"p":"","x":1,"i":"Knee osteoarthritis (1st US Ph3 missed; 2nd Ph3 readout pending)"},{"c":"에이비엘바이오","n":"Tovecimig (CTX-009)","a":0,"m":2,"s":2,"g":1,"p":"Compass Therapeutics","x":1,"i":"2L Biliary tract cancer (BTC)"},{"c":"보령","n":"BR101801 (PI3K/DNA-PK)","a":0,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Peripheral T-cell lymphoma (PTCL)"},{"c":"지아이이노베이션","n":"GI-101","a":0,"m":2,"s":2,"g":1,"p":"심시어(Simcere Pharmaceutical)","x":1,"i":"Advanced Solid Tumor, Metastatic Solid Tumor"},{"c":"큐리언트","n":"Q702","a":0,"m":0,"s":2,"g":1,"p":"","x":1,"i":"Esophageal Cancer, Gastric Cancer"},{"c":"유한양행","n":"YH42946","a":0,"m":0,"s":2,"g":1,"p":"","x":1,"i":"NSCLC (Non-small Cell Lung Cancer), Solid Tumor"},{"c":"셀트리온","n":"CT-P27 (P-008 Influenza A mAb)","a":4,"m":1,"s":2,"g":1,"p":"","x":1,"i":"Influenza A (Global Phase 2b completed)"},{"c":"HLB","n":"Rivoceranib + Camrelizumab","a":0,"m":0,"s":4,"g":1,"p":"Hengrui (Camrelizumab partner)","x":1,"i":"1L Unresectable HCC (3 FDA CRLs)"},{"c":"일양약품","n":"IYRD-1001","a":6,"m":0,"s":3,"g":0,"p":"","x":1,"i":"(1)위궤양, 십이지장궤양,미란성식도염, H. Pylori 제균(2)NSAIDs 병용"},{"c":"인벤티지랩","n":"IVL3021 (1-Month Long-Acting GLP-1 Injectable)","a":1,"m":9,"s":0,"g":1,"p":"유한양행","x":1,"i":"Obesity and diabetes"},{"c":"카나프테라퓨틱스","n":"KNP-101 (FAP-IL12 fusion)","a":0,"m":2,"s":1,"g":0,"p":"Dong-A ST / Lotte Biologics","x":1,"i":"Solid tumors / Ophthalmology bispecific (Lotte/Dong-A)"},{"c":"이엔셀","n":"EN001","a":10,"m":5,"s":2,"g":0,"p":"","x":1,"i":"Charcot-Marie-Tooth Disease Type 1A"},{"c":"한미약품","n":"FLX475","a":0,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Gastric Cancer"},{"c":"HK이노엔","n":"IN-207907","a":7,"m":11,"s":2,"g":0,"p":"","x":1,"i":"Sarcopenia in Elderly"},{"c":"바이오솔루션","n":"스페로큐어 (SpheroCure Allogeneic Chondrocyte Spheroid)","a":7,"m":5,"s":1,"g":0,"p":"","x":1,"i":"Osteoarthritis (DMOAD, KR Phase 1/2a ongoing)"},{"c":"나이벡","n":"NIPEP-001","a":9,"m":4,"s":2,"g":1,"p":"우르자 바이오 (Oorja Bio, Inc.)","x":1,"i":"특발성 폐섬유증(IPF), 특발특 폐섬유증(IPF)"},{"c":"샤페론","n":"NuSepin (SPR-002 염증복합체 억제제)","a":4,"m":0,"s":2,"g":1,"p":"","x":1,"i":"COVID-19 Pneumonia (Multinational Phase 2b completed)"},{"c":"한미약품","n":"HCP1803","a":8,"m":0,"s":3,"g":0,"p":"","x":1,"i":"순환기용치료제"},{"c":"지아이이노베이션","n":"GI-108","a":0,"m":2,"s":2,"g":0,"p":"","x":1,"i":"Advanced Solid Tumor, Metastatic Solid Tumor"},{"c":"셀리드","n":"BVAC-E6E7 (low level)","a":0,"m":5,"s":2,"g":0,"p":"","x":1,"i":"Head and Neck Squamous Cell Carcinoma (HNSCC), HPV (Human Papillomavirus)-Associated Carci"},{"c":"유한양행","n":"YH32364","a":0,"m":2,"s":2,"g":0,"p":"","x":1,"i":"EGFR Overexpression, Locally Advanced Solid Tumor"},{"c":"신풍제약","n":"SP5M002주 (SPMP-014 골관절염)","a":7,"m":10,"s":3,"g":0,"p":"","x":1,"i":"Osteoarthritis (KR Phase 3 completed)"},{"c":"알지노믹스","n":"RZ-004 (TSR-PIPE-02 망막색소변성증 RNA 치환효소)","a":5,"m":6,"s":1,"g":1,"p":"","x":1,"i":"Autosomal Dominant Retinitis Pigmentosa (Australia Phase 1/2a IND cleared)"},{"c":"인벤티지랩","n":"IVL3024 (1-Month Long-Acting Obesity/Diabetes Injectable)","a":1,"m":9,"s":0,"g":0,"p":"유한양행","x":1,"i":"Obesity and diabetes"},{"c":"압타바이오","n":"APX-311 (NOX inhibitor)","a":1,"m":0,"s":1,"g":0,"p":"","x":1,"i":"대사이상 관련 지방간염(MASH)"},{"c":"퓨쳐켐","n":"FC303 (18F-Florastamin PSMA PET)","a":0,"m":8,"s":3,"g":0,"p":"HTA Co., Ltd. (China)","x":1,"i":"Prostate Cancer PSMA Diagnostic Radiopharmaceutical"},{"c":"종근당","n":"Namodenoson (CKD-950)","a":0,"m":0,"s":3,"g":0,"p":"Can-Fite Biopharma","x":1,"i":"간세포암(HCC, Child-Pugh B7)"},{"c":"종근당","n":"Tedopi (CKD-974)","a":0,"m":7,"s":3,"g":0,"p":"OSE Immunotherapeutics","x":1,"i":"비소세포폐암(NSCLC, 2차/3차)"},{"c":"모아라이프플러스","n":"BLS-M07","a":0,"m":7,"s":3,"g":0,"p":"","x":1,"i":"자궁경부전암 (Cervical Intraepithelial Neoplasia 2/3, CIN2/3)"},{"c":"넥스아이","n":"NXI-201 (NEXORA Refractory Oncology mAb)","a":0,"m":1,"s":0,"g":1,"p":"","x":1,"i":"Solid tumors (IO-refractory)"},{"c":"동아에스티","n":"DA-2811","a":1,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Diabete Mellitus"},{"c":"유한양행","n":"YH12852 (PCS12852 5-HT4 agonist)","a":6,"m":0,"s":2,"g":1,"p":"Processa Pharmaceuticals","x":1,"i":"Gastroparesis (US Phase 2a completed)"},{"c":"인제니아테라퓨틱스","n":"IGT-303 (Tie2 Activator, Kidney Disease)","a":8,"m":1,"s":1,"g":0,"p":"","x":1,"i":"Chronic kidney disease / proteinuria"},{"c":"케어젠","n":"CG-P5 peptide","a":5,"m":4,"s":1,"g":1,"p":"","x":1,"i":"Age-related Wet Macular Degeneration"},{"c":"유바이오로직스","n":"EuRSV (유알에스브이 RSV 예방백신)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"RSV infection prevention"},{"c":"유바이오로직스","n":"EuHZV (유에이치지브이 대상포진 예방백신)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"Herpes zoster (shingles) prevention"},{"c":"큐라클","n":"CU06-1004","a":5,"m":0,"s":2,"g":0,"p":"","x":1,"i":"DME, Diabetic Macular Edema"},{"c":"녹십자","n":"GC1123","a":10,"m":10,"s":1,"g":0,"p":"","x":1,"i":"Mucopolysaccharidosis II, Hunter Syndrome"},{"c":"압타바이오","n":"APX-1004F (NOX inhibitor)","a":5,"m":0,"s":1,"g":0,"p":"삼진제약","x":1,"i":"습성 황반변성(Wet-AMD)"},{"c":"프레스티지바이오파마","n":"PBP1510","a":0,"m":1,"s":2,"g":1,"p":"","x":1,"i":"Pancreatic Cancer"},{"c":"종근당","n":"CKD-703","a":0,"m":3,"s":2,"g":1,"p":"","x":1,"i":"Advanced Solid Tumors, Non-Small Cell Lung Cancer"},{"c":"리가켐바이오","n":"LCB02A","a":0,"m":3,"s":2,"g":1,"p":"","x":1,"i":"Advanced Solid Tumors"},{"c":"알테오젠","n":"ALT-P1 (NexP Long-acting hGH)","a":10,"m":2,"s":2,"g":1,"p":"Cristalia","x":1,"i":"Pediatric Growth Hormone Deficiency (India Global Phase 2 ongoing via Cristalia)"},{"c":"디앤디파마텍","n":"NLY01 (Pegylated Exendin-4 GLP-1R)","a":3,"m":4,"s":2,"g":1,"p":"","x":1,"i":"Parkinson's (NA Phase 2 completed) / Multiple Sclerosis (Johns Hopkins IIT Phase 2 ongoing"},{"c":"대원제약","n":"DW-4222","a":1,"m":0,"s":2,"g":0,"p":"㈜글라세움","x":1,"i":"비만 치료제"},{"c":"삼천당제약","n":"SCD0503","a":1,"m":10,"s":1,"g":1,"p":"","x":1,"i":"당뇨치료제"},{"c":"녹십자","n":"MG1113","a":10,"m":1,"s":1,"g":0,"p":"","x":1,"i":"Hemophilia"},{"c":"에스케이바이오팜","n":"SKL35501 (NTSR1 RPT)","a":0,"m":8,"s":0,"g":1,"p":"","x":1,"i":"Solid tumors"},{"c":"큐라티스","n":"QTP101","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"Tuberculosis, Pulmonary"},{"c":"리가켐바이오","n":"Delpazolid","a":4,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Nontuberculous Mycobacterium Infection, Mycobacterium Abscessus Infection"},{"c":"한올바이오파마","n":"tanfanercept","a":5,"m":10,"s":3,"g":1,"p":"","x":1,"i":"Dry Eye"},{"c":"이수앱지스","n":"ISU304","a":10,"m":10,"s":2,"g":0,"p":"Catalyst Biosciences","x":1,"i":"B형 혈우병"},{"c":"에이프릴바이오","n":"Lu AG22515 (APB-A1, CD40L)","a":2,"m":1,"s":1,"g":1,"p":"Lundbeck","x":1,"i":"Autoimmune diseases"},{"c":"JW중외제약","n":"JW2286 (STAT3 inhibitor)","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Solid tumors (TNBC, gastric)"},{"c":"큐라클","n":"CU01-1001","a":8,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Diabetic Nephropathies"},{"c":"종근당","n":"CKD-981","a":7,"m":11,"s":2,"g":0,"p":"","x":1,"i":"Knee Osteoarthritis"},{"c":"대원제약","n":"DW4902","a":11,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Myoma of Uterus"},{"c":"메드팩토","n":"MP2021 (TM4SF19 Fc-Fusion Protein)","a":7,"m":2,"s":1,"g":1,"p":"","x":1,"i":"Osteoporosis, rheumatoid arthritis, and cancer bone metastasis (Australia Phase 1 approved"},{"c":"파라택시스코리아","n":"BBT-877","a":9,"m":0,"s":2,"g":1,"p":"","x":1,"i":"특발성폐섬유증"},{"c":"에임드바이오","n":"AMB303 (ROR1 ADC)","a":0,"m":3,"s":0,"g":1,"p":"SK플라즈마","x":1,"i":"Solid tumors & hematologic malignancies"},{"c":"오스코텍","n":"OCT-598 (EP2/EP4 Dual Antagonist)","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Advanced solid tumors"},{"c":"HK이노엔","n":"IN-115314 Ointment","a":2,"m":11,"s":2,"g":0,"p":"","x":1,"i":"Mild to Moderate Atopic Dermatitis"},{"c":"펩트론","n":"PT403 (SmartDepot Long-Acting GLP-1 Candidate)","a":1,"m":9,"s":0,"g":0,"p":"","x":1,"i":"Type 2 diabetes & obesity"},{"c":"유틸렉스","n":"EU101","a":0,"m":1,"s":1,"g":1,"p":"","x":1,"i":""},{"c":"와이바이오로직스","n":"YBL-003 (항-VSIG4 항체, 피에르파브르 글로벌 기술이전)","a":0,"m":1,"s":0,"g":1,"p":"Pierre Fabre","x":1,"i":"Solid tumors"},{"c":"녹십자","n":"MG1111 (Barycela .)","a":4,"m":7,"s":3,"g":0,"p":"","x":1,"i":"Varicella (Chickenpox), Chickenpox Vaccine"},{"c":"올리패스","n":"OLP-1002","a":3,"m":6,"s":2,"g":1,"p":"","x":1,"i":"비마약성 진통제"},{"c":"동아에스티","n":"DA-9805 (파킨슨병 천연물신약)","a":3,"m":10,"s":2,"g":1,"p":"","x":1,"i":"Parkinson's Disease (US Phase 2a completed)"},{"c":"제넥신","n":"GX-G3 (hyFc-G-CSF)","a":0,"m":2,"s":2,"g":0,"p":"ILKOGEN","x":1,"i":"Chemotherapy-induced Neutropenia (Phase 2)"},{"c":"유바이오로직스","n":"EuNmCV-4 (4가 수막구균 접합백신, 라이선스 아웃)","a":4,"m":7,"s":1,"g":0,"p":"해외 라이선스 파트너(비공개)","x":1,"i":"Meningococcal disease prevention (4 serogroups)"},{"c":"휴온스","n":"HUC2-344","a":1,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Diabetes, Diabetes Mellitus"},{"c":"리가켐바이오","n":"LNCB74","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"Ovarian Cancer, Breast Cancer"},{"c":"한미약품","n":"HM97662","a":0,"m":0,"s":1,"g":1,"p":"","x":1,"i":"Advanced or Metastatic Solid Tumors"},{"c":"디앤디파마텍","n":"PMI07 / BED003 (FAP PET Imaging Biomarker)","a":0,"m":8,"s":2,"g":1,"p":"Blue Earth Diagnostics","x":1,"i":"Solid Tumor & Fibrosis FAP PET Imaging (BED003 68Ga Phase 2 / 18F-FAP Phase 1)"},{"c":"종근당","n":"Namodenoson (CKD-951)","a":1,"m":0,"s":2,"g":0,"p":"Can-Fite Biopharma","x":1,"i":"대사이상 관련 지방간염(MASH)"},{"c":"현대약품","n":"HDNO-1605","a":1,"m":0,"s":2,"g":0,"p":"","x":1,"i":"당뇨병"},{"c":"아리바이오LAB","n":"CVI-HBV-002","a":4,"m":7,"s":2,"g":0,"p":"","x":1,"i":"만성 B형 간염 치료백신, B형 간염 예방백신"},{"c":"아리바이오LAB","n":"CVI-HBV-001","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"B형 간염 예방백신"},{"c":"아리바이오LAB","n":"CVI-VZV-001","a":4,"m":7,"s":2,"g":0,"p":"","x":1,"i":"재조합 대상포진 백신, 대상포진 예방백신"},{"c":"온코크로스","n":"OC514","a":7,"m":0,"s":1,"g":0,"p":"㈜한국파마","x":1,"i":"근감소증, 희귀근육질환 등"},{"c":"안트로젠","n":"ANT-301","a":7,"m":11,"s":1,"g":0,"p":"","x":1,"i":"Osteoarthritis, Knee"},{"c":"와이바이오로직스","n":"YBL-013 (ALiCE PD-L1×CD3 이중항체, 3D Medicines 중국 기술이전)","a":0,"m":2,"s":0,"g":0,"p":"3D Medicines","x":1,"i":"NSCLC"},{"c":"에스케이바이오팜","n":"SKL35501","a":0,"m":8,"s":1,"g":1,"p":"","x":1,"i":"Selected Advanced Solid Tumors, Colorectal Cancer (CRC)"},{"c":"에이비엘바이오","n":"ABL503","a":0,"m":2,"s":1,"g":1,"p":"NovaBridgeBiosciences","x":1,"i":"Advanced Solid Tumor"},{"c":"신라젠","n":"BAL0891","a":0,"m":0,"s":1,"g":1,"p":"","x":1,"i":"Advanced Solid Tumor, TNBC - Triple-Negative Breast Cancer"},{"c":"한미약품","n":"HM16390","a":0,"m":2,"s":1,"g":1,"p":"","x":1,"i":"Advanced or Metastatic Solid Tumors"},{"c":"셀트리온","n":"CT-P71 (P-022 Novel Oncology ADC)","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"Urothelial Cancer solid tumors (Phase 1 ongoing)"},{"c":"셀트리온","n":"CT-P72 (P-023 Novel Oncology ADC)","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"Breast / Gastric Cancer solid tumors (Phase 1 ongoing)"},{"c":"셀트리온","n":"CT-P73 (P-024 Novel Oncology ADC)","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"Cervical Cancer solid tumors (Phase 1 ongoing)"},{"c":"인제니아테라퓨틱스","n":"IGT-302 (Tie2 Activator, Glaucoma)","a":5,"m":1,"s":0,"g":1,"p":"","x":1,"i":"Glaucoma"},{"c":"인투셀","n":"ITC-6146RO","a":0,"m":3,"s":1,"g":0,"p":"","x":1,"i":"Metastatic Castration-resistant Prostate Cancer, Non-small Cell Lung Cancer"},{"c":"종근당","n":"CKD-512","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Advanced Solid Tumors, Metastatic Solid Tumors"},{"c":"이수앱지스","n":"IA-004","a":0,"m":1,"s":1,"g":0,"p":"","x":1,"i":"고형암, 재발성/전이성 두경부암 (대장암 및 유방암 적응증 확장 예정)"},{"c":"쎌바이오텍","n":"PP-P8 (Microbiome Oral Colorectal Cancer Biologic)","a":0,"m":10,"s":1,"g":0,"p":"","x":1,"i":"Colorectal cancer (KR MFDS Phase 1)"},{"c":"현대바이오","n":"CP-PCA07","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Castration-Resistant Prostate Cancer (CRPC)"},{"c":"유바이오로직스","n":"EuPCV (15가 폐렴구균 접합백신)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"Pneumococcal disease prevention"},{"c":"녹십자","n":"GC3111B (GCBP-0005 Tdap Vaccine)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"Tdap prevention (KR Phase 1/2 ongoing)"},{"c":"에스바이오메딕스","n":"FECS-DF","a":11,"m":5,"s":1,"g":0,"p":"","x":1,"i":"눈가주름"},{"c":"안트로젠","n":"ALLO-ASC-EB","a":10,"m":5,"s":2,"g":0,"p":"","x":1,"i":"이영양성수포성표피박리증"},{"c":"디앤디파마텍","n":"TLY012 (Pegylated TRAIL Fibrosis)","a":2,"m":10,"s":0,"g":1,"p":"","x":1,"i":"Systemic Sclerosis / Chronic Pancreatitis (US IND cleared)"},{"c":"인벤티지랩","n":"IVL5006 (Boehringer Ingelheim Long-Acting Injectable #1)","a":12,"m":9,"s":0,"g":1,"p":"Boehringer Ingelheim","x":1,"i":""},{"c":"인벤티지랩","n":"IVL5007 (Boehringer Ingelheim Long-Acting Injectable #2)","a":12,"m":9,"s":0,"g":1,"p":"Boehringer Ingelheim","x":1,"i":""},{"c":"지놈앤컴퍼니","n":"GEN-001","a":0,"m":10,"s":2,"g":0,"p":"","x":1,"i":"Gastric Cancer, Gastroesophageal Junction Adenocarcinoma"},{"c":"에이비엘바이오","n":"ABL104 (EGFRx4-1BB 이중항체)","a":0,"m":2,"s":1,"g":0,"p":"Yuhan","x":1,"i":"EGFR+ Solid Tumors"},{"c":"한미약품","n":"Belvarafenib","a":0,"m":0,"s":2,"g":0,"p":"","x":1,"i":"Advanced or Metastatic Melanoma"},{"c":"오가노이드사이언스","n":"Autologous Adult Stem Cell-Derived Intestinal Organoid","a":2,"m":5,"s":1,"g":0,"p":"","x":1,"i":"Crohn's Diseases, Crohn's Disease"},{"c":"고바이오랩","n":"KBLP-001","a":2,"m":10,"s":2,"g":0,"p":"","x":1,"i":"건선"},{"c":"풍전약품","n":"SCM-CGH","a":2,"m":5,"s":2,"g":0,"p":"","x":1,"i":"만성이식편대숙주질환"},{"c":"풍전약품","n":"SCM-AGH","a":2,"m":5,"s":2,"g":0,"p":"","x":1,"i":"중등증-중증급성 췌장염, 중등증-중증아토피 피부염"},{"c":"대웅제약","n":"DWP305401 (BBT-401 궤양성대장염 아시아 판권)","a":2,"m":0,"s":2,"g":0,"p":"Parataxis Korea","x":1,"i":"Ulcerative Colitis (Multinational Phase 2)"},{"c":"유한양행","n":"YH35995 (Y-0004 GCS inhibitor)","a":10,"m":0,"s":1,"g":0,"p":"GC Biopharma","x":1,"i":"Gaucher Disease (KR Phase 1 ongoing)"},{"c":"차바이오텍","n":"CordSTEM-DD (CB-016 동종 탯줄유래 줄기세포)","a":7,"m":5,"s":1,"g":0,"p":"","x":1,"i":"Degenerative Lumbar Disc Chronic Low Back Pain (KR Phase 1/2a completed & CSR Sep 2023)"},{"c":"유바이오로직스","n":"mCOV (SARS-CoV-2 변이주 대응 mRNA 백신)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"COVID-19 variant prevention"},{"c":"SK바이오사이언스","n":"NBP615 (4가 HPV 자궁경부암 백신)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"HPV / Cervical Cancer prevention (Phase 1/2)"},{"c":"SK바이오사이언스","n":"NBP613 (로타바이러스 예방 백신)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"Pediatric Rotavirus Gastroenteritis (Phase 1/2)"},{"c":"녹십자","n":"GC4006A (GCBP-0004 COVID-19 mRNA Vaccine)","a":4,"m":7,"s":2,"g":0,"p":"","x":1,"i":"COVID-19 prevention (KR Phase 2 ongoing)"},{"c":"인벤티지랩","n":"IVL3004","a":3,"m":9,"s":1,"g":1,"p":"","x":1,"i":"약물중독"},{"c":"큐라클","n":"CU03","a":5,"m":11,"s":2,"g":0,"p":"","x":1,"i":"망막질환"},{"c":"종근당","n":"KIO-301 (CKD-953)","a":5,"m":0,"s":2,"g":0,"p":"Kiora Pharmaceuticals","x":1,"i":"망막색소변성증(Retinitis Pigmentosa)"},{"c":"국제약품","n":"KJ-P-003","a":5,"m":11,"s":2,"g":0,"p":"","x":1,"i":"안구건조증"},{"c":"아이진","n":"EG-HZ (Herpes Zoster Vaccine)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"Herpes zoster prophylaxis (AU Phase 1 completed)"},{"c":"제넥신","n":"GX-170 (결핵 치료 DNA 백신)","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"Tuberculosis (KR Phase 1 approved)"},{"c":"코아스템켐온","n":"CE211NS21","a":3,"m":5,"s":1,"g":0,"p":"","x":1,"i":"Neuromyelitis Optica Spectrum Disorder Relapse"},{"c":"종근당","n":"CKD-508 (2세대 CETP 저해제)","a":8,"m":0,"s":1,"g":1,"p":"","x":1,"i":"Dyslipidemia (US Phase 1 ongoing; UK Phase 1 completed)"},{"c":"지투지바이오","n":"GB-5001 / GB-5001A (1개월 지속형 도네페질 치매)","a":3,"m":9,"s":1,"g":1,"p":"","x":1,"i":"Alzheimer's Dementia (Canada/KR Phase 1 & MAD 1b completed)"},{"c":"에이비엘바이오","n":"NEOK001 (ABL206 Dual-payload ADC)","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"Solid Tumors (US Phase 1)"},{"c":"에이비엘바이오","n":"NEOK002 (ABL209 Dual-payload ADC)","a":0,"m":3,"s":1,"g":1,"p":"","x":1,"i":"Solid Tumors (US Phase 1)"},{"c":"페니트리움바이오","n":"Penetrium Solid Tumor Candidate (Ex-Hyundai Bioscience)","a":0,"m":0,"s":1,"g":1,"p":"","x":1,"i":"Breast & lung solid tumors (MFDS Ph1 IND 2025-12-09; US FDA Ph2 basket IND)"},{"c":"카나프테라퓨틱스","n":"KNP-502 (P-003 EP2/EP4 Dual Inhibitor)","a":0,"m":0,"s":1,"g":1,"p":"Oscotec","x":1,"i":"NSCLC, Colorectal, Pancreatic, Head & Neck Solid Tumors (KR/US Phase 1)"},{"c":"바이오톡스텍","n":"HX-1171","a":1,"m":0,"s":1,"g":0,"p":"(일본) 하이폭스","x":1,"i":"간섬유화, 간경화, 비알콜성지방간, 만성폐쇄성폐질환 등"},{"c":"메디포스트","n":"IA-01","a":12,"m":11,"s":2,"g":0,"p":"","x":1,"i":""},{"c":"와이바이오로직스","n":"AR044 (IGSF1 단일항체, 웰마커바이오 공동연구·후속개발)","a":0,"m":1,"s":1,"g":0,"p":"웰마커바이오","x":1,"i":"Solid tumors"},{"c":"종근당","n":"CKD-215","a":0,"m":11,"s":1,"g":0,"p":"","x":1,"i":"Ovarian Cancer"},{"c":"동아에스티","n":"DA-3501","a":0,"m":11,"s":1,"g":0,"p":"","x":1,"i":"Gastric (Stomach) Cancer, GastroEsophageal Cancer"},{"c":"차바이오텍","n":"CHANK-101 (CB-001 자가 NK 세포치료제)","a":0,"m":5,"s":1,"g":0,"p":"","x":1,"i":"Recurrent Glioblastoma (KR ARM clinical study approved Jul 2026); TNBC/Sarcoma preclinical"},{"c":"대웅제약","n":"DWP308008 (당뇨성 망막병증)","a":5,"m":0,"s":1,"g":0,"p":"Daewoong Therapeutics","x":1,"i":"Diabetic Retinopathy (KR Phase 1 approved)"},{"c":"삼진제약","n":"SJP1803/1804 (SJ-003 황반변성)","a":5,"m":0,"s":1,"g":0,"p":"AptaBio","x":1,"i":"Age-related Macular Degeneration (KR Phase 1)"},{"c":"인벤티지랩","n":"IVL4002","a":2,"m":9,"s":1,"g":1,"p":"","x":1,"i":"다발성 경화증"},{"c":"대웅제약","n":"HL192 / DWP307399 (파킨슨병 공동개발)","a":3,"m":0,"s":1,"g":1,"p":"HanAll Biopharma","x":1,"i":"Parkinson's Disease (Canada Phase 1 completed)"},{"c":"신풍제약","n":"SP-8356 (SPMP-008 뇌졸중·죽상동맥경화)","a":3,"m":0,"s":1,"g":1,"p":"","x":1,"i":"Stroke / Atherosclerotic Cardiovascular Disease (UK Phase 1 completed)"},{"c":"한올바이오파마","n":"HL192 (ATH-399A / Nurr1 Activator)","a":3,"m":0,"s":1,"g":1,"p":"Daewoong / NurrOn","x":1,"i":"Parkinson's Disease (Canada Phase 1 completed)"},{"c":"킵스파마","n":"Idetrexed (FR-alpha Targeted Oncology)","a":0,"m":0,"s":2,"g":0,"p":"","x":1,"i":"FRa-expressing solid tumors (KR Phase 2 IND approved 2026-09-11)"},{"c":"대웅제약","n":"DWP212525 (Plodicitinib / C-ND-006)","a":2,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Autoimmune Diseases (KR Phase 1 ongoing)"},{"c":"대웅제약","n":"DWP309008 (C-ND-010 IBD)","a":2,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Inflammatory Bowel Disease (KR Phase 1 IND approved)"},{"c":"알테오젠","n":"ALT-P7 (NexMab HER2 ADC)","a":0,"m":3,"s":1,"g":0,"p":"","x":1,"i":"HER2+ Breast Cancer (KR Phase 1 completed)"},{"c":"큐라티스","n":"QTP104","a":4,"m":7,"s":1,"g":0,"p":"","x":1,"i":"코로나19 예방"},{"c":"큐라티스","n":"QTP105","a":4,"m":7,"s":1,"g":0,"p":"PAI Life Sciences","x":1,"i":"주혈흡충증 예방"},{"c":"국전","n":"HY-209","a":2,"m":0,"s":1,"g":0,"p":"","x":1,"i":"아토피, 알츠하이머성 치매,궤양성 대장염, NASH,Covid-19 치료제"},{"c":"유바이오로직스","n":"EuADV / PADIVAX (알츠하이머병 예방백신)","a":3,"m":7,"s":0,"g":0,"p":"","x":1,"i":"Alzheimer disease"},{"c":"대화제약","n":"PDHP-0009","a":7,"m":11,"s":1,"g":0,"p":"","x":1,"i":"근골격계질환"},{"c":"에이프로젠","n":"AP20","a":7,"m":11,"s":1,"g":0,"p":"","x":1,"i":"골관절염"},{"c":"와이바이오로직스","n":"AR166 (자체개발 A-002 멀티앱카인)","a":0,"m":2,"s":0,"g":0,"p":"","x":1,"i":"Solid tumors"},{"c":"와이바이오로직스","n":"AR170 (자체개발 A-003 멀티앱카인)","a":0,"m":2,"s":0,"g":0,"p":"","x":1,"i":"Solid tumors"},{"c":"삼진제약","n":"SJN301 / ADC Onco-immunology","a":0,"m":3,"s":0,"g":0,"p":"","x":1,"i":"Solid tumors & autoimmune"},{"c":"모아라이프플러스","n":"BLS-M22","a":10,"m":10,"s":1,"g":0,"p":"Elevai Labs. Inc. (미국)","x":1,"i":"뒤쉔 근이영양증 (Duchenne Muscle dystrophy, DMD)"},{"c":"큐라클","n":"CU106","a":0,"m":11,"s":1,"g":1,"p":"","x":1,"i":"면역항암제 병용"},{"c":"HLB","n":"ITI-5000 (ITI-03)","a":0,"m":7,"s":1,"g":1,"p":"","x":1,"i":"Triple Negative Breast Cancer (TNBC) saRNA Vaccine"},{"c":"HLB","n":"ITI-1001 (ITI-01)","a":0,"m":5,"s":1,"g":1,"p":"","x":1,"i":"Glioblastoma (GBM) Dendritic Cell Vaccine"},{"c":"HLB","n":"ITI-3000 (ITI-02)","a":0,"m":7,"s":1,"g":1,"p":"","x":1,"i":"Merkel Cell Carcinoma (MCC) DNA Vaccine"},{"c":"에스바이오메딕스","n":"TED-A9","a":3,"m":5,"s":1,"g":0,"p":"","x":1,"i":"파킨슨병"},{"c":"에스바이오메딕스","n":"TED-N","a":3,"m":5,"s":1,"g":0,"p":"","x":1,"i":"척수손상"},{"c":"일양약품","n":"IYRD-1004","a":3,"m":11,"s":2,"g":0,"p":"","x":1,"i":"파킨슨질환"},{"c":"에이비엘바이오","n":"ABL501","a":0,"m":2,"s":1,"g":0,"p":"","x":1,"i":"Advanced Solid Tumor"},{"c":"압타바이오","n":"APX-343A","a":0,"m":11,"s":1,"g":0,"p":"","x":1,"i":"Advanced Solid Cancer, Advanced Solid Tumor (Phase 1)"},{"c":"테고사이언스","n":"TPX-121 (Nasolabial Fold Cell Therapy, TPX-115 cell source)","a":11,"m":5,"s":1,"g":0,"p":"","x":1,"i":"Nasolabial fold wrinkle improvement (KR Ph1)"},{"c":"차바이오텍","n":"CBT210-POI / CordSTEM-ST (CB-017)","a":11,"m":5,"s":1,"g":0,"p":"","x":1,"i":"Premature Ovarian Insufficiency (POI, KR Phase 1 completed & CSR Sep 2025)"},{"c":"셀리드","n":"BVAC-C","a":0,"m":5,"s":2,"g":0,"p":"","x":1,"i":"자궁경부암"},{"c":"킵스파마","n":"CT900","a":0,"m":0,"s":2,"g":0,"p":"","x":1,"i":"난소암, 원발성 복막암, 난관암"},{"c":"엔케이젠바이오텍코리아","n":"SNK01","a":0,"m":5,"s":1,"g":0,"p":"","x":1,"i":"불응성암, TKIs 저항성비소세포폐암"},{"c":"엔케이젠바이오텍코리아","n":"SNK02","a":0,"m":5,"s":1,"g":0,"p":"","x":1,"i":"고형암, 전이성 위암"},{"c":"오가노이드사이언스","n":"ATORM-C","a":2,"m":5,"s":1,"g":0,"p":"","x":1,"i":"베체트 장염, 만성 방사선 직장염, IBD(크론병)"},{"c":"고바이오랩","n":"KBLP-002","a":2,"m":10,"s":1,"g":0,"p":"","x":1,"i":"천식, 아토피피부염"},{"c":"HLB","n":"ITI-9001 (ITI-04)","a":2,"m":7,"s":1,"g":0,"p":"","x":1,"i":"Japanese Red Cedar Allergy saRNA Vaccine"},{"c":"지씨셀","n":"AB-201","a":0,"m":5,"s":0,"g":0,"p":"Artiva Biotherapeutic(미국)","x":1,"i":"위암/위식도 접합부암, 유방암, 위암/위식도접합부암"},{"c":"에스바이오메딕스","n":"FECS-Ad","a":8,"m":5,"s":1,"g":0,"p":"","x":1,"i":"중증하지허혈"},{"c":"와이바이오로직스","n":"YBL-007 (항-PD-L1 항체 서열, 박셀바이오 CAR-T/CAR-NK 기술이전)","a":0,"m":5,"s":0,"g":1,"p":"박셀바이오","x":1,"i":"Solid tumors / hematologic cancers"},{"c":"일양약품","n":"IYRD-1006","a":6,"m":0,"s":1,"g":0,"p":"","x":1,"i":"위식도 역류질환"},{"c":"유틸렉스","n":"EU307","a":0,"m":5,"s":1,"g":0,"p":"","x":1,"i":""},{"c":"유틸렉스","n":"EU103","a":0,"m":1,"s":1,"g":0,"p":"","x":1,"i":""},{"c":"라파스","n":"DF19001","a":12,"m":9,"s":1,"g":0,"p":"","x":1,"i":""},{"c":"라파스","n":"DW1022","a":12,"m":9,"s":1,"g":0,"p":"","x":1,"i":""},{"c":"HLB펩","n":"AGM-130","a":12,"m":11,"s":1,"g":0,"p":"","x":1,"i":""},{"c":"CG인바이츠","n":"CG-745","a":12,"m":11,"s":1,"g":0,"p":"","x":1,"i":"화학합성"},{"c":"쿼드메디슨","n":"S-MAP Hepatitis B Microneedle Vaccine","a":4,"m":9,"s":0,"g":0,"p":"","x":1,"i":"Hepatitis B prophylaxis (MFDS Phase 1 IND cleared 2024-08)"},{"c":"샤페론","n":"NuPulin (SPR-004 특발성 폐섬유증)","a":9,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Idiopathic Pulmonary Fibrosis (KR Phase 1 completed)"},{"c":"바이오니아","n":"SRN-001","a":9,"m":6,"s":1,"g":0,"p":"","x":1,"i":"특발성폐섬유증(IPF), 만성신장질환(CKD)"},{"c":"유한양행","n":"YH14618 (SB-01 / Vicatertide)","a":7,"m":4,"s":3,"g":1,"p":"Spine Biopharma","x":1,"i":"Degenerative Disc Disease"},{"c":"동아에스티","n":"DA-4505 (AhR 면역항암제)","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Solid Tumors (KR Phase 1 ongoing)"},{"c":"삼진제약","n":"SJP1604 (SJ-001 APTA-DC 혈액암)","a":0,"m":10,"s":1,"g":0,"p":"AptaBio","x":1,"i":"Hematologic Malignancy / AML (KR Phase 1)"},{"c":"보령","n":"BR1500 (B-005 항암 신약)","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Oncology (KR Phase 1 ongoing)"},{"c":"큐라클","n":"MT-201","a":8,"m":1,"s":0,"g":0,"p":"주식회사 맵틱스(한국)","x":1,"i":"혈전성 질환"},{"c":"지투지바이오","n":"GB-6002 (지속형 수술후통증 치료제)","a":3,"m":9,"s":1,"g":0,"p":"","x":1,"i":"Postoperative Pain (KR Phase 1 completed)"},{"c":"샤페론","n":"NuCerin (SPR-003 알츠하이머 치매)","a":3,"m":0,"s":1,"g":0,"p":"","x":1,"i":"Alzheimer's Disease (KR Phase 1 completed)"},{"c":"코아스템켐온","n":"CE211","a":3,"m":5,"s":1,"g":0,"p":"","x":1,"i":"시신경척수염"},{"c":"종근당","n":"CKD-702 (c-Met x EGFR)","a":0,"m":2,"s":1,"g":0,"p":"","x":1,"i":"NSCLC"},{"c":"큐라클","n":"MT-101","a":8,"m":1,"s":0,"g":0,"p":"주식회사 맵틱스(한국)","x":1,"i":"신장질환"},{"c":"파로스아이바이오","n":"PHI-101","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"재발성 난소암(OC)"},{"c":"파로스아이바이오","n":"PHI-501","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"난치성 고형암(흑색종,대장암 등)"},{"c":"박셀바이오","n":"VCB-1204","a":0,"m":5,"s":1,"g":0,"p":"","x":1,"i":"고형암, EphA2 및 PD-L1 발현 난치성 고형암"},{"c":"셀리드","n":"BVAC-B","a":0,"m":5,"s":1,"g":0,"p":"","x":1,"i":"위암"},{"c":"셀리드","n":"BVAC-P","a":0,"m":5,"s":1,"g":0,"p":"","x":1,"i":"전립선암"},{"c":"에스티팜","n":"STP1002","a":0,"m":0,"s":1,"g":0,"p":"","x":1,"i":"항암제"},{"c":"종근당","n":"CKD-920","a":0,"m":11,"s":1,"g":0,"p":"Favorex Pte Ltd","x":1,"i":"항암"},{"c":"와이바이오로직스","n":"AR135 (항-Mesothelin 항체, 파티앱젠 공동발굴·전용실시권)","a":0,"m":1,"s":0,"g":0,"p":"파티앱젠","x":1,"i":"Mesothelin-positive solid tumors"},{"c":"셀리드","n":"BVAC-Neo","a":0,"m":5,"s":0,"g":0,"p":"(주)LG화학","x":1,"i":"Neo-antigen이 발굴된 모든 암"},{"c":"차바이오텍","n":"CHATIL-101 (CB-004 자가 TIL 세포치료제)","a":0,"m":5,"s":1,"g":0,"p":"","x":1,"i":"Platinum-resistant recurrent ovarian cancer"},{"c":"대원제약","n":"DW-4121","a":0,"m":11,"s":0,"g":0,"p":"㈜엘베이스","x":1,"i":"비소세포폐암 치료제"},{"c":"툴젠","n":"TGT-202","a":10,"m":6,"s":0,"g":0,"p":"","x":1,"i":"B형 혈우병"},{"c":"툴젠","n":"TGT-201","a":10,"m":6,"s":0,"g":0,"p":"","x":1,"i":"A형 및 B형 혈우병(Inhibitor 보유 포함)"},{"c":"대화제약","n":"PDHP-0003","a":8,"m":11,"s":0,"g":0,"p":"","x":1,"i":"혈전증"},{"c":"고바이오랩","n":"KBLP-004","a":1,"m":10,"s":0,"g":0,"p":"","x":1,"i":"비만"},{"c":"DXVX","n":"DX-DRG-C01","a":1,"m":11,"s":0,"g":0,"p":"","x":1,"i":"당뇨, 비만"},{"c":"나이벡","n":"NIPEP-002","a":1,"m":4,"s":0,"g":0,"p":"","x":1,"i":"비만, 대사질환, MASH"},{"c":"대화제약","n":"PDHP-0010","a":1,"m":11,"s":0,"g":0,"p":"","x":1,"i":"비만"},{"c":"동화약품","n":"DW6013","a":1,"m":0,"s":0,"g":0,"p":"","x":1,"i":"당뇨"},{"c":"동화약품","n":"DW6014","a":1,"m":0,"s":0,"g":0,"p":"","x":1,"i":"당뇨"},{"c":"DXVX","n":"DX-DRG-B06","a":4,"m":11,"s":0,"g":0,"p":"","x":1,"i":"Disease X (RNA 바이러스 감염증)"},{"c":"안트로젠","n":"ANT-501","a":4,"m":11,"s":0,"g":0,"p":"","x":1,"i":"대상포진치료제"},{"c":"바이오니아","n":"BNR-V-001","a":4,"m":6,"s":0,"g":0,"p":"","x":1,"i":"인플루엔자A 바이러스 감염병"},{"c":"인트론바이오","n":"PKL200","a":4,"m":10,"s":0,"g":0,"p":"","x":1,"i":"중환자실 입원, 면역 저하 및 수술 전후 등 감염 고위험군의 카바페넴 내성 장내세균목 (CRE) 보균 상태 해소 및 장내 탈집락화 (Intestinal Decol"},{"c":"인트론바이오","n":"GN200","a":4,"m":10,"s":0,"g":0,"p":"","x":1,"i":"다제내성 녹농균 ( Pseudomonas aeruginosa ), 폐렴간균 ( Klebsiella pneumoniae )등 그람음성균 유래 전신 감염증 (패혈증)"},{"c":"진원생명과학","n":"GLS-5140","a":4,"m":11,"s":0,"g":0,"p":"","x":1,"i":"중증 열성 혈소판 감소 증후군(SFTS) 예방"},{"c":"일양약품","n":"IYRD-1008","a":4,"m":11,"s":0,"g":0,"p":"","x":1,"i":"조류독감"},{"c":"나이벡","n":"NIPEP-003","a":11,"m":4,"s":0,"g":0,"p":"","x":1,"i":"치주염"},{"c":"나이벡","n":"NIPEP-004","a":8,"m":4,"s":0,"g":0,"p":"","x":1,"i":"심신장질환"},{"c":"나이벡","n":"NIPEP-005","a":7,"m":4,"s":0,"g":0,"p":"","x":1,"i":"근감소증"},{"c":"신신제약","n":"SSM-401","a":11,"m":11,"s":0,"g":0,"p":"","x":1,"i":"피부질환"},{"c":"신신제약","n":"SS-503","a":2,"m":11,"s":0,"g":0,"p":"","x":1,"i":"당뇨성족부궤양 등 염증성 질환"},{"c":"박셀바이오","n":"VCB-1502","a":5,"m":11,"s":0,"g":0,"p":"","x":1,"i":"황반변성"},{"c":"에스바이오메딕스","n":"TED-R","a":5,"m":5,"s":0,"g":0,"p":"","x":1,"i":"황반변성"},{"c":"에이프로젠","n":"APN01","a":5,"m":11,"s":0,"g":0,"p":"","x":1,"i":"황반변성"},{"c":"아이엠바이오로직스","n":"IMB-102 / NAV-340 (OX40L bispecific)","a":2,"m":2,"s":0,"g":1,"p":"Navigator Medicines (US)","x":1,"i":"Atopic Dermatitis (AD) OX40L bispecific re-engineering (NAV-340 preclinical; packaged with"},{"c":"큐라클","n":"CU104","a":2,"m":0,"s":0,"g":0,"p":"","x":1,"i":"염증성 장질환"},{"c":"고바이오랩","n":"KC65","a":2,"m":10,"s":0,"g":0,"p":"","x":1,"i":"아토피피부염"},{"c":"고바이오랩","n":"KC90","a":2,"m":10,"s":0,"g":0,"p":"","x":1,"i":"아토피피부염"},{"c":"박셀바이오","n":"VCB-1206","a":2,"m":11,"s":0,"g":0,"p":"","x":1,"i":"자가면역질환"},{"c":"일양약품","n":"IYRD-1005","a":2,"m":0,"s":0,"g":0,"p":"파렌키마바이오텍","x":1,"i":"염증성 장질환 (IBD)"},{"c":"고바이오랩","n":"KBLP-006","a":6,"m":10,"s":0,"g":0,"p":"","x":1,"i":"과민성대장증후군"},{"c":"라파스","n":"BR4002","a":12,"m":9,"s":0,"g":0,"p":"","x":1,"i":""},{"c":"HLB펩","n":"AGM-212","a":12,"m":11,"s":0,"g":0,"p":"","x":1,"i":""},{"c":"HLB펩","n":"AGM-217","a":12,"m":11,"s":0,"g":0,"p":"","x":1,"i":""},{"c":"HLB펩","n":"AGM-290","a":12,"m":11,"s":0,"g":0,"p":"","x":1,"i":""},{"c":"HLB펩","n":"AGM-331","a":12,"m":11,"s":0,"g":0,"p":"","x":1,"i":""},{"c":"HLB펩","n":"AGM-380","a":12,"m":11,"s":0,"g":0,"p":"","x":1,"i":""},{"c":"DXVX","n":"DX-DRG-E02","a":12,"m":11,"s":0,"g":0,"p":"","x":1,"i":"플랫폼 기술"},{"c":"모아라이프플러스","n":"BLS-H03","a":4,"m":11,"s":0,"g":0,"p":"","x":1,"i":"백신 아쥬반트 (Vaccine adjuvant) 항체 생산 또는 세포성 면역을 강화시키기 위함"},{"c":"진매트릭스","n":"GMZV-01","a":12,"m":11,"s":0,"g":0,"p":"","x":1,"i":""},{"c":"메디포스트","n":"IV-01","a":12,"m":11,"s":0,"g":0,"p":"","x":1,"i":""},{"c":"코아스템켐온","n":"EV231","a":9,"m":11,"s":0,"g":0,"p":"","x":1,"i":"특발성 폐섬유증"},{"c":"대원제약","n":"DW-1807","a":9,"m":11,"s":0,"g":0,"p":"","x":1,"i":"호흡기계 치료제"},{"c":"대원제약","n":"DW-5524","a":9,"m":11,"s":0,"g":0,"p":"","x":1,"i":"호흡기계 치료제"},{"c":"펩트론","n":"PND3174","a":10,"m":4,"s":0,"g":0,"p":"","x":1,"i":"무연골형성증"},{"c":"코아스템켐온","n":"CE252","a":3,"m":11,"s":0,"g":0,"p":"","x":1,"i":"파킨슨"},{"c":"나이벡","n":"NIPEP-007","a":3,"m":4,"s":0,"g":0,"p":"","x":1,"i":"중추신경계 CNS"},{"c":"이수앱지스","n":"IA-006","a":3,"m":11,"s":0,"g":0,"p":"","x":1,"i":"알츠하이머 등, 알츠하이머형 치매"},{"c":"대화제약","n":"PDHP-0007","a":3,"m":11,"s":0,"g":0,"p":"","x":1,"i":"치매치료"},{"c":"에이프로젠","n":"APN02","a":3,"m":11,"s":0,"g":0,"p":"","x":1,"i":"파킨슨병"},{"c":"국제약품","n":"KJ-P-001","a":3,"m":11,"s":0,"g":0,"p":"","x":1,"i":"염증/통증"},{"c":"파로스아이바이오","n":"PHI-601","a":0,"m":0,"s":0,"g":0,"p":"","x":1,"i":"난치성 혈액암"},{"c":"파로스아이바이오","n":"PHI-701","a":0,"m":0,"s":0,"g":0,"p":"","x":1,"i":"비소세포폐암(NSCLC)"},{"c":"파로스아이바이오","n":"PHI-301","a":0,"m":0,"s":0,"g":0,"p":"","x":1,"i":"난치성 고형암"},{"c":"온코크로스","n":"OC201","a":0,"m":0,"s":0,"g":0,"p":"","x":1,"i":"췌장암"},{"c":"온코크로스","n":"OC202E","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"췌장암"},{"c":"고바이오랩","n":"KBLP-014","a":0,"m":10,"s":0,"g":0,"p":"","x":1,"i":"면역항암"},{"c":"박셀바이오","n":"VCB-1201","a":0,"m":5,"s":0,"g":0,"p":"","x":1,"i":"다발골수종, BCMA 발현 난치성 다발골수종"},{"c":"박셀바이오","n":"VCB-1208","a":0,"m":5,"s":0,"g":0,"p":"","x":1,"i":"다발골수종"},{"c":"박셀바이오","n":"VCB-1301","a":0,"m":5,"s":0,"g":0,"p":"","x":1,"i":"고형암"},{"c":"박셀바이오","n":"VCB-1501","a":0,"m":5,"s":0,"g":0,"p":"","x":1,"i":"고형암"},{"c":"바이젠셀","n":"VC-302","a":0,"m":5,"s":0,"g":0,"p":"","x":1,"i":"고형암 / 교모세포종"},{"c":"바이젠셀","n":"VC-420","a":0,"m":5,"s":0,"g":0,"p":"","x":1,"i":"고형암 / 간세포암"},{"c":"셀리드","n":"BVAC-M","a":0,"m":5,"s":0,"g":0,"p":"","x":1,"i":"흑색종"},{"c":"츌립앤사이언스","n":"AST-P002","a":0,"m":3,"s":0,"g":0,"p":"","x":1,"i":"혈액암 / 면역항암, T세포 림프종, 급성골수성백혈병"},{"c":"츌립앤사이언스","n":"AST-P003","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"고형암"},{"c":"츌립앤사이언스","n":"AST-203A","a":0,"m":3,"s":0,"g":0,"p":"","x":1,"i":"췌장암"},{"c":"신테카바이오","n":"STB-C017 (AI-Discovered Preclinical Candidate)","a":0,"m":0,"s":0,"g":0,"p":"","x":1,"i":"Preclinical oncology (pre-IND)"},{"c":"신라젠","n":"SJ-600","a":0,"m":6,"s":0,"g":0,"p":"","x":1,"i":"고형암"},{"c":"신라젠","n":"SJ-650","a":0,"m":6,"s":0,"g":0,"p":"","x":1,"i":"각종 고형암"},{"c":"이수앱지스","n":"IA-007","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"면역항암"},{"c":"대화제약","n":"PDHP-0005","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"전립선암"},{"c":"대화제약","n":"PDHP-0006","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"대장암"},{"c":"에이프로젠","n":"AP40","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"(삼중음성)유방암"},{"c":"에이프로젠","n":"AP70","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"혈액암"},{"c":"에이프로젠","n":"AP10","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"급성골수성백혈병"},{"c":"에이프로젠","n":"APN03","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"고형암"},{"c":"에이프로젠","n":"APN04","a":0,"m":11,"s":0,"g":0,"p":"","x":1,"i":"고형암"},{"c":"툴젠","n":"GEB-200","a":8,"m":6,"s":0,"g":0,"p":"","x":1,"i":"죽상경화성 심혈관 질환 (ASCVD) 및 유전성 고지혈증(Lp(a) 과잉 발현군)"},{"c":"나이벡","n":"NIPEP-006","a":8,"m":4,"s":0,"g":0,"p":"","x":1,"i":"폐동맥고혈압"},{"c":"리가켐바이오","n":"CS5001 (ROR1 ADC)","a":0,"m":3,"s":1,"g":1,"p":"CStone Pharmaceuticals","x":1,"i":"Lymphoma & solid tumors"},{"c":"펩트론","n":"SmartDepot Long-Acting Microsphere Platform","a":1,"m":9,"s":0,"g":1,"p":"","x":1,"i":"Obesity / metabolic"},{"c":"펩트론","n":"PT320 (SR-Exenatide)","a":3,"m":9,"s":2,"g":0,"p":"","x":1,"i":"Parkinson disease"},{"c":"오름테라퓨틱","n":"BMS-986497 (GSPT1 DAC)","a":0,"m":3,"s":1,"g":1,"p":"Bristol Myers Squibb","x":0,"i":"AML / MDS"},{"c":"녹십자","n":"GC3107A (GCBP-0008 결핵 백신)","a":4,"m":7,"s":4,"g":0,"p":"","x":0,"i":"Tuberculosis prevention (KR MFDS BLA rejected)"},{"c":"와이바이오로직스","n":"Acrixolimab (YBL-006 자체개발 PD-1 항체, 개발중단)","a":0,"m":1,"s":1,"g":1,"p":"","x":0,"i":"Solid tumors"},{"c":"부광약품","n":"JM-010 (LID Parkinson - Contera)","a":3,"m":0,"s":2,"g":1,"p":"","x":0,"i":"Parkinson's disease Levodopa-Induced Dyskinesia (LID)"},{"c":"CJ 바이오사이언스","n":"CJRB-101","a":0,"m":10,"s":2,"g":1,"p":"","x":0,"i":"NSCLC, HNSCC"},{"c":"카이노스메드","n":"KM-819 (FAF1 Inhibitor)","a":3,"m":0,"s":2,"g":0,"p":"","x":0,"i":"Multiple System Atrophy (MSA)"},{"c":"와이바이오로직스","n":"AR094 (항-PTK7 ADC, 앱티스 공동연구)","a":0,"m":3,"s":0,"g":0,"p":"앱티스","x":0,"i":"Solid tumors"}];
+const US = [{"t":"ABVX","a":2,"m":0},{"t":"KOD","a":5,"m":1},{"t":"DNTH","a":2,"m":1},{"t":"XENE","a":3,"m":0},{"t":"BHVN","a":3,"m":0},{"t":"MLYS","a":8,"m":0},{"t":"ANNX","a":5,"m":1},{"t":"IMVT","a":2,"m":1},{"t":"DFTX","a":3,"m":0},{"t":"CLDX","a":2,"m":1},{"t":"OCUL","a":5,"m":9},{"t":"NKTR","a":2,"m":10},{"t":"RARE","a":10,"m":6},{"t":"DYN","a":10,"m":6},{"t":"AGIO","a":10,"m":0},{"t":"CGEM","a":0,"m":0},{"t":"PVLA","a":10,"m":0},{"t":"URGN","a":0,"m":9},{"t":"VOR","a":2,"m":2},{"t":"PHVS","a":10,"m":0},{"t":"IMNM","a":0,"m":0},{"t":"QURE","a":10,"m":6},{"t":"BLTE","a":5,"m":0},{"t":"ZBIO","a":2,"m":1},{"t":"DNLI","a":10,"m":2},{"t":"SVRA","a":9,"m":10},{"t":"VKTX","a":1,"m":4},{"t":"NTLA","a":10,"m":6},{"t":"ARWR","a":8,"m":6},{"t":"ANRO","a":3,"m":0},{"t":"CRVS","a":0,"m":0},{"t":"PCVX","a":4,"m":7},{"t":"ZLAB","a":0,"m":3},{"t":"BRVE","a":8,"m":11},{"t":"TSHA","a":10,"m":6},{"t":"LBRX","a":3,"m":0},{"t":"PEPG","a":10,"m":6},{"t":"TVTX","a":10,"m":10},{"t":"IONS","a":10,"m":6},{"t":"ACAD","a":3,"m":0},{"t":"AMLX","a":1,"m":4},{"t":"TRVI","a":9,"m":0},{"t":"AVLN","a":9,"m":9},{"t":"GLUE","a":7,"m":0},{"t":"SGMT","a":11,"m":0},{"t":"MANE","a":11,"m":0},{"t":"IRON","a":10,"m":0},{"t":"VERA","a":8,"m":2},{"t":"INBX","a":0,"m":1},{"t":"BCAX","a":0,"m":2},{"t":"CYTK","a":8,"m":0},{"t":"AXSM","a":3,"m":0},{"t":"MIRM","a":6,"m":0},{"t":"SRRK","a":10,"m":1},{"t":"NAMS","a":8,"m":0},{"t":"MAZE","a":8,"m":0},{"t":"VIR","a":4,"m":1},{"t":"MLTX","a":2,"m":1},{"t":"OLMA","a":0,"m":0},{"t":"AVBP","a":0,"m":0},{"t":"IMCR","a":0,"m":2},{"t":"FDMT","a":5,"m":6},{"t":"SYRE","a":2,"m":1},{"t":"STOK","a":10,"m":6},{"t":"BCRX","a":10,"m":1}];
+const AREAS = ["암","비만·당뇨·지방간","면역·염증","뇌·신경","감염병·백신","눈","소화기","뼈·관절·근육","심혈관·신장·혈액","호흡기","희귀·유전질환","피부·미용·여성·기타","적응증 미기재"];
+const MODS = ["합성의약품(저분자)","항체","이중항체·융합단백질","ADC(항체-약물 접합체)","펩타이드","세포치료제","유전자·RNA·바이러스 치료제","백신","방사성의약품","제형·전달 플랫폼","그 밖의 바이오의약품","방식 미기재"];
+const STAGES = ["전임상","1상","2상","3상","허가 심사·판매"];
+const MOD_SHORT = ["저분자","항체","이중항체·융합","ADC","펩타이드","세포","유전자·RNA","백신","방사성","제형·전달","그 밖","미기재"];
+const $ = (s, r=document) => r.querySelector(s);
+const el = (t, a={}, h="") => { const e=document.createElement(t); for(const k in a){ if(k==="class") e.className=a[k]; else e.setAttribute(k,a[k]); } if(h!==undefined) e.innerHTML=h; return e; };
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- 단계 사다리 ---------- */
+(function(){
+  const counts = STAGES.map((_,i)=>KR.filter(r=>r.s===i).length);
+  const max = Math.max(...counts);
+  const ex = [
+    "세포와 동물로 실험합니다. 사람에게 써도 될지를 가립니다.",
+    "소수의 사람에게 처음 투여합니다. 안전한지와 적정 용량을 봅니다.",
+    "환자 수십~수백 명에게 투여합니다. 효과가 있는지 처음 확인하는 관문입니다.",
+    "환자 수백~수천 명을 기존 치료나 가짜 약과 비교합니다. 허가의 근거가 됩니다.",
+    "규제 당국이 자료를 심사합니다. 통과하면 판매합니다."
+  ];
+  const pass = [null, ["1상에서 2상으로","약 52%",""], ["2상에서 3상으로","28.9%"," · 가장 많이 탈락하는 구간"], ["3상에서 허가 신청으로","57.8%",""], ["허가 신청에서 승인으로","90.6%",""]];
+  const host = $("#ladderRows");
+  STAGES.forEach((s,i)=>{
+    const row = el("div",{class:"rung"});
+    row.innerHTML = `<div class="nm">${s}</div><div class="bar" role="img" aria-label="${s} ${counts[i]}건"><i style="width:${(counts[i]/max*100).toFixed(1)}%;background:var(--s${i+1})"></i></div><div class="ct">${counts[i]}</div><div class="ex">${ex[i]}</div>`;
+    host.appendChild(row);
+    if(pass[i]){ host.appendChild(el("div",{class:"pass"}, `<span></span><span>${pass[i][0]} 넘어갈 확률 <b>${pass[i][1]}</b>${pass[i][2]}</span>`)); }
+  });
+  const rl = $("#ruler"); const maxv = 30;
+  [0,10,20,30].forEach(v=>{ rl.appendChild(el("i",{class:"tk",style:`left:${v/maxv*100}%`})); rl.appendChild(el("span",{class:"tl",style:`left:${v/maxv*100}%`}, v+"%")); });
+  [["심혈관",9.6,42],["항암",10.8,20],["전체 평균",15.1,42],["자가면역",19.3,20],["대사",25.0,42]].forEach(([n,v,h])=>{
+    rl.appendChild(el("i",{class:"pt",style:`left:${v/maxv*100}%;height:${h}px`}));
+    rl.appendChild(el("span",{class:"pl",style:`left:${v/maxv*100}%;bottom:${h+4}px`}, `${n} <b>${v.toFixed(1)}%</b>`));
+  });
+})();
+
+/* ---------- 열지도 ---------- */
+const state = {mode:"all", a:0, m:3};
+const inMode = r => state.mode==="all" || (state.mode==="late"&&r.s>=3) || (state.mode==="global"&&r.g) || (state.mode==="early"&&r.s<=1);
+const bin = n => n===0?0 : n<=2?1 : n<=5?2 : n<=10?3 : n<=20?4 : 5;
+function drawHeat(){
+  const rows = KR.filter(inMode);
+  const t = $("#heat"); t.innerHTML="";
+  const th = el("thead"); const hr = el("tr");
+  hr.appendChild(el("th",{scope:"col"},"겨냥하는 병"));
+  MODS.forEach((m,j)=>hr.appendChild(el("th",{scope:"col",title:m}, MOD_SHORT[j])));
+  hr.appendChild(el("th",{scope:"col",class:"tot"},"합계"));
+  th.appendChild(hr); t.appendChild(th);
+  const tb = el("tbody");
+  AREAS.forEach((a,i)=>{
+    const tr = el("tr");
+    const rh = el("th",{scope:"row"}); const rb = el("button",{type:"button",class:"rowbtn"}, a);
+    rb.addEventListener("click",()=>{state.a=i;state.m=-1;drawHeat();drawDetail();});
+    rh.appendChild(rb); tr.appendChild(rh);
+    let tot=0;
+    MODS.forEach((m,j)=>{
+      const n = rows.filter(r=>r.a===i&&r.m===j).length; tot+=n;
+      const td = el("td"); const b = el("button",{type:"button",class:"cell","data-b":bin(n),"aria-label":`${a}, ${m}, ${n}건`,"aria-pressed":(state.a===i&&state.m===j)?"true":"false"}, n?String(n):"·");
+      if(n){ b.addEventListener("click",()=>{state.a=i;state.m=j;drawHeat();drawDetail();}); } else { b.disabled=true; }
+      td.appendChild(b); tr.appendChild(td);
+    });
+    tr.appendChild(el("td",{class:"tot"}, String(tot)));
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  const tf = el("tfoot"); const fr = el("tr"); fr.appendChild(el("th",{scope:"row"},"합계"));
+  MODS.forEach((m,j)=>{ const td=el("td"); const b=el("button",{type:"button",class:"rowbtn"}, String(rows.filter(r=>r.m===j).length)); b.setAttribute("aria-label",`${m} 전체 보기`); b.addEventListener("click",()=>{state.a=-1;state.m=j;drawHeat();drawDetail();}); td.appendChild(b); fr.appendChild(td); });
+  fr.appendChild(el("td",{class:"tot"}, String(rows.length))); tf.appendChild(fr); t.appendChild(tf);
+}
+let showAll=false;
+function drawDetail(){
+  const d = $("#detail");
+  let rows = KR.filter(inMode).filter(r=>(state.a<0||r.a===state.a)&&(state.m<0||r.m===state.m));
+  rows.sort((x,y)=>y.s-x.s || y.g-x.g || x.c.localeCompare(y.c,"ko"));
+  const title = [state.a>=0?AREAS[state.a]:null, state.m>=0?MODS[state.m]:null].filter(Boolean).join(" × ");
+  const modeTxt = {all:"전체 후보",late:"3상 이상",global:"미국·유럽 허가 경로",early:"전임상·1상"}[state.mode];
+  const sc = STAGES.map((_,i)=>rows.filter(r=>r.s===i).length);
+  const lim = showAll?rows.length:14;
+  let h = `<h3>${esc(title)} ${rows.length}건</h3><p class="sub">${modeTxt} 기준. 단계별: ${STAGES.map((s,i)=>sc[i]?`${s} ${sc[i]}`:null).filter(Boolean).join(" · ")||"해당 없음"}</p>`;
+  if(rows.length){
+    h += `<div class="scroll"><table class="list"><thead><tr><th>단계</th><th>회사</th><th>약(자료 표기)</th><th>겨냥하는 병(자료 표기)</th><th>파트너</th></tr></thead><tbody>`;
+    rows.slice(0,lim).forEach(r=>{ h += `<tr><td class="st">${STAGES[r.s]}${r.g?"":" <span class=\"src\">국내</span>"}</td><td class="co">${esc(r.c)}</td><td>${esc(r.n)}${r.x?"":" <span class=\"off\">중단</span>"}</td><td>${esc(r.i||"자료에 없음")}</td><td>${esc(r.p||"")}</td></tr>`; });
+    h += `</tbody></table></div>`;
+    if(rows.length>14) h += `<button type="button" class="more" id="moreBtn">${showAll?"처음 14건만 보기":`나머지 ${rows.length-14}건 더 보기`}</button>`;
+  }
+  d.innerHTML = h;
+  const mb = $("#moreBtn"); if(mb) mb.addEventListener("click",()=>{showAll=!showAll;drawDetail();});
+}
+document.querySelectorAll(".modes button").forEach(b=>b.addEventListener("click",()=>{
+  state.mode=b.dataset.mode; showAll=false;
+  const vis=KR.filter(inMode);
+  if(!vis.some(r=>(state.a<0||r.a===state.a)&&(state.m<0||r.m===state.m))){
+    let best=[0,0,-1];
+    AREAS.forEach((_,i)=>MODS.forEach((_,j)=>{const n=vis.filter(r=>r.a===i&&r.m===j).length; if(n>best[2]) best=[i,j,n];}));
+    state.a=best[0]; state.m=best[1];
+  }
+  document.querySelectorAll(".modes button").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false"));
+  drawHeat(); drawDetail();
+}));
+$("#heatLegend").innerHTML = `<span>건수</span>` + [["1~2",1],["3~5",2],["6~10",3],["11~20",4],["21 이상",5]].map(([l,b])=>`<span><span class="sw" style="background:var(--s${b})"></span>${l}</span>`).join("") + `<span>국내: 국내·중국 지역 허가 경로</span>`;
+drawHeat(); drawDetail();
+
+/* ---------- 기술 방식 ---------- */
+const MOD_TEXT = [
+ ["화학으로 합성한 작은 분자", "대개 알약입니다. 분자가 작아 세포 안까지 들어가 병을 일으키는 단백질의 작동을 막습니다. 만들기 쉽고 먹을 수 있지만, 닿을 수 있는 표적이 한정됩니다.", "레이저티닙(유한양행, 폐암, 판매 중) · 테고프라잔(HK이노엔, 위식도 역류, 미국 허가 심사) · 세노바메이트(SK바이오팜, 뇌전증, 판매 중)"],
+ ["표적 하나에 달라붙는 단백질 주사", "몸의 면역 단백질(항체)을 본떠 만듭니다. 정해진 표적 하나에만 붙어 신호를 막거나 없앨 대상을 표시합니다. 세포 밖과 세포 표면의 표적에 씁니다.", "IMVT-1402(한올바이오파마·이뮤노반트, 자가면역, 3상) · HLX22(앱클론·헨리우스, 위암, 3상)"],
+ ["두 표적을 한 번에 잡는 단백질", "항체 하나가 서로 다른 두 표적에 동시에 붙거나, 다른 단백질을 이어 붙여 오래 가게 만든 약입니다. 암세포와 면역세포를 맞붙이는 데도 씁니다.", "NAV-240(아이엠바이오로직스, OX40L과 TNFα, 2상) · 기바스토믹(에이비엘바이오, 위암, 2상) · EVO301(에이프릴바이오, 아토피, 2상)"],
+ ["항체에 항암제를 매단 약", "항체가 암세포를 찾아가 붙으면, 매달린 독한 항암제가 그 세포 안에서 풀립니다. 온몸에 퍼지는 항암제보다 정상 세포 피해를 줄이려는 방식입니다.", "LCB84(리가켐바이오·J&J, 1상) · AMB302(에임드바이오·바이오헤이븐, 1상) · CT-P70(셀트리온, 1상)"],
+ ["호르몬을 흉내 낸 짧은 단백질 조각", "아미노산 수십 개를 이은 물질입니다. 식욕과 혈당을 조절하는 GLP-1 같은 호르몬을 흉내 냅니다. 비만 치료 주사가 대표입니다.", "에피노페그듀타이드(한미약품·MSD, 지방간염, 2상) · HM15275(한미약품, 비만, 2상) · 에페글레나타이드(한미약품, 국내 판매)"],
+ ["살아 있는 세포를 넣는 치료", "환자나 기증자의 세포를 몸 밖에서 키우거나 고쳐서 다시 넣습니다. CAR-T는 면역세포가 암을 찾도록 유전자를 고친 것이고, 줄기세포는 손상된 조직의 회복을 노립니다. 만들기 어렵고 비쌉니다.", "림카토(큐로셀, 혈액암 CAR-T, 2026-04 국내 허가) · 조인트스템(네이처셀, 무릎 관절염, 미국 2b/3a상)"],
+ ["단백질이 만들어지기 전 단계를 고치는 약", "병의 원인 단백질을 막지 않고, 그 설계도인 유전자나 전령 RNA를 겨냥합니다. siRNA는 특정 RNA를 잘라 단백질이 덜 만들어지게 합니다. 유전자 치료는 바이러스 운반체로 정상 유전자를 넣습니다.", "OLX702A(올릭스·릴리, 지방간염, 1상) · RZ-001(알지노믹스, 간암·뇌종양, 2상) · 유전자가위 후보(툴젠, 전임상)"],
+ ["면역이 미리 기억하게 하는 약", "병원체의 일부를 보여 주어 면역이 먼저 대비하게 합니다. 대부분 예방용이고 일부는 암 치료용입니다. 한국 후보는 국제기구 조달용 백신이 많습니다.", "GBP410(SK바이오사이언스·사노피, 21가 폐렴구균, 3상) · 유티프씨(유바이오로직스, 장티푸스, 수출 허가)"],
+ ["암세포에 방사선을 직접 보내는 약", "암세포에 달라붙는 물질에 방사성 동위원소를 붙입니다. 몸 안에서 암세포 가까이에서만 방사선을 냅니다. 같은 물질로 진단 영상도 찍습니다.", "FC705(퓨쳐켐, 전립선암, 국내 3상) · Lu-177-DGUL(셀비온, 전립선암, 2상)"],
+ ["약 성분은 그대로, 넣는 방법을 바꾸는 기술", "병원에서 맞는 정맥주사를 집에서 맞는 피하주사로, 매주 주사를 월 1회로, 주사를 먹는 약으로 바꿉니다. 뇌로 약을 들여보내는 기술도 여기에 넣었습니다. 한 기술을 여러 약에 팔 수 있습니다.", "키트루다 피하주사(알테오젠·MSD, 판매 중) · 그랩바디-B(에이비엘바이오·릴리·GSK, 뇌 전달) · 오랄링크(디앤디파마텍·멧세라, 먹는 비만약)"],
+ ["효소·혈액제제·톡신·미생물 등", "위 분류에 들지 않는 생물 유래 약입니다. 부족한 효소를 채우는 약, 혈장에서 뽑은 면역글로불린, 보툴리눔 톡신, 장내 미생물 약이 있습니다.", "알리글로(녹십자, 면역글로불린, 미국 판매) · 보툴리눔 톡신 후보(대웅제약·휴온스, 국내 3상)"],
+ ["공시에 방식이 적히지 않은 후보", "회사 공시와 임상 등록부에 기전이 없어 방식을 알 수 없는 건입니다. 대부분 전임상 단계입니다.", "해당 없음"]
+];
+(function(){
+  const host=$("#modRows");
+  MODS.forEach((m,j)=>{
+    const rows=KR.filter(r=>r.m===j); const sc=STAGES.map((_,i)=>rows.filter(r=>r.s===i).length); const n=rows.length;
+    const us=US.filter(r=>r.m===j).length;
+    const row=el("div",{class:"mod"});
+    row.innerHTML = `<div class="nm">${esc(m)}<small>${MOD_TEXT[j][0]}</small></div>
+      <div><p class="how">${MOD_TEXT[j][1]}</p><p class="eg">${j===11?"":"예: "+MOD_TEXT[j][2]}</p></div>
+      <div><div class="stk-lab">한국 후보 ${n}건${us?` · 미국 12개월 판정 ${us}건`:""}</div>
+        <div class="stack" role="img" aria-label="${STAGES.map((s,i)=>s+" "+sc[i]+"건").join(", ")}">${sc.map((c,i)=>c?`<i class="z${i}" style="width:${(c/n*100).toFixed(1)}%"></i>`:"").join("")}</div>
+        <div class="stk-lab">${STAGES.map((s,i)=>sc[i]?`${s} ${sc[i]}`:null).filter(Boolean).join(" · ")}</div></div>`;
+    host.appendChild(row);
+  });
+  $("#stageLegend").innerHTML = STAGES.map((s,i)=>`<span><span class="sw" style="background:var(--s${i+1})"></span>${s}</span>`).join("");
+})();
+
+/* ---------- 한국·미국 ---------- */
+(function(){
+  const late=KR.filter(r=>r.s>=3);
+  const data=AREAS.map((a,i)=>({a, g:late.filter(r=>r.a===i&&r.g).length, k:late.filter(r=>r.a===i&&!r.g).length, u:US.filter(r=>r.a===i).length})).filter(d=>d.g+d.k+d.u>0);
+  data.sort((x,y)=>y.u-x.u || (y.g+y.k)-(x.g+x.k));
+  const max=Math.max(...data.map(d=>Math.max(d.g+d.k,d.u)));
+  const host=$("#cmp");
+  host.appendChild(el("div",{class:"hd"}, `<span>겨냥하는 병</span><span>한국 상장사 3상 이상 ${late.length}건</span><span>미국 중소형 12개월 판정 ${US.length}건</span>`));
+  data.forEach(d=>{
+    const rw=el("div",{class:"rw"});
+    rw.innerHTML=`<div class="a">${d.a}</div>
+      <div class="hb"><div class="tr" role="img" aria-label="한국 ${d.g+d.k}건, 그중 미국·유럽 경로 ${d.g}건"><i class="g" style="width:${d.g/max*100}%"></i><i class="k" style="width:${d.k/max*100}%"></i></div><span class="v">${d.g+d.k}${d.g?` (${d.g})`:""}</span></div>
+      <div class="hb"><div class="tr" role="img" aria-label="미국 ${d.u}건"><i class="u" style="width:${d.u/max*100}%"></i></div><span class="v">${d.u}</span></div>`;
+    host.appendChild(rw);
+  });
+  $("#cmpLegend").innerHTML=`<span><span class="sw" style="background:var(--emph)"></span>한국, 미국·유럽 허가 경로(괄호 안 숫자)</span><span><span class="sw" style="background:var(--muted)"></span>한국, 국내·중국 지역 허가 경로</span><span><span class="sw" style="background:var(--structure)"></span>미국 중소형 바이오텍</span>`;
+})();
+
+/* ---------- 추세 ---------- */
+const TRENDS = [
+ {tp:"비만·대사", fr:"주 1회 주사로 체중 줄이기", to:"먹는 약, 근육을 지키는 감량, 지방간 치료", lv:3,
+  ev:["릴리의 2026년 3분기 매출 증가 39%는 <b>물량 +53%, 가격 −15%</b>로 나뉩니다. 많이 팔리고 값은 내립니다. <span class=\"tag\">회사 공시</span>",
+      "한미약품이 MSD에 넘긴 에피노페그듀타이드는 2b상(52주)에서 지방간염이 해소된 환자가 <b>63%</b>(7mg), 가짜 약 13%였습니다. <span class=\"tag\">학회 발표 2026-11</span>"],
+  kr:"한국 후보 37건. 한미약품(삼중작용제 2상, 근육 보존 후보는 로슈에 이전), 디앤디파마텍, 올릭스, 일동제약. 월 1회 주사와 먹는 제형 후보가 7건입니다."},
+ {tp:"항암", fr:"항체 하나로 신호 막기", to:"항체에 항암제 매달기(ADC), 두 표적 동시에 잡기, 방사성의약품", lv:2,
+  ev:["한국 항암 후보 166건 가운데 ADC 28건, 이중항체·융합단백질 20건, 세포치료 25건입니다. ADC는 <b>26건이 전임상·1상</b>입니다. <span class=\"tag\">자체 집계</span>",
+      "같은 표적에 여럿이 몰리면 먼저 증명한 약이 시장을 가져갑니다. 경쟁약이 3상에서 사망 위험을 절반으로 줄였다고 발표한 날 후발 Bicara 주가는 <b>−44%</b>였습니다. <span class=\"tag\">회사 발표 2026-10-28</span>"],
+  kr:"리가켐바이오, 에이비엘바이오, 에임드바이오, 셀트리온(ADC 4건 모두 1상), 삼성에피스홀딩스. 뇌로 전이된 폐암을 겨냥한 보로노이."},
+ {tp:"중국의 부상", fr:"대형 제약사가 미국·유럽 바이오텍에서 사 오기", to:"중국에서 개발된 후보를 사 오기", lv:1,
+  ev:["2026년 1~9월 대형 제약사의 선급금 5천만달러 이상 도입 계약 가운데 <b>건수의 51%</b>가 중국 후보였습니다. <span class=\"tag\">2차 · J.P. Morgan 집계</span>",
+      "중국에서 좋았던 3상 성적이 세계 3상에서 약해진 사례도 있습니다. <span class=\"tag\">견해 · 증권사 리포트</span>"],
+  kr:"한국 기술이전은 계약 총액에 비해 먼저 받는 돈이 적습니다. 공시에 두 값이 함께 나온 38건을 합치면 확정 선급금은 계약 총액의 3.7%입니다(자체 집계). 사람 대상 자료가 없는 후보는 경쟁이 더 심해질 수 있습니다."},
+ {tp:"투여 방식", fr:"병원에서 맞는 정맥주사", to:"피하주사, 월 1회 주사, 먹는 약", lv:3,
+  ev:["알테오젠 기술을 쓴 키트루다 피하주사의 2026년 3분기 매출은 <b>8.3억달러</b>입니다. 전체 키트루다 매출의 9.7%이고 2분기에는 5.5%였습니다. <span class=\"tag\">MSD 실적</span>",
+      "폐암 항체 리브리반트는 피하주사로 바꾸자 주입 반응이 정맥 66%에서 <b>13%</b>로 줄었습니다. <span class=\"tag\">임상 결과</span>"],
+  kr:"세계 20위권 제약사와 계약한 한국 후보 24건 가운데 6건이 약 자체가 아닌 전달 기술입니다(알테오젠 3건, 에이비엘바이오 2건, 디앤디파마텍 1건). 평가만 하고 본계약에 이르지 못한 사례(펩트론)도 있습니다."},
+ {tp:"면역·염증", fr:"염증 신호 하나를 막기", to:"병을 일으키는 항체 자체를 줄이기, 새 표적 찾기", lv:3,
+  ev:["자가항체를 줄이는 FcRn 계열은 선두 약이 연 <b>약 41.5억달러</b>(2025)를 팝니다. 같은 계열 허가약이 이미 셋이어서 후발 약은 더 나은 점을 증명해야 합니다. <span class=\"tag\">회사 발표·공시</span>",
+      "새 표적은 실패도 잦습니다. 사노피는 OX40L 계열 약의 아토피 개발을 멈췄고(2026-07), TL1A 계열 한 후보는 류마티스 2상에 실패했습니다(2026-11). <span class=\"tag\">회사 발표</span>"],
+  kr:"한올바이오파마(FcRn, 3상), 아이엠바이오로직스(OX40L과 TNFα, 2상), 에이프릴바이오(IL-18, 2a상에서 습진 지수 −55%, 가짜 약 −22%)."},
+ {tp:"유전자·RNA", fr:"드문 유전병을 한 번에 치료", to:"콜레스테롤·비만 같은 흔한 병, 몸 안에서 직접 유전자 고치기", lv:2,
+  ev:["미국 중소형 12개월 판정 65건 가운데 <b>10건</b>이 이 방식입니다. 몸 안에서 유전자를 편집하는 약 lonvo-z의 FDA 결정일은 2027-03-10입니다. <span class=\"tag\">회사 발표·공시</span>",
+      "꺾인 사례도 있습니다. 헌팅턴병 유전자치료 AMT-130은 4년 자료에서 주 지표의 효과가 통계적으로 확인되지 않았습니다(p=0.144). FDA 결정일은 2027-05-01입니다. <span class=\"tag\">회사 발표</span>"],
+  kr:"한국 후보 17건 중 3상 이상은 1건입니다. 올릭스와 알지노믹스가 릴리와 계약했고, 원료 생산은 에스티팜이 맡습니다. 대형 제약사의 세포치료 관심은 몸 밖에서 만드는 CAR-T에서 몸 안에서 만드는 방식으로 옮겨 갔습니다."},
+ {tp:"대형 제약의 특허 공백", fr:"자체 연구로 다음 약 만들기", to:"허가가 가까운 약을 가진 회사를 통째로 사기", lv:3,
+  ev:["2030년까지 특허가 끝나 위험에 놓이는 매출은 <b>약 3,000억달러</b>로 집계됩니다. 2026년 상반기 인수는 42건, 1,300억달러였습니다. <span class=\"tag\">2차 · Evaluate, IQVIA</span>",
+      "확인된 인수 10건의 웃돈은 직전 주가의 약 48%(중앙값)였습니다. <span class=\"tag\">자체 집계</span>"],
+  kr:"한국 회사는 인수 대상이 되기보다 기술이전, 위탁생산, 바이오시밀러로 이 수요에 닿습니다. 한국이 2028~2030년 공백을 메우는 공급자가 된다는 주장은 아직 근거가 부족합니다."},
+ {tp:"AI 신약", fr:"사람이 후보 물질 설계", to:"AI가 설계하고 로봇이 실험", lv:1,
+  ev:["AI로 찾은 후보의 1상 통과율은 <b>80~90%</b>로 높지만, 비용이 가장 많이 드는 2상 통과율은 약 40%(10건 중 4건)로 과거와 비슷합니다. <span class=\"tag\">2차 · BCG 2024 분석</span>",
+      "대형 제약사와 AI 신약 회사의 계약 4건을 보면 먼저 받는 돈은 발표 금액의 3~6%였습니다. <span class=\"tag\">자체 집계</span>"],
+  kr:"연구 속도가 빨라졌다는 근거는 쌓였고 임상 성공률이 올랐다는 근거는 아직 없습니다. 한국 상장사 후보(신테카바이오, 온코크로스, 파로스아이바이오)는 전임상~1상입니다."},
+ {tp:"돈과 규제", fr:"업종 전체가 함께 오르내림", to:"실적이 있는 회사와 임상에 기대는 회사가 갈림", lv:3,
+  ev:["미국 10년 국채 금리가 0.1%p 오를 때 중소형 바이오 지수는 평균 <b>1.62%</b> 내렸습니다(194거래일 계산). 2026년 상반기 벤처 자금의 71%가 후기 단계로 갔습니다. <span class=\"tag\">자체 계산 · J.P. Morgan 집계</span>",
+      "한국에서는 2026년 하반기에 이익이 나는 대형주로 기관 자금이 몰렸고, 임상 결과에 기대는 코스닥 기술 기업 주가는 크게 내렸습니다. <span class=\"tag\">견해 · 증권사 리포트</span>",
+      "2026년 FDA 신약 승인은 10월 9일까지 46건으로 전년 같은 날 33건보다 많습니다. 자문위원회 개최는 2024년 38회에서 2025년 14회로 줄었습니다. <span class=\"tag\">FDA · 2차</span>"],
+  kr:"적자 회사는 임상 결과가 나오기 전에 현금이 떨어지면 주식을 새로 찍어야 합니다. 그래서 가진 현금으로 버틸 수 있는 기간(런웨이)이 판정 시점보다 긴지를 먼저 봅니다."}
+];
+(function(){
+  const host=$("#trendRows");
+  TRENDS.forEach(t=>{
+    const row=el("div",{class:"trend"});
+    row.innerHTML=`<div><div class="tp">${t.tp}</div>
+        <div class="lvl" role="img" aria-label="증거 단계 ${["연구","임상","매출"][t.lv-1]}까지">${[1,2,3].map(i=>`<i class="${i<=t.lv?"on":""}"></i>`).join("")}</div>
+        <div class="lvl-lab"><span>연구</span><span>임상</span><span>매출</span></div></div>
+      <div class="shift"><div class="fr">${t.fr}에서</div><div class="to">${t.to}</div><p class="kr">${t.kr}</p></div>
+      <div>${t.ev.map(e=>`<p class="ev">${e}</p>`).join("")}</div>`;
+    host.appendChild(row);
+  });
+})();
+
+/* ---------- 달력 ---------- */
+const CAL = [
+ ["2026-12", [["발표","리가켐바이오 LCB14","HER2 표적 ADC, 유방암 학회 발표(12-08~11)"]],
+             [["허가","Mineralys 로룬드로스타트","잘 듣지 않는 고혈압, FDA 결정 12-22",1],["2·3상","Biohaven 오파칼림","뇌전증. SK바이오팜이 권리를 들여온 약(추정 일정)"]]],
+ ["2027-01", [["허가","HK이노엔 테고프라잔","위식도 역류질환, 미국 FDA 결정 예상(2026-01-09 신청, 날짜는 추정)",1],["2상","한미약품 HM15275","비만 삼중작용제, 자료 수집 완료"],["1·2상","리가켐바이오 LCB84","TROP2 표적 ADC, 자료 수집 완료 뒤 J&J의 단독 개발 선택"]],
+             [["허가","Dyne DYNE-251","뒤센 근이영양증 RNA 약, FDA 결정 01-21",1]]],
+ ["2027-02", [["정책","미국 약가 협상 대상 발표","02-01. 키트루다 피하주사 포함 여부가 알테오젠 로열티에 영향",2],["3상","SK바이오팜 카리스바메이트","희귀 뇌전증(레녹스-가스토), 자료 수집 완료"]],
+             [["허가","Agios 미타피바트","겸상적혈구병, FDA 결정 02-01",1],["허가","Cullinan 지팔러티닙","EGFR 엑손20 폐암, FDA 결정 02-27",1]]],
+ ["2027-03", [["3상","신풍제약 오탑리마스타트","급성 뇌졸중, 국내 3상 자료 수집 완료(03-30)"]],
+             [["허가","Intellia lonvo-z","몸 안에서 유전자를 편집하는 약, FDA 결정 03-10",1],["3상","Olema 팔라제스트란트","유방암 먹는 항호르몬제(1분기)"],["3상","MoonLake 소넬로키맙","건선성 관절염(1분기)"],["3상","NewAmsterdam 오비세트라핍","먹는 콜레스테롤 약, 심혈관 사건 중간 분석(1분기)"]]],
+ ["2027-04", [], [["허가","Immunome 바레가세스타트","데스모이드 종양, FDA 결정 04-28",1]]],
+ ["2027-05", [["2상","한올바이오파마 IMVT-1402","그레이브스병, 자료 수집 완료(이뮤노반트 진행)"]],
+             [["허가","uniQure AMT-130","헌팅턴병 유전자치료, FDA 결정 05-01",1],["허가","Zenas 오벡셀리맙","IgG4 관련 질환, FDA 결정 05-27",1]]],
+ ["2027-06", [["3상","앱클론 HLX22","위암 1차 치료 글로벌 3상, 자료 수집 완료(06-01)"]],
+             [["3상","Immunocore 테벤타푸스프","피부 흑색종, 생존 기간 결과(2분기)"],["3상","4D Molecular 4D-150","습성 황반변성 유전자치료(2분기)"]]],
+ ["2027-07", [], [["3상","Viking VK2735","비만 주사제(추정 일정)"]]],
+ ["2027-08", [["3상","네이처셀 조인트스템","무릎 관절염 줄기세포, 미국 2b/3a상 자료 수집 완료(08-06)"]], []],
+ ["2027-09", [["2상","종근당 CKD-510","심방세동, 노바티스 진행(09-09)"],["2상","아이엠바이오로직스 NAV-240","화농성 한선염, 내비게이터 진행"]],
+             [["2상","Spyre 병용 요법","궤양성 대장염(3분기)"]]],
+ ["2027-12", [["3상","한올바이오파마 IMVT-1402","중증 근무력증, 자료 수집 완료"]], []]
+];
+(function(){
+  const host=$("#calRows");
+  host.appendChild(el("div",{class:"hd"}, `<span>시기</span><span>한국 상장사와 정책</span><span>미국 중소형 바이오텍</span>`));
+  const col=(arr)=>arr.map(([k,n,d,f])=>`<div class="evt"><span class="k${f===1?" ok":f===2?" pol":""}">${k}</span><div><b>${n}</b> <span>${d}</span></div></div>`).join("") || `<div class="evt"><span class="k"></span><div><span>고른 일정 없음</span></div></div>`;
+  CAL.forEach(([m,kr,us])=>{
+    const [y,mm]=m.split("-");
+    const row=el("div",{class:"mo"});
+    row.innerHTML=`<div class="m">${Number(mm)}월<small>${y}</small></div><div>${col(kr)}</div><div class="us">${col(us)}</div>`;
+    host.appendChild(row);
+  });
+})();
+
+/* ---------- 멈춘 약 ---------- */
+const STOPS = [
+ ["효과가 기대에 못 미쳤습니다", [
+   "<b>코오롱티슈진 TG-C</b> 무릎 관절염 세포유전자치료. 첫 미국 3상이 공동 평가지표를 채우지 못했습니다. 별도 3상은 진행 중입니다.",
+   "<b>에이프릴바이오 APB-A1</b> 갑상선 눈병. 1b상에서 기대한 효과에 못 미쳐 시험이 끝났습니다.",
+   "<b>Spyre SPY072</b> 류마티스 계열 2상에서 1차 지표 실패(2026-11)."]],
+ ["규제 당국이 더 요구했습니다", [
+   "<b>HLB 리보세라닙</b> 간암. FDA가 세 번 보완을 요구했습니다. 세 번째(2026-07) 사유는 제조 시설 문제였습니다.",
+   "<b>에이비엘바이오 ABL001</b> 담도암. 1차 지표는 채웠으나 FDA가 생존 기간을 보는 추가 시험을 권고했습니다(2026-09).",
+   "<b>오파칼림</b> 뇌전증. FDA 부분 임상 보류(2026-09)."]],
+ ["파트너가 물러났습니다", [
+   "<b>오름테라퓨틱 ORM-6151</b> BMS가 개발을 중단해 계약이 끝났습니다(2026-09).",
+   "<b>한미약품 벨바라페닙</b> 제넨텍이 계약 해지를 통보했습니다(2026-09-29).",
+   "<b>펩트론 스마트데포</b> 릴리의 기술 평가 기간이 끝났고 본계약은 맺지 못했습니다(2026-10-07).",
+   "<b>한올바이오파마 바토클리맙</b> 파트너가 2026년 상반기에 개발을 접었습니다. 후속 약 IMVT-1402로 넘어갔습니다."]],
+ ["경쟁약이 먼저 증명했습니다", [
+   "<b>Bicara</b> 두경부암. 경쟁약의 3상 성공 발표일에 주가가 −44.2%였습니다. 자기 약의 임상 실패가 아니었습니다.",
+   "<b>유방암 먹는 항호르몬제</b> 여러 약이 전체 환자에서는 효과를 입증하지 못해 특정 유전자 변이 환자에만 허가됐습니다. 뒤따르는 약의 시장이 그만큼 좁아졌습니다."]],
+ ["돈이 먼저 떨어질 수 있습니다", [
+   "적자 회사가 가진 현금으로 버틸 수 있는 기간이 1년에 못 미치면, 임상 결과가 나오기 전에 주식을 새로 찍어 돈을 구해야 합니다. 기존 주주의 몫이 줄어듭니다.",
+   "약효와 상관없이 자금 조달 조건이 개발 일정을 정하는 경우가 있습니다. 판정 일정과 남은 현금을 함께 봐야 하는 이유입니다."]]
+];
+(function(){
+  const host=$("#stopRows");
+  STOPS.forEach(([w,items])=>{ const r=el("div",{class:"stop"}); r.innerHTML=`<div class="why">${w}</div><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul>`; host.appendChild(r); });
+})();
+
+/* ---------- 용어 ---------- */
+const GLOSS = [
+ ["파이프라인","회사가 개발 중인 신약 후보의 목록."],
+ ["적응증","그 약으로 치료하려는 병. 같은 약이 여러 적응증을 가질 수 있습니다."],
+ ["표적","약이 달라붙어 작동을 바꾸려는 몸속 단백질. HER2, EGFR, FcRn이 표적 이름입니다."],
+ ["기전","약이 몸 안에서 효과를 내는 방식."],
+ ["전임상","사람에게 쓰기 전의 세포·동물 실험 단계."],
+ ["1상·2상·3상","사람 대상 시험의 세 단계. 안전성, 효과 탐색, 대규모 비교 순서입니다."],
+ ["1차 평가지표","시험의 성공과 실패를 가르기로 미리 정한 측정값."],
+ ["위약","겉모습만 같은 가짜 약. 진짜 약의 효과를 가려내는 비교 대상입니다."],
+ ["톱라인","임상시험이 끝난 뒤 가장 먼저 내놓는 핵심 결과."],
+ ["1차 완료일","1차 평가지표의 자료 수집이 끝나는 날. 결과 발표는 그 뒤입니다."],
+ ["허가 신청","시험 자료를 규제 당국에 내고 판매 허가를 요청하는 일. 미국은 FDA, 한국은 식약처가 심사합니다."],
+ ["FDA 결정일","미국 FDA가 허가 여부를 답하기로 한 기한(PDUFA 날짜)."],
+ ["보완요구","FDA가 지금 자료로는 허가할 수 없다고 보내는 서한(CRL)."],
+ ["기술이전","후보 물질의 개발·판매 권리를 다른 회사에 넘기고 대가를 받는 계약."],
+ ["선급금","기술이전 계약 때 먼저 받는 돈. 돌려주지 않습니다."],
+ ["마일스톤","개발 단계나 매출 목표를 달성할 때마다 받는 돈. 달성하지 못하면 받지 못합니다."],
+ ["로열티","약이 팔릴 때 매출의 일정 비율로 받는 돈."],
+ ["권리 반환","권리를 사 간 회사가 개발을 접고 권리를 돌려주는 일."],
+ ["런웨이","지금 가진 현금으로 버틸 수 있는 기간."],
+ ["희석","회사가 주식을 새로 찍어 기존 주주의 몫이 줄어드는 일."],
+ ["바이오시밀러","특허가 끝난 바이오의약품을 본떠 만든 약."],
+ ["위탁생산","다른 회사의 약을 대신 만들어 주는 사업(CDMO)."],
+ ["특허 공백","잘 팔리던 약의 특허가 끝나 복제약이 나오면서 매출이 줄어드는 일."],
+ ["피하주사","피부 바로 밑에 놓는 주사. 정맥주사보다 빨리 끝나고 집에서도 맞을 수 있습니다."],
+ ["GLP-1","식욕과 혈당을 조절하는 장 호르몬. 비만 치료 주사가 이 호르몬을 흉내 냅니다."],
+ ["지방간염(MASH)","간에 지방이 쌓여 염증과 굳음이 생기는 병."],
+ ["FcRn","항체를 재활용해 몸에 오래 남게 하는 단백질. 이것을 막으면 병을 일으키는 항체가 줄어듭니다."],
+ ["CAR-T","환자의 면역세포를 꺼내 암을 찾도록 유전자를 고친 뒤 다시 넣는 치료."],
+ ["siRNA","특정 전령 RNA를 잘라 그 단백질이 덜 만들어지게 하는 짧은 RNA 약."],
+ ["유전자가위","유전자의 정해진 자리를 잘라 고치는 기술(CRISPR)."]
+];
+$("#gloss-list").innerHTML = GLOSS.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
+</script>
+</body>
+</html>
