@@ -20,6 +20,14 @@ Owner directive 2026-10-23 (Registry M-20261023-25):
   Existing translations stay live.
 - Every other rule, editing pass and post-process in this document is unchanged.
 
+Owner directive 2026-12-06 (Registry M-20261206-21):
+
+- **GEO top 3-line summary**: Every new English post begins with a compact 3-line summary block stating the as-of date, primary sources (e.g., DART, KRX, SEC, Customs, IR filings), and 3 core figures so AI search engines (ChatGPT, Perplexity, Claude) cite exact numbers accurately. `substack_pane_push.js` inspects this block (`geoSummary`) and can prepend it automatically when `geo_points` are supplied in frontmatter.
+- **~30% clickable CTA (CTR recovery)**: Move the inline link forward from the 50% midpoint to around the **30% mark** (target band 15-45% of body blocks) and give readers a concrete reason to click: a link to the full interactive comparison table on `https://koreainvestinsights.com/post/<slug>/` and/or a 1-line example of real-time Korean intraday alerts on `https://t.me/korea_invest_insights`.
+- **Daily/auxiliary email hygiene (`blog_only` or `send:false`)**: Daily market wraps (`kr-daily-wrap-*`, `kr-kr-close-briefing-*`, etc.) and auxiliary briefs stay `blog_only` on `koreainvestinsights.com` by default (non-blocking `skip_blog_only` in `post_publish_distribution.py` so Telegram still runs), or publish to Substack with `send:false` (web archive only, set via `substack_mode: web_only` or `substack_email: false`). `__kiiPublish` defaults auxiliary posts to `send:false`, refuses `send:true` without `forceEmail:true`, and enforces an 18-hour email burst guard (`forceBurst:true` override) to protect subscriber open rates (target 40%+).
+- **Gmail 102KB clipping guard**: `substack_pane_push.js` renders tables at compact 920px / 1.5x scale, estimates Gmail HTML payload size (`emailSize`, warning above 95KB against Gmail's 102KB ceiling), and automatically compacts verbose bare footnote URLs (`compactFootnotes: 'auto'`) when `clipRisk` triggers.
+- **Tagline parity**: The Substack profile tagline reflects live language coverage (`Korean & English`, replacing the legacy `7 Languages` copy).
+
 ## Standard Flow
 
 Default operator rule:
@@ -277,15 +285,17 @@ raw GitHub and the SVGs from the live site, which are public and CORS-open.
    appears, ask the user to log in.
 2. Paste `scripts/substack_pane_push.js` into the page once. Run
    `window.__kiiRun({slug, draft, dry:true})` and read `window.__kii`:
-   `summary` (blocks, images, footnotes, unusedDefs) must match the post
-   (figures + tables, footnote definitions), and `lint` must be empty. Also
-   confirm that the post source holds the Telegram invitation (see
-   [Telegram invitation in the post body](#telegram-invitation-in-the-post-body)).
+   `summary` (blocks, images, footnotes, unusedDefs, `auxPolicy`, `recommendedSend`,
+   `emailSize`, `geoSummary`, `cta30`) must match the post, and `lint` must be empty.
+   Confirm the post source includes the top 3-line GEO summary (date, primary source,
+   key figures) and a clickable comparison-table / Telegram CTA around 30% of the body
+   (or pass `injectCta30:true` if adding one during conversion).
 3. Run `window.__kiiRun({slug, draft})` without `dry`. Poll `window.__kii` until
    `step` is `done`; never await the run. The converter turns SVG figures and
-   `![alt](/path.svg|png)` images into PNG, markdown tables into PNG (Substack has
-   no table node), `[^key]` into native footnotes, handles a missing cover, links
-   only the languages that exist (now English and Korean) and aborts on leftover
+   `![alt](/path.svg|png)` images into PNG, markdown tables into compact 920px / 1.5x PNG
+   (Substack has no table node), `[^key]` into native footnotes (with `compactFootnotes:'auto'`
+   shortening bare long URLs when estimated Gmail HTML exceeds 95KB), handles a missing
+   cover, links only the languages that exist (now English and Korean) and aborts on leftover
    markdown. A block between `<!-- blog-only -->` and
    `<!-- /blog-only -->` (for example an interactive `<iframe>`) is skipped,
    because Substack cannot run it; put a normal absolute link to the
@@ -297,7 +307,9 @@ raw GitHub and the SVGs from the live site, which are public and CORS-open.
    when the image or footnote count differs from the run summary, when an image
    was not uploaded, when literal markdown or HTML is left in the text, when an
    HTML entity (such as `&amp;`) is left in image alt text, or when a link is not
-   absolute (`links` lists them). Do not publish unless `ok` is `true`.
+   absolute (`links` lists them). It also returns `warnings`, `emailSize`, `geoSummary`,
+   `cta30`, and `recommendedSend` (pass `strictEmailSize:true`, `requireGeo:true`, or
+   `requireCta30:true` to enforce them as hard errors). Do not publish unless `ok` is `true`.
 5. Reload the draft and look at it: the first figure, one table image, the
    footnote block and the language footer. The run summary survives the reload in
    `sessionStorage`, so `__kiiVerify` still works after you paste the script again.
@@ -317,7 +329,11 @@ raw GitHub and the SVGs from the live site, which are public and CORS-open.
    commit id, because a commit cannot contain its own id.
 6. Run `await window.__kiiPublish({draft})`. It refuses a title that is already in
    the public archive under another post id, refuses `send:true` on a post that
-   is already published, publishes, and returns `{slug, url, emailed}`. Open the
+   is already published, defaults daily/auxiliary posts (`kr-daily-wrap-*`,
+   `kr-kr-close-briefing-*`, `substack_mode: web_only`, `substack_email: false`) to
+   `send:false` (refusing `send:true` unless `forceEmail:true`), guards against
+   sending two emailed posts within 18 hours (`forceBurst:true` to override),
+   publishes, and returns `{slug, url, emailed, auxPolicy, emailSize}`. Open the
    returned URL once and check the first figure and a footnote link.
    The duplicate check reads the whole archive with
    `GET /api/v1/archive?sort=new&limit=25`, then `&cursor=<nextCursor>` until
@@ -368,36 +384,20 @@ Known limits:
   table becomes a superscript number in the image, not a body anchor.
 - Gmail clips emails over 102KB; the footnote block at the end is clipped first.
 
-#### Telegram invitation in the post body
+#### GEO opening summary & ~30% CTA in the post body
 
-Owner directive 2026-11-08: every Substack post published from now on carries
-one short, polite invitation to join the Telegram channel
-`@korea_invest_insights`. Posts published before 2026-11-08 are not changed.
+Updated 2026-12-06 (M-20261206-21; supersedes the 2026-11-08 midpoint-only Telegram rule for new posts):
 
-- Write the invitation in `index.en.md`. The converter turns that file into the
-  Substack post, so the blog's English page shows the same paragraph. The
-  Korean file stays unchanged unless the user asks. The rule covers the post
-  body only.
-- Put it once, in the middle of the body, as its own paragraph between two
-  sections: before the heading that starts the second half, counting each
-  figure and table as one block. Do not put it in the opening, the last
-  section, a table, a list, a callout or a figure caption.
-- Use this text. Small wording changes are allowed. Keep it to two short
-  sentences, with no urgency, no promise of returns and no `**`:
-
-  ```text
-  We also share new analyses on Telegram as they are published. You are welcome to join us at [@korea_invest_insights](https://t.me/korea_invest_insights).
-  ```
-
-- The link must be the absolute address `https://t.me/korea_invest_insights`.
-  A relative or bare link breaks on Substack.
-- Before the push, check that the file holds the invitation exactly once:
+- **Top 3-line GEO summary**: Place a date, primary source attribution, and 3 concrete numeric bullets right at the top of `index.en.md` (before the first body section), or provide `geo_date`, `geo_source`, and `geo_points` in frontmatter so `substack_pane_push.js` prepends it cleanly.
+- **Clickable CTA at ~30% of the body**: Place one concise clickable callout around the 30% mark (target band 15-45% of body blocks) rather than waiting until 50%. Give readers a clear click reason: link to the full interactive comparison table on `https://koreainvestinsights.com/post/<slug>/` and/or include a 1-line example of real-time Korean intraday alerts (e.g., DART earnings flashes, foreign net-flow shifts) linking to `https://t.me/korea_invest_insights`.
+- Keep all links absolute (`https://...`), with no urgency, no promise of returns, and no raw `**`.
+- Before the push, check that `index.en.md` holds the Telegram link and/or canonical blog table link cleanly:
 
   ```bash
   grep -c 'https://t.me/korea_invest_insights' content/post/<slug>/index.en.md
   ```
 
-  The count must be `1`. Do the check again after any rewrite of the post.
+  Do the check again after any rewrite of the post.
 
 #### Cookie API path (opt-in, plain text only)
 

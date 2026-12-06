@@ -125,5 +125,73 @@ class RecorderTest(DistributionTestCase):
         self.assertEqual(self.record("--check"), 0)
 
 
+class SubstackPolicyTest(DistributionTestCase):
+    def _create_post(self, slug: str, ko_md: str, en_md: str) -> None:
+        post_dir = self.repo / "content" / "post" / slug
+        post_dir.mkdir(parents=True, exist_ok=True)
+        (post_dir / "index.ko.md").write_text(ko_md, encoding="utf-8")
+        (post_dir / "index.en.md").write_text(en_md, encoding="utf-8")
+
+    def _run_slug(self, slug: str, *extra: str) -> tuple[int, list[dict], str]:
+        out = io.StringIO()
+        argv = [
+            "--repo-root", str(self.repo),
+            "--slug", slug,
+            "--no-require-live",
+            "--channels", "substack,telegram",
+            *extra,
+        ]
+        with redirect_stdout(out):
+            code = ppd.main(argv)
+        raw = out.getvalue()
+        final = json.loads(raw.strip().splitlines()[-1])
+        return code, final["channels"], raw
+
+    def test_daily_wrap_slug_skips_substack_as_blog_only_without_blocking_telegram(self) -> None:
+        slug = "kr-daily-wrap-2026-12-06"
+        self._create_post(slug, POST, POST)
+        code, channels, raw = self._run_slug(slug)
+        self.assertEqual(code, 0)
+        self.assertEqual([c["exitCode"] for c in channels], [0, 0])
+        self.assertIn("skipped_blog_only", raw)
+        self.assertEqual(self.calls, [slug])
+        log = json.loads(ppd.channel_log_path("substack").read_text(encoding="utf-8"))
+        entry = log["posts"][f"https://koreainvestinsights.com/ko/post/{slug}/"]
+        self.assertEqual(entry["mode"], "skip_blog_only")
+
+    def test_frontmatter_blog_only_in_english_skips_substack_cleanly(self) -> None:
+        slug = "aux-note-2026-12-06"
+        en_blog_only = (
+            "---\n"
+            "title: \"Auxiliary Brief\"\n"
+            "description: \"Short note.\"\n"
+            "date: 2026-12-06T09:00:00+09:00\n"
+            "substack_mode: blog_only\n"
+            "---\nBody.\n"
+        )
+        self._create_post(slug, POST, en_blog_only)
+        code, channels, raw = self._run_slug(slug)
+        self.assertEqual(code, 0)
+        self.assertEqual([c["exitCode"] for c in channels], [0, 0])
+        self.assertIn("skipped_blog_only", raw)
+        self.assertEqual(self.calls, [slug])
+
+    def test_frontmatter_web_only_recommends_send_false_in_dry_run(self) -> None:
+        slug = "web-archive-only-2026-12-06"
+        en_web_only = (
+            "---\n"
+            "title: \"Weekly Data Table\"\n"
+            "description: \"Web archive only.\"\n"
+            "date: 2026-12-06T09:00:00+09:00\n"
+            "substack_mode: web_only\n"
+            "---\nBody.\n"
+        )
+        self._create_post(slug, POST, en_web_only)
+        code, channels, raw = self._run_slug(slug, "--dry-run")
+        self.assertEqual(code, 0)
+        self.assertIn('"recommendedSend": false', raw)
+        self.assertIn("send:false", raw)
+
+
 if __name__ == "__main__":
     unittest.main()

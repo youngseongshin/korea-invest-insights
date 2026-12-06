@@ -13,12 +13,15 @@
 // Use (javascript_tool):
 //   1. open https://<pub>.substack.com/publish/post/<draftId> in the pane (logged in)
 //   2. paste this file once: it defines window.__kiiRun(overrides)
-//   3. window.__kiiRun({slug:'<slug>', draft:<id>, dry:true})   structure check, no writes
+//   3. window.__kiiRun({slug:'<slug>', draft:<id>, dry:true})   structure/GEO/CTA/Gmail-102KB check, no writes
 //   4. window.__kiiRun({slug:'<slug>', draft:<id>})             render, upload, replace the draft body
+//      (options: injectCta30:true adds a ~30% blog/Telegram CTA if absent; compactFootnotes:'auto'|true|false)
 //   5. poll window.__kii -> {step, done, total, error, result, summary, hash}; never await run
 //   6. await window.__kiiVerify({draft:<id>})        reread the saved draft: figure, table and
-//      footnote counts must match __kii.summary, no literal markdown, no unuploaded image
+//      footnote counts must match __kii.summary, no literal markdown, no unuploaded image,
+//      plus warnings for Gmail 102KB clip risk, top GEO 3-line summary, and ~30% CTA placement
 //   7. await window.__kiiPublish({draft:<id>})       refuses a title that is already published,
+//      defaults daily/auxiliary posts to send:false (web archive only), guards <18h email bursts,
 //      publishes ({send:true} emails subscribers; pass send:false for web only), returns the URL
 //      (await window.__kiiDuplicates({title, id}) runs only the duplicate check: {scanned, dup})
 //   8. on a https://substack.com page, paste this file again and
@@ -34,8 +37,136 @@ window.__kiiAltRe = /&#?\w+;/;
 window.__kiiLinkOk = href => /^(https?:\/\/|mailto:)/i.test(href || '');
 window.__kiiBadLinks = n => (n.marks || []).filter(m => m.type === 'link' && !window.__kiiLinkOk((m.attrs || {}).href))
   .map(m => 'relative link: ' + (m.attrs || {}).href);
+
+// Daily market wraps and auxiliary briefs stay blog-only or web-only (send:false) to protect open rates (M-20261206-21).
+window.__kiiAuxSlugRe = /^kr-(daily-wrap|kr-close-briefing|market-close|intelligence-brief)-/i;
+window.__kiiAuxTitleRe = /^(daily\s+(korea\s+|kr\s+)?(market\s+)?wrap|kr\s+close\s+briefing|korea\s+market\s+close|daily\s+intelligence)/i;
+window.__kiiIsAuxiliaryPost = ({slug = '', title = '', meta = {}} = {}) => {
+  const mode = String((meta && meta.substack_mode) || '').trim().toLowerCase();
+  const emailFlag = String((meta && meta.substack_email) ?? '').trim().toLowerCase();
+  if (mode === 'blog_only') return {auxiliary: true, mode: 'blog_only', reason: 'frontmatter substack_mode=blog_only'};
+  if (mode === 'web_only') return {auxiliary: true, mode: 'web_only', reason: 'frontmatter substack_mode=web_only'};
+  if (['false', 'no', '0'].includes(emailFlag)) return {auxiliary: true, mode: 'web_only', reason: 'frontmatter substack_email=false'};
+  if (window.__kiiAuxSlugRe.test(slug || '')) return {auxiliary: true, mode: 'web_only', reason: 'daily/auxiliary slug'};
+  if (window.__kiiAuxTitleRe.test((title || '').trim())) return {auxiliary: true, mode: 'web_only', reason: 'daily/auxiliary title'};
+  return {auxiliary: false, mode: 'email', reason: 'flagship'};
+};
+
+// Estimate Gmail HTML payload size to catch clipping near the 102KB (102,400B) ceiling before sending.
+window.__kiiEstimateEmailBytes = doc => {
+  const enc = new TextEncoder();
+  const blen = s => enc.encode(s || '').length;
+  const WRAPPER_BYTES = 18000;
+  const WARN_BYTES = 95000;
+  const LIMIT_BYTES = 102400;
+  let bodyBytes = 0;
+  let footnoteBytes = 0;
+  const walkBytes = n => {
+    if (!n || typeof n !== 'object') return 0;
+    if (n.type === 'text') {
+      let b = blen(n.text || '');
+      for (const mk of n.marks || []) {
+        if (mk.type === 'link') b += 72 + blen((mk.attrs || {}).href || '');
+        else b += 14;
+      }
+      return b;
+    }
+    if (n.type === 'captionedImage') {
+      const im = ((n.content || [])[0] || {}).attrs || {};
+      return 420 + blen(im.src || '') + blen(im.alt || '');
+    }
+    if (n.type === 'footnoteAnchor') return 88;
+    const overhead = n.type === 'paragraph' ? 32 : n.type === 'heading' ? 40 : n.type === 'list_item' ? 36
+      : n.type === 'blockquote' ? 64 : n.type === 'footnote' ? 140 : 24;
+    let sum = overhead;
+    for (const ch of n.content || []) sum += walkBytes(ch);
+    return sum;
+  };
+  for (const node of (doc && doc.content) || []) {
+    const b = walkBytes(node);
+    if (node && node.type === 'footnote') footnoteBytes += b;
+    else bodyBytes += b;
+  }
+  const estimatedBytes = WRAPPER_BYTES + bodyBytes + footnoteBytes;
+  return {
+    estimatedBytes, bodyBytes, footnoteBytes, wrapperBytes: WRAPPER_BYTES,
+    warnBytes: WARN_BYTES, limitBytes: LIMIT_BYTES, clipRisk: estimatedBytes > WARN_BYTES,
+  };
+};
+
+// Inspect top GEO summary (date + primary source + key figures) and ~30% clickable CTA placement.
+window.__kiiInspectGeoAndCta = (doc, slug = '') => {
+  const all = (doc && doc.content) || [];
+  const body = [];
+  for (const n of all) {
+    if (!n) continue;
+    if (n.type === 'footnote') break;
+    body.push(n);
+  }
+  // Drop trailing language footer + hr if present
+  if (body.length >= 2 && body[body.length - 2].type === 'horizontal_rule') {
+    const tailTxt = JSON.stringify(body[body.length - 1]);
+    if (tailTxt.includes('This analysis is also available in')) body.splice(body.length - 2, 2);
+  }
+  const nodeText = n => {
+    if (!n) return '';
+    if (n.type === 'text') return n.text || '';
+    return (n.content || []).map(nodeText).join(' ');
+  };
+  const nodeLinks = n => {
+    const out = [];
+    const walk = x => {
+      if (!x) return;
+      if (x.type === 'text') {
+        for (const mk of x.marks || []) if (mk.type === 'link' && mk.attrs && mk.attrs.href) out.push(mk.attrs.href);
+      }
+      (x.content || []).forEach(walk);
+    };
+    walk(n);
+    return out;
+  };
+
+  // GEO check across opening blocks (first 6 non-image blocks)
+  const opening = body.filter(n => n.type !== 'captionedImage').slice(0, 6);
+  const openText = opening.map(nodeText).join('\n');
+  const hasDate = /\b202\d-\d{2}-\d{2}\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s*202\d\b/i.test(openText);
+  const hasSource = /\b(?:source|sources|primary\s+source|data|filing|filings|dart|sec|edgar|customs|krx|ir\b|bok|motie|mfds|kipris)\b/i.test(openText);
+  let bulletCount = 0;
+  for (const n of opening) {
+    if (n.type === 'bullet_list') bulletCount += (n.content || []).length;
+    else if (n.type === 'blockquote' && /\d/.test(nodeText(n))) bulletCount += 1;
+  }
+  const geoPresent = hasDate && hasSource && bulletCount >= 2;
+
+  // CTA placement check (~30% target band: 15%..45% of body blocks)
+  const ctaMatches = [];
+  const totalBody = Math.max(1, body.length);
+  body.forEach((n, idx) => {
+    const links = nodeLinks(n).filter(h =>
+      /t\.me\/korea_invest_insights/i.test(h) ||
+      (slug ? h.includes(`/post/${slug}`) : /koreainvestinsights\.com\/post\//i.test(h))
+    );
+    if (links.length) {
+      const pct = Math.round(((idx + 1) / totalBody) * 100);
+      ctaMatches.push({index: idx, positionPct: pct, links});
+    }
+  });
+  const bestCta = ctaMatches.find(c => c.positionPct >= 15 && c.positionPct <= 45) || ctaMatches[0] || null;
+  return {
+    geoSummary: {present: geoPresent, hasDate, hasSource, bulletCount},
+    cta30: {
+      found: !!bestCta,
+      positionPct: bestCta ? bestCta.positionPct : null,
+      inTargetBand: !!(bestCta && bestCta.positionPct >= 15 && bestCta.positionPct <= 45),
+      links: bestCta ? bestCta.links : [],
+      bodyBlocks: body.length,
+    },
+  };
+};
+
 window.__kiiRun = (over = {}) => {
-  const CFG = {slug: '', draft: 0, lang: 'en', dry: false,
+  const CFG = {slug: '', draft: 0, lang: 'en', dry: false, injectCta30: false, compactFootnotes: 'auto',
+    ctaText: '', geoPoints: null,
     raw: 'https://raw.githubusercontent.com/youngseongshin/korea-invest-insights/main',
     site: 'https://koreainvestinsights.com', ...over};
   const LANGS = [['English', '', 'en'], ['Korean', '/ko', 'ko'], ['Japanese', '/ja', 'ja'], ['Chinese', '/zh', 'zh'],
@@ -100,13 +231,13 @@ window.__kiiRun = (over = {}) => {
     }).join('');
   }
 
-  const TABLE_CSS = '#t{width:1080px;padding:20px 24px 22px;box-sizing:content-box;color:#1f2328;background:#fff;' +
-    'font:15px/1.5 Helvetica,Arial,sans-serif}table{border-collapse:collapse;width:100%}' +
-    'th{background:#eef2f1;text-align:left;font-weight:700;padding:10px 12px;border-bottom:2px solid #0f6b57}' +
-    'td{padding:9px 12px;border-bottom:1px solid #dfe5e3;vertical-align:top}' +
+  const TABLE_CSS = '#t{width:920px;padding:14px 18px 16px;box-sizing:content-box;color:#1f2328;background:#fff;' +
+    'font:14px/1.45 Helvetica,Arial,sans-serif}table{border-collapse:collapse;width:100%}' +
+    'th{background:#eef2f1;text-align:left;font-weight:700;padding:8px 10px;border-bottom:2px solid #0f6b57}' +
+    'td{padding:7px 10px;border-bottom:1px solid #dfe5e3;vertical-align:top}' +
     'tr:nth-child(even) td{background:#f8faf9}.r{text-align:right}.c{text-align:center}' +
     'sup.fn{font-size:.72em;color:#0f6b57;font-weight:700;margin-left:1px}' +
-    '.lk{color:#0b5cad;text-decoration:underline}code{font:13px Menlo,monospace;background:#eef2f1;padding:1px 4px;border-radius:3px}';
+    '.lk{color:#0b5cad;text-decoration:underline}code{font:12.5px Menlo,monospace;background:#eef2f1;padding:1px 4px;border-radius:3px}';
 
   function parseTable(lines) {
     const cells = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
@@ -153,11 +284,12 @@ window.__kiiRun = (over = {}) => {
     document.body.appendChild(host);
     const h = Math.ceil(root.getElementById('t').getBoundingClientRect().height);
     host.remove();
-    const w = 1128;
+    const w = 956;
+    const scale = 1.5;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">` +
       `<div xmlns="http://www.w3.org/1999/xhtml"><style>${TABLE_CSS}</style>${inner}</div></foreignObject></svg>`;
     const im = await loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
-    return {blob: await toPng(im, w * 2, h * 2), w: w * 2, h: h * 2};
+    return {blob: await toPng(im, Math.round(w * scale), Math.round(h * scale)), w: Math.round(w * scale), h: Math.round(h * scale)};
   }
 
   const imageNode = (src, alt, w, h, bytes) => ({type: 'captionedImage', attrs: {}, content: [{type: 'image2', attrs: {
@@ -182,9 +314,26 @@ window.__kiiRun = (over = {}) => {
     const md = await (await fetch(`${postUrl}/index.${CFG.lang}.md`)).text();
     const fm = md.split('---');
     const meta = {};
+    let listKey = null;
     for (const line of fm[1].trim().split('\n')) {
+      const li = line.match(/^\s+-\s+(.+)$/);
+      if (li && listKey) {
+        if (!Array.isArray(meta[listKey])) meta[listKey] = [];
+        meta[listKey].push(li[1].trim().replace(/^["']|["']$/g, ''));
+        continue;
+      }
       const k = line.indexOf(':');
-      if (k > 0) meta[line.slice(0, k).trim()] = line.slice(k + 1).trim().replace(/^["']|["']$/g, '');
+      if (k > 0) {
+        const key = line.slice(0, k).trim();
+        const val = line.slice(k + 1).trim();
+        if (!val) {
+          meta[key] = [];
+          listKey = key;
+        } else {
+          meta[key] = val.replace(/^["']|["']$/g, '');
+          listKey = null;
+        }
+      }
     }
     const body = fm.slice(2).join('---').replace(/^\n+|\n+$/g, '');
     const defs = {}, lines = [];
@@ -260,23 +409,101 @@ window.__kiiRun = (over = {}) => {
     }
     flush();
 
+    const postSlug = meta.slug || CFG.slug;
+    const preCheck = window.__kiiInspectGeoAndCta({type: 'doc', content}, postSlug);
+
+    // Prepend a 3-line GEO summary when supplied via frontmatter (geo_points) or CFG.geoPoints and not yet present.
+    const geoPoints = Array.isArray(CFG.geoPoints) && CFG.geoPoints.length
+      ? CFG.geoPoints
+      : (Array.isArray(meta.geo_points) && meta.geo_points.length ? meta.geo_points : []);
+    if (!preCheck.geoSummary.present && geoPoints.length) {
+      const geoDate = meta.geo_date || String(meta.date || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+      const geoSource = meta.geo_source || 'DART / KRX / company filings';
+      const geoHeader = {type: 'paragraph', content: parseInline(`**Key Takeaways (${geoDate})** · Primary sources: ${geoSource}`, new Numbering({}))};
+      const geoList = {type: 'bullet_list', content: geoPoints.slice(0, 3).map(pt =>
+        ({type: 'list_item', content: [{type: 'paragraph', content: parseInline(String(pt), new Numbering({}))}]}))};
+      content.unshift(geoHeader, geoList);
+    }
+
+    // Optional ~30% clickable CTA injection when missing from the 15%-45% body band.
+    const midCheck = window.__kiiInspectGeoAndCta({type: 'doc', content}, postSlug);
+    if (CFG.injectCta30 && !midCheck.cta30.inTargetBand && content.length >= 4) {
+      const targetIdx = Math.max(2, Math.min(content.length - 1, Math.round(content.length * 0.30)));
+      let insertIdx = targetIdx;
+      const lo = Math.max(2, Math.floor(content.length * 0.20));
+      const hi = Math.min(content.length - 1, Math.ceil(content.length * 0.42));
+      for (let k = lo; k <= hi; k++) {
+        if (content[k].type === 'heading') { insertIdx = k; break; }
+      }
+      const ctaMd = CFG.ctaText || (
+        `Full comparison tables and bilingual archive: [Read the web edition on Korea Invest Insights](${CFG.site}/post/${postSlug}/). ` +
+        `For real-time Korean intraday filing and flow alerts (e.g., DART earnings flashes and foreign net-flow shifts), join [@korea_invest_insights on Telegram](https://t.me/korea_invest_insights).`
+      );
+      content.splice(insertIdx, 0, {type: 'blockquote', content: [{type: 'paragraph', content: parseInline(ctaMd, new Numbering({}))}]});
+    }
+
     const em = {type: 'em'};
     const foot = [{type: 'text', text: 'This analysis is also available in ', marks: [em]}];
     have.forEach(([name, prefix], k) => {
-      if (k) foot.push({type: 'text', text: k === have.length - 1 ? ', and ' : ', ', marks: [em]});
+      if (k) foot.push({type: 'text', text: k === have.length - 1 ? (have.length === 2 ? ' and ' : ', and ') : ', ', marks: [em]});
       foot.push({type: 'text', text: name, marks: [em, {type: 'link', attrs: {
-        href: `${CFG.site}${prefix}/post/${meta.slug}/`, target: '_blank', rel: 'noopener noreferrer nofollow', class: null}}]});
+        href: `${CFG.site}${prefix}/post/${postSlug}/`, target: '_blank', rel: 'noopener noreferrer nofollow', class: null}}]});
     });
     foot.push({type: 'text', text: '.', marks: [em]});
     content.push({type: 'horizontal_rule'}, {type: 'paragraph', content: foot});
-    nums.order.forEach((key, n) => content.push({type: 'footnote', attrs: {number: n + 1},
-      content: [{type: 'paragraph', content: parseInline(defs[key], new Numbering({}))}]}));
+
+    const compactFnDef = raw => {
+      // Shorten verbose footnote text and long link labels to keep Gmail HTML below 102KB.
+      let out = raw.replace(/\s+/g, ' ').trim();
+      // Shorten verbose markdown link labels (>48 chars) to concise labels.
+      out = out.replace(/\[([^\]]{49,})\]\((https?:\/\/[^)\s]+)\)/g, (_, label, url) => {
+        const shortLabel = label.slice(0, 44).replace(/\s+\S*$/, '') + '…';
+        return `[${shortLabel}](${url})`;
+      });
+      // Trim overly long prose around or without links while keeping the first markdown link intact.
+      if (out.length > 180) {
+        const linkMatch = out.match(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/);
+        if (linkMatch) {
+          const prefix = out.slice(0, linkMatch.index).trim();
+          const shortPrefix = prefix.length > 90 ? prefix.slice(0, 87).replace(/\s+\S*$/, '') + '… ' : (prefix ? prefix + ' ' : '');
+          out = `${shortPrefix}${linkMatch[0]}`.trim();
+        } else {
+          out = out.slice(0, 177).replace(/\s+\S*$/, '') + '…';
+        }
+      }
+      return out;
+    };
+    const buildFootnotes = compact => nums.order.map((key, n) => {
+      const rawNode = {type: 'footnote', attrs: {number: n + 1},
+        content: [{type: 'paragraph', content: parseInline(defs[key], new Numbering({}))}]};
+      if (!compact) return rawNode;
+      const cmpNode = {type: 'footnote', attrs: {number: n + 1},
+        content: [{type: 'paragraph', content: parseInline(compactFnDef(defs[key]), new Numbering({}))}]};
+      const rawSize = window.__kiiEstimateEmailBytes({type: 'doc', content: [rawNode]}).footnoteBytes;
+      const cmpSize = window.__kiiEstimateEmailBytes({type: 'doc', content: [cmpNode]}).footnoteBytes;
+      return cmpSize < rawSize ? cmpNode : rawNode;
+    });
+    const bodyOnlyLen = content.length;
+    let compactedFootnotes = CFG.compactFootnotes === true;
+    content.push(...buildFootnotes(compactedFootnotes));
+    let emailSize = window.__kiiEstimateEmailBytes({type: 'doc', content});
+    if (CFG.compactFootnotes === 'auto' && emailSize.clipRisk && nums.order.length) {
+      content.splice(bodyOnlyLen);
+      compactedFootnotes = true;
+      content.push(...buildFootnotes(true));
+      emailSize = window.__kiiEstimateEmailBytes({type: 'doc', content});
+    }
+    emailSize.compactedFootnotes = compactedFootnotes;
 
     const doc = {type: 'doc', content};
     const stripped = JSON.stringify(content.filter(n => n.type !== 'captionedImage'));
     st.hash = await sha(stripped);
-    st.summary = {blocks: content.length, images: images.length, footnotes: nums.order.length,
-      unusedDefs: Object.keys(defs).filter(k => !nums.order.includes(k)).length};
+    const auxPolicy = window.__kiiIsAuxiliaryPost({slug: postSlug, title: meta.title || '', meta});
+    const finalChecks = window.__kiiInspectGeoAndCta(doc, postSlug);
+    st.summary = {slug: postSlug, blocks: content.length, images: images.length, footnotes: nums.order.length,
+      unusedDefs: Object.keys(defs).filter(k => !nums.order.includes(k)).length,
+      auxPolicy, recommendedSend: !auxPolicy.auxiliary, emailSize,
+      geoSummary: finalChecks.geoSummary, cta30: finalChecks.cta30};
     const bad = [];
     const lintWalk = n => {
       if (n.type === 'text') for (const re of window.__kiiLintRes) if (re.test(n.text)) bad.push(re.source + ': ' + n.text.slice(0, 80));
@@ -323,7 +550,7 @@ window.__kiiGetDraft = async draft => {
 
 // Reread the saved draft. expect defaults to the summary the last live __kiiRun for this
 // draft kept in sessionStorage, so the check also works after reloading the tab.
-window.__kiiVerify = async ({draft, expect} = {}) => {
+window.__kiiVerify = async ({draft, expect, strictEmailSize = false, requireGeo = false, requireCta30 = false} = {}) => {
   const d = await window.__kiiGetDraft(draft);
   const doc = JSON.parse(d.draft_body || '{"type":"doc","content":[]}');
   const got = {blocks: (doc.content || []).length, images: 0, footnotes: 0, notUploaded: 0};
@@ -340,7 +567,12 @@ window.__kiiVerify = async ({draft, expect} = {}) => {
   (doc.content || []).forEach(walk);
   let want = expect || null;
   if (!want) try { want = JSON.parse(sessionStorage.getItem('kii-summary-' + draft) || 'null'); } catch (e) { want = null; }
+  const postSlug = (want && want.slug) || d.slug || '';
+  const emailSize = window.__kiiEstimateEmailBytes(doc);
+  const {geoSummary, cta30} = window.__kiiInspectGeoAndCta(doc, postSlug);
+  const auxPolicy = (want && want.auxPolicy) || window.__kiiIsAuxiliaryPost({slug: postSlug, title: d.draft_title || ''});
   const problems = [];
+  const warnings = [];
   if (!d.draft_title) problems.push('no title');
   if (got.notUploaded) problems.push(got.notUploaded + ' image(s) not uploaded');
   if (lint.length) problems.push('literal markdown/HTML: ' + lint[0]);
@@ -350,7 +582,27 @@ window.__kiiVerify = async ({draft, expect} = {}) => {
   } else {
     problems.push('no expected summary: run __kiiRun for this draft in this tab first, or pass expect');
   }
-  return {ok: !problems.length, problems, got, expected: want, title: d.draft_title,
+  if (emailSize.clipRisk) {
+    const msg = `Gmail 102KB clip risk (~${Math.round(emailSize.estimatedBytes / 1024)}KB > 95KB)`;
+    warnings.push(msg);
+    if (strictEmailSize) problems.push(msg);
+  }
+  if (!geoSummary.present) {
+    const msg = 'top GEO 3-line summary (date + primary source + key figures) missing or incomplete';
+    warnings.push(msg);
+    if (requireGeo) problems.push(msg);
+  }
+  if (!cta30.found) {
+    const msg = 'no clickable blog/Telegram CTA link found in body';
+    warnings.push(msg);
+    if (requireCta30) problems.push(msg);
+  } else if (!cta30.inTargetBand) {
+    const msg = `CTA link at ${cta30.positionPct}% (target band 15-45% around 30%)`;
+    warnings.push(msg);
+    if (requireCta30) problems.push(msg);
+  }
+  return {ok: !problems.length, problems, warnings, got, expected: want, emailSize, geoSummary, cta30,
+    auxPolicy, recommendedSend: !auxPolicy.auxiliary, title: d.draft_title,
     published: !!d.is_published, slug: d.slug || null, lint: lint.slice(0, 10), links: links.slice(0, 10)};
 };
 
@@ -396,23 +648,59 @@ window.__kiiDuplicates = async ({title, id = null} = {}) => {
     .map(p => ({id: p.id, slug: p.slug, date: p.post_date}))};
 };
 
+// Check whether another emailed post went out within minGapHours (prevents same-day inbox fatigue).
+window.__kiiRecentEmailCheck = ({posts = [], excludeId = null, minGapHours = 18, nowMs = Date.now()} = {}) => {
+  const cutoffMs = nowMs - minGapHours * 3600 * 1000;
+  const recent = [];
+  for (const p of posts) {
+    if (!p || p.id === excludeId) continue;
+    if (p.should_send_email === false) continue;
+    const aux = window.__kiiIsAuxiliaryPost({slug: p.slug || '', title: p.title || ''});
+    if (p.should_send_email === undefined && aux.auxiliary) continue;
+    const ts = Date.parse(p.email_sent_at || p.post_date || '');
+    if (!Number.isFinite(ts) || ts < cutoffMs || ts > nowMs + 60000) continue;
+    recent.push({id: p.id, slug: p.slug, title: p.title, postDate: p.post_date, hoursAgo: +((nowMs - ts) / 3600000).toFixed(1)});
+  }
+  return {blocked: recent.length > 0, minGapHours, recent};
+};
+
 // Publish the draft. A title already in the public archive (another post id) stops it,
 // because an orphan draft of a post that already went out was republished on 2026-10-22.
-window.__kiiPublish = async ({draft, send = true} = {}) => {
+// Daily/auxiliary posts default to send:false (web archive only) and refuse send:true without forceEmail:true.
+// Flagship emails also check the 18-hour email burst guard unless forceBurst:true.
+window.__kiiPublish = async ({draft, send, forceEmail = false, forceBurst = false, minEmailGapHours = 18} = {}) => {
   const d = await window.__kiiGetDraft(draft);
   const title = (d.draft_title || '').trim();
   if (!title) throw new Error('draft has no title');
-  if (d.is_published && send) throw new Error('already published; republish a fix with send:false');
-  const {dup} = await window.__kiiDuplicates({title, id: d.id});
+  let want = null;
+  try { want = JSON.parse(sessionStorage.getItem('kii-summary-' + draft) || 'null'); } catch (e) { want = null; }
+  const postSlug = (want && want.slug) || d.slug || '';
+  const aux = (want && want.auxPolicy) || window.__kiiIsAuxiliaryPost({slug: postSlug, title});
+  const effectiveSend = send === undefined ? !aux.auxiliary : !!send;
+  if (d.is_published && effectiveSend) throw new Error('already published; republish a fix with send:false');
+  if (effectiveSend && aux.auxiliary && !forceEmail) {
+    throw new Error(`auxiliary/daily post blocked from email (${aux.reason}); use send:false for web archive or pass forceEmail:true`);
+  }
+  const posts = await window.__kiiArchivePosts();
+  const norm = s => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const dup = posts.filter(p => p.id !== d.id && norm(p.title) === norm(title))
+    .map(p => ({id: p.id, slug: p.slug, date: p.post_date}));
   if (dup.length) throw new Error('same title already published: ' + JSON.stringify(dup));
+  if (effectiveSend && !forceBurst && minEmailGapHours > 0) {
+    const burst = window.__kiiRecentEmailCheck({posts, excludeId: d.id, minGapHours: minEmailGapHours});
+    if (burst.blocked) {
+      throw new Error(`email burst guard: recent post sent ${burst.recent[0].hoursAgo}h ago (< ${minEmailGapHours}h, ${burst.recent[0].slug}); use send:false or pass forceBurst:true`);
+    }
+  }
+  const emailSize = window.__kiiEstimateEmailBytes(JSON.parse(d.draft_body || '{"type":"doc","content":[]}'));
   const r = await fetch(`/api/v1/drafts/${draft}/publish`, {method: 'POST', credentials: 'same-origin',
-    headers: {'Content-Type': 'application/json'}, body: JSON.stringify({send, type: 'new'})});
+    headers: {'Content-Type': 'application/json'}, body: JSON.stringify({send: effectiveSend, type: 'new'})});
   const t = await r.text();
   if (!r.ok) throw new Error(`publish ${r.status} ${t.slice(0, 200)}`);
   const after = await window.__kiiGetDraft(draft);
   if (!after.is_published || !after.slug) throw new Error('publish call returned but the draft is not published');
-  return {draftId: draft, slug: after.slug, url: `${location.origin}/p/${after.slug}`, emailed: send,
-    postDate: after.post_date || null};
+  return {draftId: draft, slug: after.slug, url: `${location.origin}/p/${after.slug}`, emailed: effectiveSend,
+    auxPolicy: aux, emailSize, postDate: after.post_date || null};
 };
 
 // Post the Note from a substack.com page (the feed API lives on that origin).

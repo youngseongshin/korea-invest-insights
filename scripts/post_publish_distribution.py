@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -55,6 +56,69 @@ UNIFIED_WATERMARK_KEY = "unifiedDistributionActivatedAt"
 # 2026-07-29: publishing policy reduced to Korean + English (owner directive).
 # 2026-10-23: other languages are on hold; new posts ship only these two files.
 REQUIRED_TRANSLATION_LANGS = ("ko", "en")
+# 2026-12-06 (M-20261206-21): daily market wraps and auxiliary briefs stay on
+# koreainvestinsights.com (blog_only) or web-only on Substack (send:false) to
+# protect newsletter open rates.
+AUXILIARY_SUBSTACK_SLUG_RE = re.compile(
+    r"^kr-(daily-wrap|kr-close-briefing|market-close|intelligence-brief)-",
+    re.IGNORECASE,
+)
+AUXILIARY_SUBSTACK_TITLE_RE = re.compile(
+    r"^(daily\s+(korea\s+|kr\s+)?(market\s+)?wrap|kr\s+close\s+briefing|korea\s+market\s+close|daily\s+intelligence)",
+    re.IGNORECASE,
+)
+
+
+def substack_policy_for_post(post: dict, repo_root: Path | None = None) -> dict:
+    """Resolve Substack email/archive policy from frontmatter and post type.
+
+    Returns:
+        {"mode": "email" | "web_only" | "blog_only", "send_email": bool, "reason": str}
+    """
+    slug = post_slug(post)
+    merged_fm: dict = dict(post.get("front_matter") or {})
+    if repo_root is not None:
+        en_path = repo_root / "content" / "post" / slug / "index.en.md"
+        if en_path.exists():
+            try:
+                en_post = valley.load_post(en_path)
+                for key in ("substack_mode", "substack_email", "title"):
+                    if key in (en_post.get("front_matter") or {}) and key not in merged_fm:
+                        merged_fm[key] = en_post["front_matter"][key]
+                en_title = str(en_post.get("title") or "")
+            except Exception:
+                en_title = ""
+        else:
+            en_title = ""
+    else:
+        en_title = ""
+
+    raw_mode = str(merged_fm.get("substack_mode") or "").strip().lower()
+    if raw_mode == "blog_only":
+        return {"mode": "blog_only", "send_email": False, "reason": "frontmatter substack_mode=blog_only"}
+    if raw_mode == "web_only":
+        return {"mode": "web_only", "send_email": False, "reason": "frontmatter substack_mode=web_only"}
+    if raw_mode == "email":
+        return {"mode": "email", "send_email": True, "reason": "frontmatter substack_mode=email"}
+
+    raw_email = merged_fm.get("substack_email")
+    if raw_email is False or str(raw_email or "").strip().lower() in {"false", "no", "0"}:
+        return {"mode": "web_only", "send_email": False, "reason": "frontmatter substack_email=false"}
+
+    title = str(post.get("title") or "")
+    if AUXILIARY_SUBSTACK_SLUG_RE.match(slug):
+        return {
+            "mode": "blog_only",
+            "send_email": False,
+            "reason": "daily/auxiliary slug stays blog-only on koreainvestinsights.com",
+        }
+    if AUXILIARY_SUBSTACK_TITLE_RE.match(title.strip()) or AUXILIARY_SUBSTACK_TITLE_RE.match(en_title.strip()):
+        return {
+            "mode": "blog_only",
+            "send_email": False,
+            "reason": "daily/auxiliary title stays blog-only on koreainvestinsights.com",
+        }
+    return {"mode": "email", "send_email": True, "reason": "flagship"}
 
 
 def resolve_openclaw_tools() -> Path:
@@ -453,7 +517,18 @@ def run_botmadang_for_post(post: dict, args: argparse.Namespace) -> dict:
 
 def run_substack_for_post(post: dict, args: argparse.Namespace) -> dict:
     slug = post_slug(post)
-    english_path = Path(args.repo_root).resolve() / "content" / "post" / slug / "index.en.md"
+    repo_root = Path(args.repo_root).resolve()
+    policy = substack_policy_for_post(post, repo_root)
+    if policy["mode"] == "blog_only":
+        summary = {"slug": slug, "mode": "blog_only", "reason": policy["reason"]}
+        if not args.dry_run:
+            record_channel("substack", post, "skip_blog_only", summary)
+        return {
+            "status": "would_skip_blog_only" if args.dry_run else "skipped_blog_only",
+            **summary,
+        }
+
+    english_path = repo_root / "content" / "post" / slug / "index.en.md"
     if not english_path.exists():
         summary = {"slug": slug, "reason": "index.en.md missing"}
         if not args.dry_run:
@@ -468,25 +543,42 @@ def run_substack_for_post(post: dict, args: argparse.Namespace) -> dict:
             return {"status": "browser_receipt_found", "slug": slug,
                     "substackUrl": (receipt.get("response") or {}).get("substack_url", "")}
         status = "would_require_browser_publish" if args.dry_run else "pending_browser_publish"
-        return {"status": status, "slug": slug, "path": str(english_path), "next": BROWSER_PUBLISH_STEPS}
+        next_steps = BROWSER_PUBLISH_STEPS
+        if not policy["send_email"]:
+            next_steps += " Web-archive only: publish with __kiiPublish({draft, send:false}) and record with --emailed no."
+        return {
+            "status": status,
+            "slug": slug,
+            "path": str(english_path),
+            "substackPolicy": policy,
+            "recommendedSend": policy["send_email"],
+            "next": next_steps,
+        }
 
     if args.dry_run:
-        return {"status": "would_publish", "slug": slug, "path": str(english_path)}
+        return {
+            "status": "would_publish",
+            "slug": slug,
+            "path": str(english_path),
+            "substackPolicy": policy,
+            "recommendedSend": policy["send_email"],
+        }
 
+    send_email_flag = bool(policy["send_email"])
     script = (
         "import json, re; "
         "from pathlib import Path; "
         "from substack_publisher import publish_to_substack; "
         "from substack_notes import post_note_for_post; "
         f"p=Path({str(english_path)!r}); md=p.read_text(encoding='utf-8'); "
-        f"slug={slug!r}; "
+        f"slug={slug!r}; send_email={send_email_flag!r}; "
         # Fail before creating a draft when Substack wants a fresh sign-in; otherwise every
         # run leaves an orphan draft (eight daily drafts piled up between 10-08 and 10-20).
         "import sys; from substack_gate import gate_status; from substack_publisher import load_config; "
         "cfg=load_config(); gate=gate_status(cfg['subdomain'], cfg['connect_sid']); "
         "gate=='ok' or (print(json.dumps({'substack': {'success': False, 'error': 'publish gate: '+gate+"
         "' (sign in to Substack again, then run scripts/substack_set_cookie.py --clipboard)'}})), sys.exit(4)); "
-        "result=publish_to_substack(md, slug); "
+        "result=publish_to_substack(md, slug, send_email=send_email); "
         "url=result.get('url',''); "
         "title=(re.search(r'^title:\\s*\"?(.+?)\"?\\s*$', md, re.M) or [None, slug])[1].strip('\"'); "
         "desc_m=re.search(r'^description:\\s*\"?(.+?)\"?\\s*$', md, re.M); "
@@ -499,7 +591,7 @@ def run_substack_for_post(post: dict, args: argparse.Namespace) -> dict:
     )
     code, tail = run_external([sys.executable, "-c", script], args)
     if code == 0:
-        summary = {"slug": slug, "url": post["canonical_url"]}
+        summary = {"slug": slug, "url": post["canonical_url"], "emailed": send_email_flag, "policy": policy["mode"]}
         record_channel("substack", post, "publish", summary)
         return {"status": "published", **summary}
     return {"status": "error", "slug": slug, "exitCode": code, "tail": tail}
