@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680">
+  <rect width="1120" height="680" fill="#FFFFFF" rx="12"/>
+  <rect x="0" y="0" width="1120" height="6" fill="#0F1623"/>
+  <text x="36" y="48" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="24" font-weight="700" fill="#0F172A">워시 의장이 금융 여건을 긴축적이라 부르지 않는 근거</text>
+  <text x="36" y="75" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" fill="#475569">2026년 12월 초 FRED 1차 통계 기준: 은행 대출과 우량 신용은 완화적인 반면 하위 신용(CCC)과 달러에만 압력이 집중</text>
+  <line x1="36" y1="92" x2="1084" y2="92" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="36" y="108" width="510" height="36" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/><text x="54" y="131" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="14.5" font-weight="700" fill="#065F46">거시 금융과 핵심 신용: 여전히 완화적</text><rect x="574" y="108" width="510" height="36" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/><text x="592" y="131" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="14.5" font-weight="700" fill="#991B1B">하위 차주와 환율: 이미 긴축 압박</text>
+  <rect x="36" y="154" width="510" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="36" y="154" width="5" height="58" rx="2.5" fill="#0D9488"/>
+  <text x="52" y="177" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">실질 기준금리 (금리 - 근원 PCE)</text>
+  <text x="52" y="198" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">FOMC 장기 실질 중립금리(+1.4%) 아래</text>
+  <text x="530" y="189" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#0F766E">+0.86%</text>
+  <rect x="574" y="154" width="510" height="58" rx="8" fill="#FFFBF7" stroke="#F5D7C4" stroke-width="1"/>
+  <rect x="574" y="154" width="5" height="58" rx="2.5" fill="#D95D24"/>
+  <text x="590" y="177" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">CCC 회사채 스프레드 (12/8)</text>
+  <text x="590" y="198" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">9월 16일 첫 인상 이후 +283bp 급등</text>
+  <text x="1068" y="189" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#C2410C">1,359bp</text>
+  <rect x="36" y="220" width="510" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="36" y="220" width="5" height="58" rx="2.5" fill="#0D9488"/>
+  <text x="52" y="243" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">시카고연은 금융여건지수 (NFCI)</text>
+  <text x="52" y="264" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">0 미만은 완화 구간 (2022-23년 고점 -0.10)</text>
+  <text x="530" y="255" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#0F766E">-0.42</text>
+  <rect x="574" y="220" width="510" height="58" rx="8" fill="#FFFBF7" stroke="#F5D7C4" stroke-width="1"/>
+  <rect x="574" y="220" width="5" height="58" rx="2.5" fill="#D95D24"/>
+  <text x="590" y="243" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">하이일드 스프레드 (12/8)</text>
+  <text x="590" y="264" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">9월 16일 270bp에서 +90bp 확대</text>
+  <text x="1068" y="255" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#C2410C">360bp</text>
+  <rect x="36" y="286" width="510" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="36" y="286" width="5" height="58" rx="2.5" fill="#0D9488"/>
+  <text x="52" y="309" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">은행 기업대출 심사 강화 (SLOOS)</text>
+  <text x="52" y="330" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">2022-23년 고점(+50.8%) 대비 사실상 중립</text>
+  <text x="530" y="321" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#0F766E">+1.7%</text>
+  <rect x="574" y="286" width="510" height="58" rx="8" fill="#FFFBF7" stroke="#F5D7C4" stroke-width="1"/>
+  <rect x="574" y="286" width="5" height="58" rx="2.5" fill="#D95D24"/>
+  <text x="590" y="309" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">무역가중 광의 달러지수 (12/4)</text>
+  <text x="590" y="330" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">9월 16일 118.92에서 124.59 (DXY 105.43)</text>
+  <text x="1068" y="321" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#C2410C">+4.8%</text>
+  <rect x="36" y="352" width="510" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="36" y="352" width="5" height="58" rx="2.5" fill="#0D9488"/>
+  <text x="52" y="375" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">상업·산업(C&amp;I) 은행 대출 (전년비)</text>
+  <text x="52" y="396" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">잔액 3.00조 달러, 5월 이후에도 대출 확대</text>
+  <text x="530" y="387" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#0F766E">+11.3%</text>
+  <rect x="574" y="352" width="510" height="58" rx="8" fill="#FFFBF7" stroke="#F5D7C4" stroke-width="1"/>
+  <rect x="574" y="352" width="5" height="58" rx="2.5" fill="#D95D24"/>
+  <text x="590" y="375" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">30년 고정 모기지 금리 (12/3)</text>
+  <text x="590" y="396" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">9월 10일(6.76%) 대비 +45bp, 주택 압박</text>
+  <text x="1068" y="387" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#C2410C">7.21%</text>
+  <rect x="36" y="418" width="510" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="36" y="418" width="5" height="58" rx="2.5" fill="#0D9488"/>
+  <text x="52" y="441" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">연준 자산 · 투자등급 스프레드</text>
+  <text x="52" y="462" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">5월 20일(6.71조$)보다 크고 IG는 9월비 +17bp</text>
+  <text x="530" y="453" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#0F766E">6.74조$ / 95bp</text>
+  <rect x="574" y="418" width="510" height="58" rx="8" fill="#FFFBF7" stroke="#F5D7C4" stroke-width="1"/>
+  <rect x="574" y="418" width="5" height="58" rx="2.5" fill="#D95D24"/>
+  <text x="590" y="441" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="13.8" font-weight="600" fill="#0F172A">5년 선도 5년 기대인플레 (12/9)</text>
+  <text x="590" y="462" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12" fill="#475569">9월 16일 이후 23bp 하락, 연준 신뢰 반영</text>
+  <text x="1068" y="453" text-anchor="end" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#C2410C">2.08%</text>
+  <text x="36" y="502" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F172A">6월부터 12월까지 다섯 차례 주요 정책 발언의 판단 변화</text><line x1="70" y1="530" x2="1050" y2="530" stroke="#CBD5E1" stroke-width="2"/><circle cx="135.0" cy="530" r="6" fill="#334155"/>
+  <rect x="36" y="544" width="198" height="74" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="135.0" y="564" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700" fill="#334155">6월 17일 (동결)</text>
+  <text x="135.0" y="586" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">주택만 다소 제약적,</text>
+  <text x="135.0" y="604" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">나머지는 말하기 어렵다</text><circle cx="347.0" cy="530" r="6" fill="#334155"/>
+  <rect x="248" y="544" width="198" height="74" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="347.0" y="564" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700" fill="#334155">8월 28일 (잭슨홀)</text>
+  <text x="347.0" y="586" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">전반적 금융 여건을</text>
+  <text x="347.0" y="604" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">긴축적이라 보기 어렵다</text><circle cx="559.0" cy="530" r="6" fill="#EA7A36"/>
+  <rect x="460" y="544" width="198" height="74" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="559.0" y="564" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700" fill="#EA7A36">9월 16일 (+25bp)</text>
+  <text x="559.0" y="586" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">위원회 공통 인식,</text>
+  <text x="559.0" y="604" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">완화 강도 일부 회수</text><circle cx="771.0" cy="530" r="6" fill="#334155"/>
+  <rect x="672" y="544" width="198" height="74" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="771.0" y="564" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700" fill="#334155">10월 28일 (동결)</text>
+  <text x="771.0" y="586" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">조여졌지만 '긴축적'</text>
+  <text x="771.0" y="604" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">이라 부를 수 없다</text><circle cx="983.0" cy="530" r="6" fill="#EA7A36"/>
+  <rect x="884" y="544" width="198" height="74" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="983.0" y="564" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="12.5" font-weight="700" fill="#EA7A36">12월 9일 (+25bp)</text>
+  <text x="983.0" y="586" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">일부 기업엔 상당하나</text>
+  <text x="983.0" y="604" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.8" fill="#1E293B">전반적으론 긴축 아니다</text>
+  <line x1="36" y1="640" x2="1084" y2="640" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="36" y="664" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="11.2" fill="#64748B">출처: 세인트루이스 연은 FRED 1차 시계열(12월 2-9일 최신치) 및 연준 FOMC 기자회견·잭슨홀 연설 원문.</text>
+</svg>
