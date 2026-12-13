@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lease calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f4;color:#14181F;font:16px/1.34 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+main{padding:clamp(12px,3vw,26px);max-width:840px;margin:auto}header,label,section{display:flex;justify-content:space-between;align-items:center;gap:8px}header{border-top:4px solid #051C2C;padding-top:13px;margin-bottom:20px}h1{font:700 clamp(18px,4vw,25px)/1.3 Georgia,"Apple SD Gothic Neo",serif;margin:0}button{padding:8px 10px;border-radius:6px;background:white;border:1px solid #adb7ba;color:#163A8A;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
+input{width:100%;accent-color:#197A56;cursor:pointer;margin:2px 0 10px;height:32px}output{font-weight:700;color:#051C2C}section{border-top:1px solid #c6ceca;padding:13px 0}strong{font-size:clamp(21px,4vw,28px);white-space:nowrap}small{display:block;color:#4A5360;font-size:12px;margin-top:3px}footer{color:#4A5360;font-size:12px}
+</style><main><header><h1>Who covers the shortfall?</h1><button type="button" id="reset">Reset</button></header>
+<label for="cash">Cash before rent<output for="cash" id="c"></output></label>
+<input type="range" id="cash" min="0" max="40" value="20" step="1">
+<label for="rent">Annual rent<output for="rent" id="r"></output></label>
+<input type="range" id="rent" min="0" max="40" value="25" step="1">
+<div aria-live="polite"><section><span>Cash after rent</span><strong id="bal"></strong></section><section><span>Supplier rent<small>Change from ₩25bn fixed rent</small></span><strong id="diff"></strong></section></div>
+<footer>Illustration · yearly · before taxes and other debt service</footer></main>
+<script>
+const kr=document.documentElement.lang==='ko',get=id=>document.getElementById(id);
+function fmt(n,signed=false){return(n<0?'−':signed&&n>0?'+':'')+(kr?'':'₩')+Math.abs(n)*(kr?10:1)+'bn'}
+function update(){
+ const cash=Number(get('cash').value),rent=Number(get('rent').value);
+ for(const [input,display,v] of [['cash','c',cash],['rent','r',rent]]){
+ get(display).textContent=fmt(v);get(input).setAttribute('aria-valuetext',fmt(v))}
+ for(const [k,v] of [['bal',cash-rent],['diff',rent-25]]){
+ get(k).textContent=fmt(v,true);get(k).style.color=v<0?'#8F0026':v>0?'#197A56':'#051C2C'}
+}
+for(const k of ['cash','rent'])get(k).addEventListener('input',update);
+get('reset').addEventListener('click',()=>{get('cash').value=20;get('rent').value=25;update()});update();
+</script></html>
