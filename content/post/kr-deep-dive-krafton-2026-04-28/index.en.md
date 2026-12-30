@@ -141,7 +141,7 @@ Krafton trades under ticker <strong>259960</strong> on the Korea Exchange (KRX).
 
 <strong>Practical notes for foreign investors:</strong>
 - Settlement is T+2, denominated in Korean Won (KRW)
-- Foreign investors must register for an <strong>IRC (Investor Registration Certificate)</strong> — this process has been streamlined by the Korea Financial Services Commission but still requires documentation
+- [Mandatory prior registration of foreign investors (IRC) was abolished on December 14, 2023](https://fsc.go.kr/eng/pr010101/81237). Individual investors can use a passport number and corporate investors a legal entity identifier (LEI), subject to the financial institution's account-opening and market-access requirements.
 - Financial disclosures are filed in Korean to DART (dart.fss.or.kr); the company publishes English-language IR materials, earnings releases, and annual reports on its investor relations page at <strong>ir.krafton.com</strong>
 - Dividends are subject to a 22% withholding tax for most foreign investors (reducible via tax treaty depending on domicile)
 - FX risk is KRW/USD or KRW/EUR depending on your base currency
@@ -160,7 +160,7 @@ Several ETFs provide indirect exposure to Krafton as a KOSPI constituent:
 
 ETF weights vary and are updated periodically; check current fund fact sheets for exact allocations.
 
-<strong>How to buy Krafton stock:</strong> Open a brokerage account with Korea market access, complete the IRC registration process, and place an order for 259960.KS during KRX trading hours (09:00–15:30 KST, Monday–Friday).
+<strong>How to buy Krafton stock:</strong> Open a brokerage account with Korea market access, complete the broker's identity verification and account-opening requirements, and place an order for 259960.KS during KRX trading hours (09:00–15:30 KST, Monday–Friday).
 
 ---
 

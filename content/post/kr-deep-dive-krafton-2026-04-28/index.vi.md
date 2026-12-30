@@ -141,7 +141,7 @@ Krafton giao dịch với mã <strong>259960</strong> trên Sở Giao dịch Ch�
 
 <strong>Lưu ý thực tiễn cho nhà đầu tư nước ngoài:</strong>
 - Thanh toán T+2, định danh bằng Won Hàn Quốc (KRW)
-- Nhà đầu tư nước ngoài phải đăng ký <strong>IRC (Chứng chỉ Đăng ký Nhà đầu tư)</strong> — quy trình này đã được Ủy ban Dịch vụ Tài chính Hàn Quốc đơn giản hóa nhưng vẫn yêu cầu hồ sơ tài liệu
+- [Yêu cầu đăng ký trước của nhà đầu tư nước ngoài (IRC) đã được bãi bỏ từ ngày 14/12/2023](https://fsc.go.kr/eng/pr010101/81237). Nhà đầu tư cá nhân có thể sử dụng số hộ chiếu, còn nhà đầu tư là pháp nhân sử dụng mã định danh pháp nhân (LEI), tùy theo yêu cầu mở tài khoản và tiếp cận thị trường của tổ chức tài chính.
 - Công bố tài chính được nộp bằng tiếng Hàn lên DART (dart.fss.or.kr); công ty công bố tài liệu IR, thông cáo kết quả kinh doanh và báo cáo thường niên bằng tiếng Anh trên trang quan hệ nhà đầu tư tại <strong>ir.krafton.com</strong>
 - Cổ tức chịu thuế khấu trừ 22% đối với hầu hết nhà đầu tư nước ngoài (có thể giảm theo hiệp định thuế tùy theo quốc gia cư trú)
 - Rủi ro tỷ giá là KRW/USD hoặc KRW/EUR tùy vào đồng tiền cơ sở của bạn
@@ -160,7 +160,7 @@ Một số ETF cung cấp tiếp cận gián tiếp vào Krafton với tư cách
 
 Tỷ trọng ETF thay đổi và được cập nhật định kỳ; hãy kiểm tra bảng thông tin quỹ hiện tại để biết mức phân bổ chính xác.
 
-<strong>Cách mua cổ phiếu Krafton:</strong> Mở tài khoản môi giới có quyền truy cập thị trường Hàn Quốc, hoàn thành quy trình đăng ký IRC, và đặt lệnh mua 259960.KS trong giờ giao dịch KRX (09:00–15:30 KST, thứ Hai–thứ Sáu).
+<strong>Cách mua cổ phiếu Krafton:</strong> Mở tài khoản môi giới có quyền truy cập thị trường Hàn Quốc, đáp ứng yêu cầu xác minh danh tính và mở tài khoản của nhà môi giới, rồi đặt lệnh mua 259960.KS trong giờ giao dịch KRX (09:00–15:30 KST, thứ Hai–thứ Sáu).
 
 ---
 

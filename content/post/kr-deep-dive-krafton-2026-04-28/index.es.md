@@ -141,7 +141,7 @@ Krafton cotiza bajo el ticker <strong>259960</strong> en la Korea Exchange (KRX)
 
 <strong>Notas prácticas para inversores extranjeros:</strong>
 - La liquidación es T+2, denominada en won coreano (KRW)
-- Los inversores extranjeros deben registrarse para obtener un <strong>IRC (Investor Registration Certificate)</strong> — este proceso ha sido simplificado por la Comisión de Servicios Financieros de Corea, aunque sigue requiriendo documentación
+- [La obligación de registro previo de los inversores extranjeros (IRC) se eliminó el 14 de diciembre de 2023](https://fsc.go.kr/eng/pr010101/81237). Los particulares pueden utilizar su número de pasaporte y las personas jurídicas su identificador de entidad legal (LEI), sujetos a los requisitos de apertura de cuenta y acceso al mercado de la entidad financiera.
 - Los registros financieros se presentan en coreano ante DART (dart.fss.or.kr); la empresa publica materiales de relaciones con inversores, comunicados de resultados e informes anuales en inglés en su página de IR en <strong>ir.krafton.com</strong>
 - Los dividendos están sujetos a una retención fiscal del 22% para la mayoría de los inversores extranjeros (reducible mediante convenio de doble imposición según el país de residencia)
 - El riesgo de tipo de cambio es KRW/USD o KRW/EUR según su divisa base
@@ -160,7 +160,7 @@ Varios ETFs ofrecen exposición indirecta a Krafton como componente del KOSPI:
 
 Los pesos en los ETFs varían y se actualizan periódicamente; consulte los folletos actuales de cada fondo para obtener las asignaciones exactas.
 
-<strong>Cómo comprar acciones de Krafton:</strong> Abra una cuenta de corretaje con acceso al mercado coreano, complete el proceso de registro IRC y coloque una orden para 259960.KS durante el horario de negociación del KRX (09:00–15:30 KST, de lunes a viernes).
+<strong>Cómo comprar acciones de Krafton:</strong> Abra una cuenta de corretaje con acceso al mercado coreano, cumpla los requisitos de verificación de identidad y apertura de cuenta del bróker y coloque una orden para 259960.KS durante el horario de negociación del KRX (09:00–15:30 KST, de lunes a viernes).
 
 ---
 

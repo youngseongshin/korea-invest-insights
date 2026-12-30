@@ -149,7 +149,7 @@ Note that as a mid-cap holding company, CJ Corp's weighting in broad Korea ETFs 
 
 ### Practical Notes for Foreign Investors
 
-- <strong>Settlement:</strong> Korean equities settle T+2 in Korean Won (KRW). Foreign investors require a Foreign Investment Registration Certificate (IRC) issued through a registered local custodian or broker — a one-time administrative step.
+- <strong>Settlement:</strong> Korean equities settle T+2 in Korean Won (KRW). [Mandatory prior registration of foreign investors (IRC) was abolished on December 14, 2023](https://fsc.go.kr/eng/pr010101/81237). Individual investors can use a passport number and corporate investors a legal entity identifier (LEI), subject to the financial institution's account-opening and market-access requirements.
 - <strong>FX:</strong> All dividends and sale proceeds are paid in KRW and must be repatriated through registered FX channels. USD/KRW volatility is a meaningful factor for US-based investors.
 - <strong>Disclosure language:</strong> CJ Corp files primary disclosures in Korean through DART (dart.fss.or.kr). English-language summaries of major filings and IR materials are available through the company's investor relations page, though depth of English disclosure is more limited than, say, Samsung Electronics or SK hynix.
 - <strong>How to buy CJ Corp stock:</strong> International retail investors can access 001040.KS through global brokers offering Korean market access — Interactive Brokers is the most widely available option for retail investors outside Korea. Institutional investors typically access the market through prime brokerage arrangements with local Korean securities firms.

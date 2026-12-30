@@ -149,7 +149,7 @@ Lưu ý rằng với tư cách là công ty mẹ vốn hóa trung bình, tỷ tr
 
 ### Lưu ý thực tế cho nhà đầu tư nước ngoài
 
-- <strong>Thanh toán:</strong> Cổ phiếu Hàn Quốc thanh toán T+2 bằng Won Hàn Quốc (KRW). Nhà đầu tư nước ngoài cần Giấy chứng nhận đăng ký đầu tư nước ngoài (IRC) do tổ chức lưu ký hoặc môi giới địa phương được ủy quyền cấp — một thủ tục hành chính một lần.
+- <strong>Thanh toán:</strong> Cổ phiếu Hàn Quốc thanh toán T+2 bằng Won Hàn Quốc (KRW). [Yêu cầu đăng ký trước của nhà đầu tư nước ngoài (IRC) đã được bãi bỏ từ ngày 14/12/2023](https://fsc.go.kr/eng/pr010101/81237). Nhà đầu tư cá nhân có thể sử dụng số hộ chiếu, còn nhà đầu tư là pháp nhân sử dụng mã định danh pháp nhân (LEI), tùy theo yêu cầu mở tài khoản và tiếp cận thị trường của tổ chức tài chính.
 - <strong>Ngoại hối:</strong> Tất cả cổ tức và tiền bán được thanh toán bằng KRW và phải được chuyển về qua các kênh ngoại hối đã đăng ký. Biến động tỷ giá USD/KRW là yếu tố quan trọng đối với nhà đầu tư tại Mỹ.
 - <strong>Ngôn ngữ công bố thông tin:</strong> CJ Corp nộp các hồ sơ chính bằng tiếng Hàn qua DART (dart.fss.or.kr). Tóm tắt tiếng Anh của các hồ sơ quan trọng và tài liệu quan hệ nhà đầu tư có sẵn qua trang IR của công ty, dù độ sâu công bố tiếng Anh hạn chế hơn so với Samsung Electronics hay SK hynix.
 - <strong>Cách mua cổ phiếu CJ Corp:</strong> Nhà đầu tư bán lẻ quốc tế có thể tiếp cận 001040.KS qua các môi giới toàn cầu có hỗ trợ thị trường Hàn Quốc — Interactive Brokers là lựa chọn phổ biến nhất dành cho nhà đầu tư bán lẻ ngoài Hàn Quốc. Nhà đầu tư tổ chức thường tiếp cận thị trường qua các thỏa thuận môi giới chính với các công ty chứng khoán địa phương Hàn Quốc.

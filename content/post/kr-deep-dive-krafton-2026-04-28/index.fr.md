@@ -141,7 +141,7 @@ Krafton est cotée sous le ticker <strong>259960</strong> sur la Korea Exchange 
 
 <strong>Notes pratiques pour les investisseurs étrangers :</strong>
 - Le règlement est à T+2, libellé en won coréen (KRW)
-- Les investisseurs étrangers doivent s'enregistrer et obtenir un <strong>IRC (Investor Registration Certificate)</strong> — cette procédure a été simplifiée par la Financial Services Commission coréenne, mais requiert encore des documents justificatifs
+- [L'obligation d'enregistrement préalable des investisseurs étrangers (IRC) a été supprimée le 14 décembre 2023](https://fsc.go.kr/eng/pr010101/81237). Les particuliers peuvent utiliser leur numéro de passeport et les personnes morales leur identifiant d'entité juridique (LEI), sous réserve des conditions d'ouverture de compte et d'accès au marché de l'établissement financier.
 - Les publications financières sont déposées en coréen sur DART (dart.fss.or.kr) ; l'entreprise publie des documents de relations investisseurs en anglais, des communiqués de résultats et des rapports annuels sur sa page IR à l'adresse <strong>ir.krafton.com</strong>
 - Les dividendes sont soumis à une retenue à la source de 22 % pour la plupart des investisseurs étrangers (réductible via convention fiscale selon le pays de résidence)
 - Le risque de change porte sur les paires KRW/USD ou KRW/EUR selon votre devise de référence
@@ -160,7 +160,7 @@ Plusieurs ETF offrent une exposition indirecte à Krafton en tant que composante
 
 Les pondérations dans les ETF varient et sont mises à jour périodiquement ; consultez les fiches produits actuelles pour connaître les allocations exactes.
 
-<strong>Comment acheter l'action Krafton :</strong> Ouvrez un compte de courtage avec accès au marché coréen, complétez la procédure d'enregistrement IRC et passez un ordre sur 259960.KS pendant les heures de négociation du KRX (09h00–15h30 KST, du lundi au vendredi).
+<strong>Comment acheter l'action Krafton :</strong> Ouvrez un compte de courtage avec accès au marché coréen, remplissez les conditions de vérification d'identité et d'ouverture de compte du courtier, et passez un ordre sur 259960.KS pendant les heures de négociation du KRX (09h00–15h30 KST, du lundi au vendredi).
 
 ---
 
