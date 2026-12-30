@@ -40,7 +40,7 @@ This is not a routine update. This is the full picture.
 
 The AI buildout is, at its core, a memory story. Every large language model training run—every Nvidia Blackwell or Hopper GPU in a hyperscaler rack—requires High-Bandwidth Memory stacked directly on top of it. Samsung is one of only three companies in the world capable of producing HBM at scale: itself, SK Hynix, and Micron. It is the only one of those three with a fully integrated chip-to-system supply chain—memory, logic chips, display panels, IoT silicon, and connected audio systems (via Harman)—all under one corporate roof.
 
-For global investors, Samsung Electronics offers one of the most liquid expressions of AI infrastructure demand available outside of US-listed equities. Its \~51% foreign ownership ratio and inclusion in MSCI Emerging Markets and FTSE EM indices means it already appears in most institutional portfolios by default. The question is whether you have conviction about the position—or are simply along for the index ride.
+For global investors, Samsung Electronics offers one of the most liquid expressions of AI infrastructure demand available outside of US-listed equities. Its \~51% foreign ownership ratio reflects international exposure. Samsung is included in MSCI Emerging Markets indices, but [FTSE Russell has classified South Korea as a developed market since 2009](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19), so Samsung belongs to FTSE developed-market rather than emerging-market indices. The question is whether you have conviction about the position—or are simply along for the index ride.
 
 ### The Global Trends Samsung Rides
 
@@ -149,7 +149,7 @@ Foreign investors can access Korean equities through most international brokers 
 ### ETF Access (No Direct Brokerage Required)
 For investors without direct KOSPI access, Samsung Electronics is a major constituent of:
 - <strong>iShares MSCI South Korea ETF (EWY):</strong> Samsung is typically the largest single holding at 20–25% weight.
-- <strong>iShares MSCI Emerging Markets ETF (EEM) / Vanguard FTSE Emerging Markets ETF (VWO):</strong> Samsung appears as a top-5 holding.
+- <strong>iShares MSCI Emerging Markets ETF (EEM):</strong> Samsung is a constituent; [its portfolio weight and rank vary over time](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf). [Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf) is not a Samsung exposure vehicle because FTSE classifies South Korea as developed.
 - <strong>Various Korea-focused and EM semiconductor ETFs</strong> that weight Korean memory and logic companies.
 
 ### Is There an ADR?

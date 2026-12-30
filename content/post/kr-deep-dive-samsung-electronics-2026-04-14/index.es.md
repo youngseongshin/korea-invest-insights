@@ -37,7 +37,7 @@ draft: false
 
 El despliegue de la IA es, en esencia, una historia de memoria. Cada ciclo de entrenamiento de modelos de lenguaje de gran escala, cada clúster de inferencia, cada GPU Nvidia H100/B200 requiere memoria High-Bandwidth Memory apilada sobre ella. Samsung es una de solo tres empresas en el mundo —junto a SK Hynix y Micron— capaces de producir HBM a escala. Es la única de esas tres con una cadena de suministro completamente integrada desde el chip hasta el sistema: fabrica la memoria, los chips lógicos, los paneles de pantalla e incluso los sistemas de audio para automóviles conectados (a través de Harman).
 
-Para los inversores globales, Samsung es una de las expresiones más líquidas de la demanda de infraestructura de IA fuera de la renta variable estadounidense. Su ratio de propiedad extranjera del \~51% y su inclusión en índices globales (MSCI EM, FTSE EM) significa que ya forma parte de la mayoría de las carteras institucionales, pero la mayoría de los inversores minoristas fuera de Corea nunca la han analizado directamente.
+Para los inversores globales, Samsung es una de las expresiones más líquidas de la demanda de infraestructura de IA fuera de la renta variable estadounidense. Su porcentaje de participación extranjera del \~51% refleja su exposición internacional. Samsung forma parte de los índices MSCI Emerging Markets, pero [FTSE Russell clasifica Corea del Sur como mercado desarrollado desde 2009](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19); por tanto, pertenece a los índices FTSE de mercados desarrollados, no a los emergentes. La mayoría de los inversores minoristas fuera de Corea nunca la han analizado directamente.
 
 ### Las Tendencias Globales que Aprovecha
 
@@ -157,15 +157,16 @@ Para los inversores que no pueden o prefieren no operar directamente con accione
 |---|---|---|---|
 | iShares MSCI South Korea ETF | EWY | NYSE Arca | \~20–25% |
 | Franklin FTSE South Korea ETF | FLKR | NYSE Arca | \~20%+ |
-| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | \~3–4% |
-| Vanguard FTSE Emerging Markets ETF | VWO | NYSE | \~2–3% |
+| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | [Consultar posiciones actuales](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf) |
 | KODEX 200 (ETF doméstico coreano) | 069500 | KRX | \~25%+ |
+
+[Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf) no ofrece exposición a Samsung por la clasificación de Corea del Sur como mercado desarrollado de FTSE.
 
 EWY es con diferencia el vehículo de un solo país más popular para los inversores internacionales que buscan exposición a Samsung. Una posición en EWY es esencialmente una apuesta apalancada en Samsung Electronics combinada con exposición a bancos, automoción y otros valores del KOSPI.
 
 ### Notas Prácticas para Inversores Extranjeros
 
-1. <strong>Liquidación:</strong> Las operaciones en KRX liquidan en T+2 en won coreano (KRW). Los inversores extranjeros necesitan un Certificado de Registro de Inversión Extranjera (IRC) a través de un banco custodio doméstico. La mayoría de los brokers internacionales (Interactive Brokers, Fidelity International) pueden facilitar este proceso.
+1. <strong>Liquidación:</strong> Las operaciones en KRX liquidan en T+2 en won coreano (KRW). Corea [eliminó la obligación de registro previo de inversores extranjeros (IRC) el 14 de diciembre de 2023](https://fsc.go.kr/eng/pr010101/81237). Los particulares pueden utilizar su número de pasaporte y las personas jurídicas su identificador de entidad legal (LEI), sujetos a los requisitos de apertura de cuenta y acceso al mercado de la entidad financiera.
 
 2. <strong>Divisas:</strong> Todos los dividendos y beneficios se abonan en KRW. Los inversores extranjeros deben gestionar la exposición USD/KRW. El won ha sido volátil (rango de 1,400–1,500 en 2025–2026); este componente cambiario puede afectar materialmente los retornos denominados en USD.
 

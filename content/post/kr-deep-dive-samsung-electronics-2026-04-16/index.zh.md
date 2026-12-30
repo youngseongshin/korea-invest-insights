@@ -40,7 +40,7 @@ draft: false
 
 AI建设浪潮，本质上是一个存储器的故事。每一次大型语言模型的训练——每一块装入超大规模数据中心机架的Nvidia Blackwell或Hopper GPU——都需要直接叠装在其顶部的高带宽存储器（HBM）。全球范围内具备规模化生产HBM能力的公司，仅有三家：三星、SK海力士与美光。而三星是其中唯一拥有从芯片到系统完整一体化供应链的企业——存储、逻辑芯片、显示面板、物联网硅片，乃至通过Harman延伸至互联音响系统——尽在同一屋檐之下。
 
-对全球投资者而言，三星电子提供了美国上市股票之外，最具流动性的AI基础设施需求敞口之一。约51%的外资持股比例，以及其在MSCI新兴市场指数和富时新兴市场指数中的成分股地位，意味着大多数机构投资组合已默认持有该股。问题在于：你对这一持仓是否有真实的信念——还是只是随指数被动漂流。
+对全球投资者而言，三星电子提供了美国上市股票之外，最具流动性的AI基础设施需求敞口之一。外资持股比例约为51%，反映了国际投资者的参与程度。三星是MSCI新兴市场指数的成分股，但[富时罗素自2009年起将韩国归类为发达市场](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19)，因此三星属于富时发达市场指数，而非富时新兴市场指数。问题在于：你对这一持仓是否有真实的信念——还是只是随指数被动漂流。
 
 ### 三星顺势而为的全球趋势
 
@@ -156,7 +156,7 @@ DS板块营业利润率具有高度周期性：2023年低谷期深度亏损，20
 
 对于无法直接投资KOSPI的投资者，三星电子是以下主要ETF的核心成分股：
 - <strong>iShares MSCI South Korea ETF（EWY）：</strong> 三星通常以20至25%的权重，位列最大单一持仓。
-- <strong>iShares MSCI Emerging Markets ETF（EEM）/ Vanguard FTSE Emerging Markets ETF（VWO）：</strong> 三星位列前五大持仓。
+- <strong>iShares MSCI Emerging Markets ETF（EEM）：</strong> 该基金持有三星，[权重与排名随时间变化](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf)。[Vanguard FTSE Emerging Markets ETF（VWO）](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf)因富时将韩国归为发达市场，并非获取三星投资敞口的渠道。
 - <strong>各类聚焦韩国及新兴市场半导体的ETF</strong>，均对韩国存储器及逻辑芯片公司给予较高权重。
 
 ### 是否有美国存托凭证（ADR）？

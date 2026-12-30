@@ -40,7 +40,7 @@ Ce n'est pas une mise à jour de routine. C'est le tableau complet.
 
 La construction des infrastructures IA est, au fond, une histoire de mémoire. Chaque cycle d'entraînement de grands modèles de langage — chaque GPU Nvidia Blackwell ou Hopper installé dans une baie d'hyperscaler — nécessite de la mémoire à haute bande passante empilée directement dessus. Samsung est l'une des trois seules entreprises au monde capables de produire du HBM à grande échelle : elle-même, SK Hynix et Micron. Et c'est la seule des trois à disposer d'une chaîne d'approvisionnement entièrement intégrée, de la puce au système — mémoire, puces logiques, dalles d'affichage, silicium IoT et systèmes audio connectés (via Harman) — sous un même toit.
 
-Pour les investisseurs mondiaux, Samsung Electronics offre l'une des expressions les plus liquides de la demande en infrastructures IA disponibles hors des marchés américains. Son taux d'actionnariat étranger d'environ 51 % et son inclusion dans les indices MSCI Emerging Markets et FTSE EM signifient qu'il figure déjà dans la plupart des portefeuilles institutionnels par défaut. La question est de savoir si vous avez une vraie conviction sur cette position — ou si vous êtes simplement embarqué dans le sillage de l'indice.
+Pour les investisseurs mondiaux, Samsung Electronics offre l'une des expressions les plus liquides de la demande en infrastructures IA disponibles hors des marchés américains. Son taux de détention étrangère d'environ 51 % reflète son exposition internationale. Samsung figure dans les indices MSCI Emerging Markets, mais [FTSE Russell classe la Corée du Sud parmi les marchés développés depuis 2009](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19) ; Samsung appartient donc aux indices FTSE de marchés développés, et non à ceux des marchés émergents. La question est de savoir si vous avez une vraie conviction sur cette position — ou si vous êtes simplement embarqué dans le sillage de l'indice.
 
 ### Les grandes tendances mondiales dont Samsung profite
 
@@ -149,7 +149,7 @@ Les investisseurs étrangers peuvent accéder aux actions coréennes via la plup
 ### Accès via ETF (sans courtage direct requis)
 Pour les investisseurs ne disposant pas d'un accès direct au KOSPI, Samsung Electronics est un composant majeur de :
 - <strong>iShares MSCI South Korea ETF (EWY) :</strong> Samsung en est généralement la principale ligne avec une pondération de 20 à 25 %.
-- <strong>iShares MSCI Emerging Markets ETF (EEM) / Vanguard FTSE Emerging Markets ETF (VWO) :</strong> Samsung figure parmi les cinq premières lignes.
+- <strong>iShares MSCI Emerging Markets ETF (EEM) :</strong> Samsung y figure ; [sa pondération et son rang évoluent dans le temps](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf). [Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf) ne constitue pas un moyen de s'exposer à Samsung, la Corée du Sud étant classée comme marché développé par FTSE.
 - <strong>Divers ETF axés sur la Corée et les marchés émergents</strong> qui pondèrent les sociétés coréennes de mémoire et de logique.
 
 ### Existe-t-il un ADR ?

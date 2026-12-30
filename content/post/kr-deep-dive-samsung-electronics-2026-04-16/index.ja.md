@@ -40,7 +40,7 @@ draft: false
 
 AIインフラの整備は、その本質においてメモリの話だ。大規模言語モデルのトレーニングには——ハイパースケーラーのラックに搭載されたNvidiaのBlackwellやHopper GPUにはすべて——GPU上に直接積層されたHigh-Bandwidth Memoryが欠かせない。サムスンはHBMを量産できる世界でわずか3社のうちの一つだ（SK Hynix、Micronを含む）。そしてその3社の中で、メモリ・ロジックチップ・ディスプレイパネル・IoTシリコン・コネクテッドオーディオシステム（Harman経由）まで一社で完結した垂直統合型サプライチェーンを持つのはサムスンだけだ。
 
-グローバル投資家にとって、サムスン電子はAIインフラ需要を米国上場株以外で表現できる最も流動性の高い手段の一つだ。外国人保有比率約51%、MSCI新興国市場指数およびFTSE EM指数への組み入れにより、ほとんどの機関投資家のポートフォリオにはデフォルトで組み込まれている。問題は、その保有ポジションに対して確固たる信念を持っているか、それとも単にインデックスの成り行きに乗っているだけかだ。
+グローバル投資家にとって、サムスン電子はAIインフラ需要を米国上場株以外で表現できる最も流動性の高い手段の一つだ。外国人保有比率は約51%で、海外投資家の保有が多い。サムスンはMSCI新興国市場指数に組み入れられているが、[FTSE Russellは2009年から韓国を先進国市場に分類](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19)しているため、FTSEでは新興国市場指数ではなく先進国市場指数に含まれる。問題は、その保有ポジションに対して確固たる信念を持っているか、それとも単にインデックスの成り行きに乗っているだけかだ。
 
 ### サムスンが乗る世界的な潮流
 
@@ -149,7 +149,7 @@ PBR（株価純資産倍率）ベースでは、サムスンは歴史的にTSMC�
 ### ETF経由（証券口座不要）
 KOSPIへの直接アクセスがない投資家は、サムスン電子が主要構成銘柄となっている以下のETFを通じてアクセスできる：
 - <strong>iShares MSCI South Korea ETF (EWY)：</strong> サムスンは通常、20〜25%の比率で最大の単一保有銘柄となっている。
-- <strong>iShares MSCI Emerging Markets ETF (EEM) / Vanguard FTSE Emerging Markets ETF (VWO)：</strong> サムスンは上位5銘柄として登場する。
+- <strong>iShares MSCI Emerging Markets ETF (EEM)：</strong> サムスンを組み入れているが、[組入比率と順位は時点によって変動する](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf)。[Vanguard FTSE Emerging Markets ETF（VWO）](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf)は、FTSEが韓国を先進国市場に分類しているため、サムスンへの投資手段ではない。
 - <strong>韓国特化型・新興国半導体ETF各種：</strong> 韓国のメモリおよびロジック企業をウェイトしているものが多い。
 
 ### ADRはあるか？

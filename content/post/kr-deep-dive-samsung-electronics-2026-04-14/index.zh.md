@@ -37,7 +37,7 @@ draft: false
 
 AI基础设施建设，本质上是一个内存的故事。每一次大型语言模型训练、每一个推理集群、每一块Nvidia H100/B200 GPU，都需要高带宽内存叠放于其上。全球范围内，只有三家公司能够大规模生产HBM——三星、SK Hynix和Micron。而其中，只有三星拥有从芯片到系统的完整垂直整合供应链：内存、逻辑芯片、显示面板，乃至车联网音响系统（旗下Harman），一应俱全。
 
-对全球投资者而言，三星是美股以外表达AI基础设施需求最具流动性的标的之一。约51%的外资持股比例以及在全球指数（MSCI新兴市场、富时新兴市场）中的纳入，意味着它早已出现在大多数机构投资组合中——但韩国以外的散户投资者，大多从未直接深入研究过它。
+对全球投资者而言，三星是美股以外表达AI基础设施需求最具流动性的标的之一。外资持股比例约为51%，反映了国际投资者的参与程度。三星是MSCI新兴市场指数的成分股，但[富时罗素自2009年起将韩国归类为发达市场](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19)，因此三星属于富时发达市场指数，而非富时新兴市场指数。韩国以外的散户投资者，大多从未直接深入研究过它。
 
 ### 顺势而为的全球趋势
 
@@ -157,15 +157,16 @@ DS事业部营业利润率随内存周期大幅波动——下行周期中可能
 |---|---|---|---|
 | iShares MSCI South Korea ETF | EWY | NYSE Arca | 约20–25% |
 | Franklin FTSE South Korea ETF | FLKR | NYSE Arca | 约20%以上 |
-| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | 约3–4% |
-| Vanguard FTSE Emerging Markets ETF | VWO | NYSE | 约2–3% |
+| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | [查看当前持仓](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf) |
 | KODEX 200（韩国国内ETF） | 069500 | KRX | 约25%以上 |
+
+[Vanguard FTSE Emerging Markets ETF（VWO）](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf)因富时将韩国归为发达市场，并非获取三星投资敞口的渠道。
 
 EWY是国际投资者获取三星敞口最常用的单一国家工具。持有EWY，本质上是在押注三星电子，同时附带对韩国银行、汽车及其他KOSPI成分股的敞口。
 
 ### 外国投资者实操注意事项
 
-1. <strong>交割：</strong> KRX交易以韩元（KRW）结算，T+2交收。外国投资者需通过国内托管银行办理外国投资登记证（IRC）。大多数国际券商（Interactive Brokers、Fidelity International等）均可协助办理。
+1. <strong>交割：</strong> KRX交易以韩元（KRW）结算，T+2交收。韩国[自2023年12月14日起取消外国投资者事前登记制度（IRC）](https://fsc.go.kr/eng/pr010101/81237)。个人投资者可使用护照号码，法人投资者可使用法人机构识别编码（LEI）开立账户，但仍需满足金融机构的开户及市场准入要求。
 
 2. <strong>汇率：</strong> 所有股息及交易所得均以KRW支付。外国投资者需自行管理USD/KRW汇率敞口。韩元在2025至2026年间波动较大（区间约1,400至1,500）；该汇率因素可能对美元计价收益产生实质影响。
 

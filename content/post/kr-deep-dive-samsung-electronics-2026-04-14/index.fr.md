@@ -37,7 +37,7 @@ draft: false
 
 Le déploiement de l'IA est, fondamentalement, une histoire de mémoire. Chaque entraînement de grand modèle de langage, chaque cluster d'inférence, chaque GPU Nvidia H100/B200 nécessite de la High-Bandwidth Memory empilée. Samsung est l'une des trois seules entreprises au monde — aux côtés de SK Hynix et Micron — capables de produire de la HBM à grande échelle. C'est la seule des trois à disposer d'une chaîne d'approvisionnement entièrement intégrée, de la puce au système : elle fabrique la mémoire, les puces logiques, les dalles d'affichage, et même les systèmes audio pour véhicules connectés (via Harman).
 
-Pour les investisseurs internationaux, Samsung est l'un des moyens les plus liquides d'être exposé à la demande en infrastructure IA en dehors des marchés américains. Son taux de détention étrangère d'environ 51 % et son inclusion dans les indices mondiaux (MSCI EM, FTSE EM) font qu'elle figure déjà dans la plupart des portefeuilles institutionnels — mais la grande majorité des investisseurs particuliers hors de Corée ne l'ont jamais analysée directement.
+Pour les investisseurs internationaux, Samsung est l'un des moyens les plus liquides d'être exposé à la demande en infrastructure IA en dehors des marchés américains. Son taux de détention étrangère d'environ 51 % reflète son exposition internationale. Samsung figure dans les indices MSCI Emerging Markets, mais [FTSE Russell classe la Corée du Sud parmi les marchés développés depuis 2009](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19) ; Samsung appartient donc aux indices FTSE de marchés développés, et non à ceux des marchés émergents. La plupart des investisseurs particuliers hors de Corée ne l'ont jamais analysée directement.
 
 ### Les tendances mondiales dont elle profite
 
@@ -157,15 +157,16 @@ Pour les investisseurs qui ne peuvent pas, ou ne souhaitent pas, négocier direc
 |---|---|---|---|
 | iShares MSCI South Korea ETF | EWY | NYSE Arca | \~20–25 % |
 | Franklin FTSE South Korea ETF | FLKR | NYSE Arca | \~20 %+ |
-| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | \~3–4 % |
-| Vanguard FTSE Emerging Markets ETF | VWO | NYSE | \~2–3 % |
+| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | [Voir les positions actuelles](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf) |
 | KODEX 200 (ETF domestique coréen) | 069500 | KRX | \~25 %+ |
+
+[Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf) ne constitue pas un moyen de s'exposer à Samsung, la Corée du Sud étant classée comme marché développé par FTSE.
 
 EWY est de loin le véhicule mono-pays le plus populaire pour les investisseurs internationaux cherchant à s'exposer à Samsung. Une position en EWY revient essentiellement à un pari concentré sur Samsung Electronics, combiné à une exposition aux banques, à l'automobile et à d'autres valeurs KOSPI coréennes.
 
 ### Notes pratiques pour les investisseurs étrangers
 
-1. <strong>Règlement :</strong> Les transactions sur la KRX se règlent à J+2 en won coréen (KRW). Les investisseurs étrangers ont besoin d'un Certificat d'Enregistrement d'Investissement Étranger (IRC) via une banque dépositaire locale. La plupart des courtiers internationaux (Interactive Brokers, Fidelity International) peuvent faciliter cette démarche.
+1. <strong>Règlement :</strong> Les transactions sur la KRX se règlent à J+2 en won coréen (KRW). La Corée [a supprimé l'obligation d'enregistrement préalable des investisseurs étrangers (IRC) le 14 décembre 2023](https://fsc.go.kr/eng/pr010101/81237). Les particuliers peuvent utiliser leur numéro de passeport et les personnes morales leur identifiant d'entité juridique (LEI), sous réserve des conditions d'ouverture de compte et d'accès au marché de l'établissement financier.
 
 2. <strong>Change :</strong> Tous les dividendes et produits de cession sont versés en KRW. Les investisseurs étrangers doivent gérer leur exposition USD/KRW. Le won a connu une certaine volatilité (plage 1 400–1 500 en 2025–2026) ; cette composante FX peut affecter sensiblement les rendements libellés en dollars.
 

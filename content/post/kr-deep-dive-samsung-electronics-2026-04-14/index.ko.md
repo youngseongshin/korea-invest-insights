@@ -37,7 +37,7 @@ draft: false
 
 AI 인프라 투자 붐의 본질은 결국 메모리 이야기다. 대형 언어 모델 학습, 추론 클러스터, 엔비디아 H100/B200 GPU 모두 HBM(고대역폭 메모리)을 필요로 한다. 삼성전자는 SK하이닉스, 마이크론과 함께 HBM을 대량 생산할 수 있는 전 세계 단 세 곳 중 하나다. 그러나 삼성은 이 셋 중 유일하게 메모리에서 시스템까지 수직 계열화된 공급망을 보유하고 있다는 점이 차별점이다. 메모리, 로직 칩, 디스플레이 패널은 물론 커넥티드 카 오디오 시스템(Harman을 통해)까지 직접 제조한다.
 
-글로벌 투자자에게 삼성전자는 미국 주식 외에서 AI 인프라 수요를 가장 유동적으로 담을 수 있는 투자 수단이다. 외국인 지분율 \~51%, MSCI EM·FTSE EM 지수 편입으로 이미 대부분의 기관 포트폴리오에 들어있지만, 한국 밖의 개인 투자자 중 삼성을 직접 분석한 경우는 드물다.
+글로벌 투자자에게 삼성전자는 미국 주식 외에서 AI 인프라 수요를 가장 유동적으로 담을 수 있는 투자 수단이다. 외국인 지분율은 \~51%로 해외 투자자 노출이 높다. 삼성전자는 MSCI 이머징마켓 지수에 포함되지만, [FTSE Russell은 2009년부터 한국을 선진시장으로 분류](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19)하므로 FTSE 신흥시장이 아닌 선진시장 지수에 편입된다. 한국 밖의 개인 투자자 중 삼성을 직접 분석한 경우는 드물다.
 
 ### 삼성전자가 올라탄 글로벌 트렌드
 
@@ -157,15 +157,16 @@ KRX 상장 주식 직접 거래가 어렵거나 원하지 않는 투자자라면
 |---|---|---|---|
 | iShares MSCI South Korea ETF | EWY | NYSE Arca | \~20–25% |
 | Franklin FTSE South Korea ETF | FLKR | NYSE Arca | \~20%+ |
-| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | \~3–4% |
-| Vanguard FTSE Emerging Markets ETF | VWO | NYSE | \~2–3% |
+| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | [현재 편입 비중 확인](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf) |
 | KODEX 200 (국내 ETF) | 069500 | KRX | \~25%+ |
+
+[Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf)는 FTSE의 한국 선진시장 분류에 따라 삼성전자 익스포저를 얻는 수단이 아니다.
 
 EWY는 삼성전자 익스포저를 원하는 글로벌 투자자들이 가장 많이 활용하는 단일 국가 ETF다. EWY 포지션은 본질적으로 삼성전자에 대한 레버리지 베팅에 한국 은행, 자동차, 기타 KOSPI 종목 노출을 결합한 형태다.
 
 ### 해외 투자자를 위한 실전 정보
 
-1. <strong>결제:</strong> KRX 거래는 T+2 기준, 한국원화(KRW)로 결제된다. 외국인 투자자는 국내 수탁 은행을 통해 외국인투자등록증(IRC)을 발급받아야 한다. 대부분의 국제 브로커(Interactive Brokers, Fidelity International)에서 이를 지원한다.
+1. <strong>결제:</strong> KRX 거래는 T+2 기준, 한국원화(KRW)로 결제된다. [2023년 12월 14일부터 외국인 투자자 사전등록제(IRC)가 폐지](https://fsc.go.kr/eng/pr010101/81237)됐다. 외국인 개인은 여권번호, 법인은 법인식별기호(LEI)를 이용해 계좌를 개설할 수 있으며, 금융회사의 계좌 개설 및 시장 접근 요건은 별도로 확인해야 한다.
 
 2. <strong>환율:</strong> 배당금과 매도 대금은 모두 KRW로 지급된다. 외국인 투자자는 USD/KRW 노출을 별도로 관리해야 한다. 원화 변동성이 상당하며(2025\~2026년 1,400\~1,500원 범위), 이 환율 요소는 달러 기준 수익률에 결정적인 영향을 미칠 수 있다.
 

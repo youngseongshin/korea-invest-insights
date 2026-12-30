@@ -40,7 +40,7 @@ draft: false
 
 AIインフラの整備は、本質的にメモリの話だ。大規模言語モデルの学習、推論クラスター、すべてのNvidia H100/B200 GPUには、積層されたHigh-Bandwidth Memoryが不可欠だ。サムスンはこれを量産できる世界三社のうちの一つであり、残る二社はSK HynixとMicronだ。さらにサムスンは、その三社の中で唯一、メモリからロジックチップ、ディスプレイパネル、コネクテッドカーのオーディオシステム（Harman経由）まで、チップからシステムまでを垂直統合したサプライチェーンを持つ。
 
-グローバル投資家にとって、サムスンは米国株以外でAIインフラ需要に最も流動性高く乗れる銘柄の一つだ。約51%の外国人持株比率とグローバル指数（MSCI EM、FTSE EM）への組み入れにより、ほとんどの機関投資家ポートフォリオにはすでに組み込まれているが、韓国以外の個人投資家がこの銘柄を直接深く調べた経験を持つことは少ない。
+グローバル投資家にとって、サムスンは米国株以外でAIインフラ需要に最も流動性高く乗れる銘柄の一つだ。外国人保有比率は約51%で、海外投資家の保有が多い。サムスンはMSCI新興国市場指数に組み入れられているが、[FTSE Russellは2009年から韓国を先進国市場に分類](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19)しているため、FTSEでは新興国市場指数ではなく先進国市場指数に含まれる。韓国以外の個人投資家がこの銘柄を直接深く調べた経験を持つことは少ない。
 
 ### この銘柄が乗るグローバルトレンド
 
@@ -160,15 +160,16 @@ KRX上場株を直接取引できないか、しないことを好む投資家�
 |---|---|---|---|
 | iShares MSCI South Korea ETF | EWY | NYSE Arca | 約20〜25% |
 | Franklin FTSE South Korea ETF | FLKR | NYSE Arca | 約20%以上 |
-| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | 約3〜4% |
-| Vanguard FTSE Emerging Markets ETF | VWO | NYSE | 約2〜3% |
+| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | [最新の保有銘柄を確認](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf) |
 | KODEX 200（国内ETF） | 069500 | KRX | 約25%以上 |
+
+[Vanguard FTSE Emerging Markets ETF（VWO）](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf)は、FTSEが韓国を先進国市場に分類しているため、サムスンへの投資手段ではない。
 
 EWYは海外投資家がサムスンへのエクスポージャーを取るための最も広く使われる単一国ビークルだ。EWYへのポジションは実質的に、サムスン電子への集中投資に、韓国の銀行・自動車・その他KOSPI銘柄へのエクスポージャーを組み合わせたものになる。
 
 ### 海外投資家向け実務的な注意点
 
-1. **決済：** KRXの取引はT+2で韓国ウォン（KRW）建てに決済される。海外投資家は国内カストディアン銀行を通じて外国人投資登録証（IRC）の取得が必要だ。ほとんどの国際ブローカー（Interactive Brokers、Fidelity Internationalなど）がこの手続きをサポートする。
+1. **決済：** KRXの取引はT+2で韓国ウォン（KRW）建てに決済される。韓国では[2023年12月14日から外国人投資家の事前登録制度（IRC）が廃止](https://fsc.go.kr/eng/pr010101/81237)された。個人は旅券番号、法人は取引主体識別子（LEI）を用いて口座を開設できるが、金融機関の口座開設・市場アクセス要件は別途確認する必要がある。
 
 2. **為替：** 配当および売却代金はすべてKRW建てで支払われる。海外投資家はUSD/KRWエクスポージャーを自身で管理する必要がある。ウォンは2025〜2026年に1,400〜1,500の範囲で変動しており、このFX要素はUSDベースのリターンに実質的なプラスマイナスをもたらしうる。
 

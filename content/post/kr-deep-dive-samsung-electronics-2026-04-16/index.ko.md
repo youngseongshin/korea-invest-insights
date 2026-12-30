@@ -40,7 +40,7 @@ draft: false
 
 AI 인프라 구축은 본질적으로 메모리 이야기다. 대규모 언어 모델 학습 훈련 하나하나마다—하이퍼스케일러 랙에 꽂힌 엔비디아 블랙웰 혹은 호퍼 GPU 하나하나마다—그 위에 직접 적층되는 고대역폭 메모리(HBM)가 필요하다. 삼성전자는 HBM을 대규모로 양산할 수 있는 전 세계 단 세 곳 중 하나다: 삼성전자, SK하이닉스, 마이크론. 그리고 이 셋 중 메모리·로직 칩·디스플레이 패널·IoT 실리콘·오디오 시스템(Harman 경유)까지 완전히 수직 통합된 칩-투-시스템 공급망을 갖춘 곳은 삼성전자가 유일하다.
 
-글로벌 투자자 입장에서 삼성전자는 미국 상장 주식 이외에 AI 인프라 수요를 가장 유동적으로 표현할 수 있는 수단 중 하나다. 외국인 지분율 \~51%와 MSCI 이머징마켓·FTSE EM 지수 편입 덕분에 대부분의 기관 포트폴리오에 기본적으로 포함되어 있다. 관건은 이 포지션에 실질적인 확신이 있느냐, 아니면 그냥 인덱스를 따라가는 것이냐다.
+글로벌 투자자 입장에서 삼성전자는 미국 상장 주식 이외에 AI 인프라 수요를 가장 유동적으로 표현할 수 있는 수단 중 하나다. 외국인 지분율은 \~51%로 해외 투자자 노출이 높다. 삼성전자는 MSCI 이머징마켓 지수에 포함되지만, [FTSE Russell은 2009년부터 한국을 선진시장으로 분류](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19)하므로 FTSE 신흥시장이 아닌 선진시장 지수에 편입된다. 관건은 이 포지션에 실질적인 확신이 있느냐, 아니면 그냥 인덱스를 따라가는 것이냐다.
 
 ### 삼성전자가 올라타고 있는 글로벌 트렌드
 
@@ -156,7 +156,7 @@ DS 부문 영업이익률은 극도로 사이클 의존적이다: 2023년 저점
 
 KOSPI 직접 접근이 어려운 투자자의 경우, 삼성전자는 다음 ETF의 주요 구성 종목이다:
 - <strong>iShares MSCI South Korea ETF (EWY):</strong> 삼성전자는 통상 20\~25% 비중으로 최대 단일 편입 종목이다.
-- <strong>iShares MSCI Emerging Markets ETF (EEM) / Vanguard FTSE Emerging Markets ETF (VWO):</strong> 삼성전자는 상위 5위 편입 종목에 이름을 올린다.
+- <strong>iShares MSCI Emerging Markets ETF (EEM):</strong> 삼성전자를 편입하며 [비중과 순위는 시점에 따라 달라진다](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf). [Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf)는 FTSE의 한국 선진시장 분류에 따라 삼성전자 익스포저를 얻는 수단이 아니다.
 - <strong>한국 중심 및 EM 반도체 ETF:</strong> 한국 메모리·로직 기업에 가중치를 두는 다수의 ETF에 포함된다.
 
 ### ADR이 있나?

@@ -40,7 +40,7 @@ draft: false
 
 Về bản chất, làn sóng xây dựng hạ tầng AI là một câu chuyện về bộ nhớ. Mỗi lần chạy huấn luyện mô hình ngôn ngữ lớn—mỗi chiếc GPU Nvidia Blackwell hay Hopper trong rack của hyperscaler—đều cần High-Bandwidth Memory được xếp chồng trực tiếp lên trên. Samsung là một trong ba công ty duy nhất trên thế giới có khả năng sản xuất HBM ở quy mô lớn: Samsung, SK Hynix, và Micron. Và Samsung là công ty duy nhất trong số đó sở hữu chuỗi cung ứng tích hợp hoàn chỉnh từ chip đến hệ thống—bộ nhớ, chip logic, tấm nền OLED, silicon IoT, và hệ thống âm thanh kết nối (thông qua Harman)—tất cả dưới một mái nhà doanh nghiệp.
 
-Với nhà đầu tư toàn cầu, Samsung Electronics là một trong những kênh đầu tư thanh khoản nhất vào nhu cầu hạ tầng AI bên ngoài các cổ phiếu niêm yết tại Mỹ. Tỷ lệ sở hữu nước ngoài \~51% và việc được đưa vào chỉ số MSCI Emerging Markets và FTSE EM có nghĩa là cổ phiếu này đã xuất hiện trong hầu hết danh mục tổ chức theo mặc định. Câu hỏi đặt ra là liệu bạn có niềm tin vào vị thế đó—hay chỉ đơn giản là đang đi theo chỉ số.
+Với nhà đầu tư toàn cầu, Samsung Electronics là một trong những kênh đầu tư thanh khoản nhất vào nhu cầu hạ tầng AI bên ngoài các cổ phiếu niêm yết tại Mỹ. Tỷ lệ sở hữu nước ngoài \~51% phản ánh mức độ tiếp cận của nhà đầu tư quốc tế. Samsung thuộc các chỉ số MSCI Emerging Markets, nhưng [FTSE Russell xếp Hàn Quốc vào nhóm thị trường phát triển từ năm 2009](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19), nên Samsung thuộc các chỉ số thị trường phát triển của FTSE, không phải các chỉ số thị trường mới nổi. Câu hỏi đặt ra là liệu bạn có niềm tin vào vị thế đó—hay chỉ đơn giản là đang đi theo chỉ số.
 
 ### Các Xu Hướng Toàn Cầu Samsung Đang Cưỡi
 
@@ -149,7 +149,7 @@ Nhà đầu tư nước ngoài có thể tiếp cận cổ phiếu Hàn Quốc t
 ### Tiếp Cận Qua ETF (Không Cần Môi Giới Trực Tiếp)
 Đối với nhà đầu tư không có quyền truy cập KOSPI trực tiếp, Samsung Electronics là thành phần lớn của:
 - <strong>iShares MSCI South Korea ETF (EWY):</strong> Samsung thường là cổ phiếu đơn lẻ lớn nhất với tỷ trọng 20–25%.
-- <strong>iShares MSCI Emerging Markets ETF (EEM) / Vanguard FTSE Emerging Markets ETF (VWO):</strong> Samsung xuất hiện là một trong top-5 holdings.
+- <strong>iShares MSCI Emerging Markets ETF (EEM):</strong> Samsung nằm trong danh mục; [tỷ trọng và thứ hạng thay đổi theo thời gian](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf). [Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf) không phải là kênh đầu tư vào Samsung vì FTSE xếp Hàn Quốc vào nhóm thị trường phát triển.
 - <strong>Các ETF bán dẫn tập trung vào Hàn Quốc và EM</strong> có tỷ trọng các công ty bộ nhớ và logic Hàn Quốc.
 
 ### Có ADR Không?

@@ -37,7 +37,7 @@ draft: false
 
 Làn sóng xây dựng hạ tầng AI về bản chất là câu chuyện của bộ nhớ. Mỗi lần chạy huấn luyện mô hình ngôn ngữ lớn, mỗi cụm máy chủ suy luận, mỗi GPU Nvidia H100/B200 đều cần High-Bandwidth Memory tích hợp bên trên. Samsung là một trong ba công ty duy nhất trên thế giới—cùng với SK Hynix và Micron—có khả năng sản xuất HBM ở quy mô lớn. Đây cũng là công ty duy nhất trong số ba cái tên đó sở hữu chuỗi cung ứng tích hợp hoàn chỉnh từ chip đến hệ thống: tự sản xuất chip nhớ, chip logic, màn hình, và cả hệ thống âm thanh ô tô kết nối (thông qua Harman).
 
-Với nhà đầu tư toàn cầu, Samsung là một trong những cách tiếp cận thanh khoản nhất với nhu cầu hạ tầng AI ngoài phạm vi cổ phiếu Mỹ. Tỷ lệ sở hữu nước ngoài \~51% và việc có mặt trong các chỉ số toàn cầu (MSCI EM, FTSE EM) khiến cổ phiếu này đã nằm trong danh mục của hầu hết các nhà đầu tư tổ chức—nhưng phần lớn nhà đầu tư cá nhân ngoài Hàn Quốc chưa từng trực tiếp nghiên cứu nó.
+Với nhà đầu tư toàn cầu, Samsung là một trong những cách tiếp cận thanh khoản nhất với nhu cầu hạ tầng AI ngoài phạm vi cổ phiếu Mỹ. Tỷ lệ sở hữu nước ngoài \~51% phản ánh mức độ tiếp cận của nhà đầu tư quốc tế. Samsung thuộc các chỉ số MSCI Emerging Markets, nhưng [FTSE Russell xếp Hàn Quốc vào nhóm thị trường phát triển từ năm 2009](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19), nên Samsung thuộc các chỉ số thị trường phát triển của FTSE, không phải các chỉ số thị trường mới nổi. Phần lớn nhà đầu tư cá nhân ngoài Hàn Quốc chưa từng trực tiếp nghiên cứu cổ phiếu này.
 
 ### Các Xu Hướng Toàn Cầu Mà Samsung Đang Hưởng Lợi
 
@@ -157,15 +157,16 @@ Với nhà đầu tư không thể hoặc không muốn giao dịch trực tiế
 |---|---|---|---|
 | iShares MSCI South Korea ETF | EWY | NYSE Arca | \~20–25% |
 | Franklin FTSE South Korea ETF | FLKR | NYSE Arca | \~20%+ |
-| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | \~3–4% |
-| Vanguard FTSE Emerging Markets ETF | VWO | NYSE | \~2–3% |
+| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | [Xem danh mục hiện tại](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf) |
 | KODEX 200 (ETF nội địa Hàn Quốc) | 069500 | KRX | \~25%+ |
+
+[Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf) không phải là kênh đầu tư vào Samsung vì FTSE xếp Hàn Quốc vào nhóm thị trường phát triển.
 
 EWY là phương tiện đơn quốc gia phổ biến nhất với nhà đầu tư quốc tế muốn có phơi lộ Samsung. Một vị thế EWY về bản chất là cược đòn bẩy vào Samsung Electronics kết hợp với phơi lộ các ngân hàng, ô tô và các cái tên KOSPI khác của Hàn Quốc.
 
 ### Lưu Ý Thực Tế Cho Nhà Đầu Tư Nước Ngoài
 
-1. <strong>Thanh toán:</strong> Giao dịch KRX thanh toán T+2 bằng đồng won Hàn Quốc (KRW). Nhà đầu tư nước ngoài cần Giấy chứng nhận Đăng ký Đầu tư Nước ngoài (IRC) thông qua ngân hàng lưu ký trong nước. Hầu hết các công ty môi giới quốc tế (Interactive Brokers, Fidelity International) có thể hỗ trợ điều này.
+1. <strong>Thanh toán:</strong> Giao dịch KRX thanh toán T+2 bằng đồng won Hàn Quốc (KRW). Hàn Quốc [bãi bỏ yêu cầu đăng ký trước của nhà đầu tư nước ngoài (IRC) từ ngày 14/12/2023](https://fsc.go.kr/eng/pr010101/81237). Nhà đầu tư cá nhân có thể sử dụng số hộ chiếu, còn nhà đầu tư tổ chức pháp nhân sử dụng mã định danh pháp nhân (LEI), tùy theo yêu cầu mở tài khoản và tiếp cận thị trường của tổ chức tài chính.
 
 2. <strong>Tỷ giá:</strong> Tất cả cổ tức và tiền từ giao dịch được thanh toán bằng KRW. Nhà đầu tư nước ngoài phải quản lý rủi ro USD/KRW. Đồng won đã biến động (dao động 1.400–1.500 trong 2025–2026); yếu tố tỷ giá này có thể ảnh hưởng đáng kể đến lợi nhuận tính bằng USD.
 

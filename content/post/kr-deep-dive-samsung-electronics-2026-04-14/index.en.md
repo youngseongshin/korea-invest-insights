@@ -38,7 +38,7 @@ draft: false
 
 The AI buildout is fundamentally a memory story. Every large language model training run, every inference cluster, every Nvidia H100/B200 GPU requires High-Bandwidth Memory stacked on top of it. Samsung is one of only three companies in the world—alongside SK Hynix and Micron—capable of producing HBM at scale. It is the only one of those three with a fully integrated chip-to-system supply chain: it makes the memory, the logic chips, the display panels, and even the connected car audio systems (via Harman).
 
-For global investors, Samsung is one of the most liquid expressions of AI infrastructure demand outside of US equities. Its \~51% foreign ownership ratio and inclusion in global indices (MSCI EM, FTSE EM) means it already sits in most institutional portfolios—but most retail investors outside Korea have never looked at it directly.
+For global investors, Samsung is one of the most liquid expressions of AI infrastructure demand outside of US equities. Its \~51% foreign ownership ratio reflects international exposure. Samsung is included in MSCI Emerging Markets indices, but [FTSE Russell has classified South Korea as a developed market since 2009](https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/ftse-equity-country-classification-paper.pdf#page=19), so Samsung belongs to FTSE developed-market rather than emerging-market indices. Most retail investors outside Korea have never looked at it directly.
 
 ### The Global Trends It Rides
 
@@ -158,15 +158,16 @@ For investors who cannot or prefer not to trade KRX-listed shares directly, Sams
 |---|---|---|---|
 | iShares MSCI South Korea ETF | EWY | NYSE Arca | \~20–25% |
 | Franklin FTSE South Korea ETF | FLKR | NYSE Arca | \~20%+ |
-| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | \~3–4% |
-| Vanguard FTSE Emerging Markets ETF | VWO | NYSE | \~2–3% |
+| iShares MSCI Emerging Markets ETF | EEM | NYSE Arca | [See current holdings](https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf) |
 | KODEX 200 (Korean domestic ETF) | 069500 | KRX | \~25%+ |
+
+[Vanguard FTSE Emerging Markets ETF (VWO)](https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0964.pdf) is not a Samsung exposure vehicle because FTSE classifies South Korea as developed.
 
 EWY is by far the most popular single-country vehicle for international investors seeking Samsung exposure. A position in EWY is essentially a leveraged bet on Samsung Electronics combined with exposure to Korean banks, auto, and other KOSPI names.
 
 ### Practical Notes for Foreign Investors
 
-1. <strong>Settlement:</strong> KRX trades settle on T+2 in Korean won (KRW). Foreign investors require a Foreign Investment Registration Certificate (IRC) via a domestic custodian bank. Most international brokers (Interactive Brokers, Fidelity International) can facilitate this.
+1. <strong>Settlement:</strong> KRX trades settle on T+2 in Korean won (KRW). Korea [abolished mandatory foreign investor pre-registration (IRC) on December 14, 2023](https://fsc.go.kr/eng/pr010101/81237). Individuals can use their passport numbers and corporate investors their legal entity identifiers (LEIs), subject to the financial institution's account-opening and market-access requirements.
 
 2. <strong>FX:</strong> All dividends and proceeds are paid in KRW. Foreign investors must manage USD/KRW exposure. The won has been volatile (1,400–1,500 range in 2025–2026); this FX component can materially affect USD-denominated returns.
 
